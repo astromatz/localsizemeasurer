@@ -4,124 +4,138 @@
 
 **Wie groß ist das, was ich da fotografiert habe, wirklich?**
 
-LocalSizeMeasurer ist ein Script für [PixInsight](https://pixinsight.com). Du ziehst damit Linien oder Kreise über ein Objekt in deinem Astrofoto. Das Script rechnet daraus die tatsächliche Ausdehnung aus, in Lichtjahren bei Nebeln und Galaxien und in Kilometern bei Mond, Sonne und Planeten.
+LocalSizeMeasurer berechnet die projizierte Ausdehnung von Objekten auf deinem Astrofoto. Ziehe Linien oder Kreise über Nebel, Galaxien, Sternhaufen, Mond oder Planeten: Du erhältst Größen in Lichtjahren bzw. Kilometern und anschauliche Vergleiche.
 
-> Aktuelle Version des Scripts: **v2.4.2** · getestet mit PixInsight 1.9.6 (Build 1713)
-
-**Ohne PixInsight:** Die Web-App läuft direkt im Browser → https://astromatz.github.io/localsizemeasurer/ (v1.4.1, Testphase, siehe [unten](#web-app)).
-
----
-
-## Funktionen
-
-- **Interaktiv messen:** Strecken (Linie) und Kreisflächen direkt im Bild, beliebig viele nacheinander, mit Legende, Beschriftung und Ergebnisliste
-- **Eingaben ändern ohne Neustart:** Optik, Entfernung oder Modus im Messfenster anpassen – die Messungen bleiben erhalten und werden neu berechnet
-- **Zwei Modi:**
-  - *Deepsky:* Ergebnis in Lichtjahren, Vergleich mit dem Sonnensystem (100 AE)
-  - *Sonnensystem:* Ergebnis in Kilometern, Vergleich mit dem Erddurchmesser; Entfernungsstufen Minimal / Mittel / Maximal für Mond, Sonne und Planeten
-- **Maßstab aus dem Bild:** Hat das Bild einen Plate-Solve, nutzt das Script die gelöste Skala. Sonst rechnet es mit Brennweite und Pixelgröße aus dem Header.
-- **Plausibilitätsprüfung:** Warnt, wenn Optik und Plate-Solve nicht zusammenpassen, und nennt die wahrscheinliche Ursache (Binning, Super-Pixel-Debayer, Resample, Drizzle, fehlende Barlow). Veraltete Plate-Solve-Daten im Header erkennt es.
-- **Entfernung online suchen:** Abfrage bei SIMBAD und NED, mit lokalem Katalog als Rückfall
-- **Export:** Speichert das Bild mit allen Messungen, Legende, Maßstabsleiste und Infobanner als PNG oder JPEG
-- **Nicht-destruktiv:** Deine Bilddaten werden nicht verändert.
-
-## Dateien
-
-| Datei | Inhalt |
-|---|---|
-| `LSM_2_4.js` | Das Script |
-| `LocalSizeMeasurer_Doc.html` | Ausführliche Dokumentation (öffnet sich auch über den Button „Dokumentation“ im Script) |
-| `index.html` | Die Web-App (eine einzelne Datei) |
-| `LocalSizeMeasurer.svg` | Das Icon von Script und Web-App |
-| `updates/` | Das PixInsight-Update-Repository (Paket und `updates.xri`) |
-
-Lege **Script und Doku in denselben Ordner**, sonst findet der Doku-Button die Hilfe nicht. Liegt dort auch `LocalSizeMeasurer.svg`, zeigt der Parameter-Dialog das Icon. Ohne die Datei läuft das Script genauso, nur ohne Icon.
-
-## Installation
-
-**Empfohlen: über das Update-Repository (Updates kommen automatisch)**
-1. In PixInsight `Resources > Updates > Manage Repositories` öffnen
-2. **Add** klicken und diese Adresse eintragen (mit „/“ am Ende):
-   ```
-   https://raw.githubusercontent.com/astromatz/localsizemeasurer/main/updates/
-   ```
-3. `Resources > Updates > Check for Updates`, das Paket mit **Apply** installieren, PixInsight neu starten
-4. Das Script steht unter `Script > Utilities > LocalSizeMeasurer`. Neue Versionen erscheinen künftig beim Start von PixInsight bzw. bei *Check for Updates*.
-
-Das Paket installiert auch das Icon. Nur auf diesem Weg kennt PixInsight es auch außerhalb des Script-Dialogs.
-
-Hinweise:
-- Das Repository ist **nicht signiert**. PixInsight warnt deshalb vor dem Download – mit „Ja“ bestätigen.
-- Voraussetzung: PixInsight ab 1.9.4.
-- Wer das Script vorher über *Feature Scripts* eingebunden hat: diesen Ordner dort mit **Remove** entfernen, sonst steht es doppelt im Menü.
-
-**Zum Ausprobieren:**
-`Script > Execute Script File …` und `LSM_2_4.js` wählen. Dabei wird nichts installiert.
-
-**Dauerhaft ins Menü:**
-1. `Script > Feature Scripts …` öffnen
-2. Mit **Add** den Ordner mit `LSM_2_4.js` hinzufügen
-3. Mit **Done** bestätigen
-
-Danach findest du das Script unter `Script > Utilities > LocalSizeMeasurer`.
-
-## Kurzanleitung
-
-1. Bild (FITS oder XISF) in PixInsight öffnen und aktivieren
-2. Script starten
-3. Im Parameter-Dialog den Modus wählen und die Entfernung eintragen, online suchen oder aus dem Katalog übernehmen
-4. Maßstab prüfen: Orange Warnungen ernst nehmen. Ohne Plate-Solve fragt das Script, ob die Pixelgröße zum Bild passt.
-5. Im Messfenster mit gedrückter linker Maustaste messen: <kbd>L</kbd> = Linie, <kbd>K</kbd> = Kreis. <kbd>Esc</kbd> bricht die laufende Messung ab. Mit **Eingaben ändern …** lassen sich Optik und Entfernung nachträglich korrigieren.
-6. Mit **Bild speichern …** das annotierte Bild exportieren
-
-Schließt sich das Messfenster über <kbd>Esc</kbd> oder das Fenster-X, bietet das Script an, es mit allen nicht gespeicherten Messungen wieder zu öffnen.
-
-**Tipp:** Löse das Bild nach dem letzten Schritt, der die Bildgröße ändert, mit dem ImageSolver. Dann stimmt der Maßstab in jedem Fall.
-
-## Wichtige Hinweise zur Genauigkeit
-
-- Gemessen wird die **Projektion** am Himmel. Ein geneigtes Objekt ist in Wirklichkeit größer.
-- **Entfernungen sind Richtwerte.** Je nach Quelle schwanken sie um 5 bis 30 %, und der Messwert schwankt im gleichen Verhältnis mit.
-- Mond- und Planetenbilder lassen sich meist nicht plate-solven. Zur Kontrolle: Eine Linie über den ganzen Mond muss rund **3.474 km** ergeben.
-
-Details stehen in der Dokumentation.
+- **[Web-App öffnen](https://astromatz.github.io/localsizemeasurer/)** — Version **1.6.0**, direkt im Browser, ohne PixInsight.
+- **PixInsight-Script 2.4.2** — Installation über das Update-Repository, siehe [unten](#pixinsight-script).
 
 ## Web-App
 
-**LocalSizeMeasurer Web** misst wie das Script, braucht aber kein PixInsight: https://astromatz.github.io/localsizemeasurer/
-Aktuelle Version **v1.4.1**, noch in der Testphase. Der Browser-Tab zeigt das Icon von LocalSizeMeasurer.
+Die Web-App führt in drei Schritten zur Messung: **Bild laden → Messung vorbereiten → Messen.** Hinweise, Credits und Datenschutz stehen über einen eigenen Knopf im Kopfbereich bereit.
 
-- **Bild bleibt bei dir:** Das Bild wird nur im Browser verarbeitet, nichts wird hochgeladen.
-- **Vier Schritte:** Bild prüfen → Optik → Entfernung → Messen. Ein fünfter Reiter „Hinweise“ enthält Version, Credits und Datenschutz.
-- **Messen:** Die Linie ist voreingestellt. Verschieben mit der mittleren Maustaste oder Leertaste + Ziehen. Rechts stehen Live-Werte, die Messliste (einzeln löschbar) und die Messgrundlage, darüber Maßstab, Lj/px bzw. km/px und Entfernung mit Links zum Ändern.
-- **Bildzustand ist Pflicht:** Schritt 1 fragt, ob das Bild verändert wurde. Bei „Weiß ich nicht“ wird das Ergebnis als „Maßstab ungeprüft“ gekennzeichnet, solange kein Plate-Solve-Wert verwendet wird.
-- **Kameraliste:** Rund 60 Astro-, Spiegelreflex- und Systemkameras tragen Pixelgröße und Sensorbreite automatisch ein. Andere Kameras gibst du von Hand ein.
-- **Prüfungen:** Die App vergleicht Bild- und Sensorbreite und erkennt so Binning, Skalierung, Super-Pixel-Debayer und Zuschnitt. Optional gleicht sie mit deinem Plate-Solve-Wert ab.
-- **Entfernung:** Du trägst sie selbst ein oder übernimmst sie aus dem eingebauten Deepsky-Katalog. Für Mond, Sonne und Planeten gibt es Stufen von Erdnähe bis Erdferne.
-- **Hell oder dunkel:** Das Design ist umschaltbar. Optik-Profile werden lokal im Browser gespeichert.
+### Schnellstart
 
-**Bildformate:** JPG, PNG, WebP sowie TIFF und FITS (8/16/32 Bit, unkomprimiert, LZW oder ZIP). TIFF und FITS müssen **bereits gestreckt** sein – die App streckt nicht selbst und reduziert die Anzeige auf 8 Bit. XISF bitte vorher als TIFF, FITS oder PNG speichern.
+1. **Bild laden.** Wähle ein bereits gestrecktes Astrofoto und die Bildart: Sternfeld/Deep-Sky, Mond oder Sonne/Planet ohne Sterne.
+2. **Messung vorbereiten.** Für Sternfelder bestimmt **„Bildkopie senden und lösen“** den Maßstab mit SkySolver. Daneben kannst du ein Objekt wie M31, NGC 7000 oder Melotte 15 bei SIMBAD suchen. Prüfe die angezeigte Literaturangabe und klicke auf **„Entfernung übernehmen“**. Alternativ stehen der Offline-Katalog und manuelle Angaben bereit.
+3. **Messen.** Sobald Maßstab und erforderliche Entfernung vorliegen, meldet die App **„Bereit zum Messen“**. Mit **„Jetzt messen“** öffnest du das Bild. Ziehe eine Linie oder einen Kreis und speichere bei Bedarf das annotierte Bild als PNG oder JPEG.
 
-**Bild speichern:** Am Ende lässt sich das Bild mit Messungen, Legende, Maßstabsleiste und Info-Leiste in voller Auflösung als PNG oder JPEG sichern.
+Nach erfolgreicher Kalibrierung sind Kamera und Brennweite nicht erforderlich. Bestimmte Werte erscheinen als kompakte Zusammenfassung mit **„Ändern“**. Die Statuszeile sagt, was noch fehlt; manuelle Eingaben und Kontrollen lassen sich bei Bedarf aufklappen. Beim Tippen klappen Formulare nicht automatisch zu.
 
-**Unterschiede zum Script:** Die Web-App liest keine FITS-Header und keine Plate-Solve-Daten aus der Datei. Brennweite, Kamera und Bearbeitungsschritte gibst du deshalb selbst an. Eine Online-Entfernungssuche gibt es nicht.
+### Maßstab und Entfernung
 
-**Offline nutzen:** `index.html` herunterladen und per Doppelklick öffnen.
+| Bild / Aufgabe | Vorgehen |
+|---|---|
+| Sternfeld / Deep-Sky | SkySolver liefert den Winkelmaßstab in ″/Pixel. Die Entfernung kommt separat aus SIMBAD, dem Offline-Katalog oder deiner Eingabe. |
+| Mondscheibe oder ausreichend großer Ausschnitt | Der separate Mond-Solver liefert projizierte km/Pixel. Ausschließlich sicher bestätigte Lösungen werden verwendet. Eine Entfernung ist nur für die ungefähre Winkelanzeige nötig. |
+| Sonne oder Planet ohne Sterne | Eine bekannte Bildskala eingeben oder Kamera und Optik verwenden. Himmelskörper und Entfernung selbst wählen; dafür gibt es keinen passenden SkySolver-Endpunkt. |
+| Manuell / offline | Bekannte Bildskala oder Brennweite und Pixelgröße eingeben; Entfernung selbst eintragen oder aus dem eingebauten Katalog übernehmen. |
+
+**SkySolver:** Die App erzeugt eine PNG-Kopie des geladenen Bildes ohne Messungen und ohne die Metadaten der Originaldatei. Sie verkleinert die Kopie bei Bedarf und rechnet den ermittelten Maßstab auf die Originalpixel zurück. Der Sternfeldmaßstab gilt in der Bildmitte; in großen Bildfeldern kann der lokale Maßstab abweichen. Panorama-/Fisheye-Lösungen werden nicht als einheitliche Kalibrierung übernommen.
+
+**SIMBAD-Suche:** Die offiziellen Server bei Harvard, IDIA und Straßburg werden bei Bedarf nacheinander versucht. Bei Ausfall, Zeitüberschreitung, ungültiger Antwort oder fehlender geeigneter Entfernung schaltet die App weiter. Der zuletzt erfolgreiche Server wird während der Sitzung bevorzugt. **„Verbindungsdetails“** zeigt die Versuche. Der lokale Katalog bleibt ohne Internet nutzbar.
+
+Gefundene Entfernungen bleiben als einzelne Literaturangaben mit Objektname, Typ, Quelle, Methode und Bibcode auswählbar. Sie werden erst nach **„Entfernung übernehmen“** eingesetzt. Unterschiedliche Literaturwerte werden nicht ungeprüft gemittelt. Es gibt keine Entfernungsschätzung aus Nachbarsternen und keine pauschale Hubble-Näherung. Die Web-App bindet NED nicht direkt ein, da der geprüfte Endpunkt keine CORS-Freigabe für Browserzugriffe liefert.
+
+Verfügbare Fehlerangaben werden übernommen; bei asymmetrischen Fehlern verwendet das Prozentfeld konservativ die größere Seite. Fehlen geeignete Fehlerangaben, bleibt die Unsicherheit **unbekannt** und es wird keine numerische Ergebnisspanne berechnet. Quellen erscheinen auch in der Messgrundlage und im Export. Manuelle Änderungen entfernen die bisherige Online-Quellenzuordnung.
+
+### Manuelle Eingaben und Bedienung
+
+- **Kamera und Optik:** Rund 60 Kameramodelle tragen Pixelgröße und Sensorbreite vor. Eigene Werte und lokal gespeicherte Optik-Profile sind möglich.
+- **Bildzustand:** Nur beim Maßstab aus Kamera und Optik werden Originalauflösung, Zuschnitt, Binning, Drizzle oder Skalierung benötigt. Bei „Weiß ich nicht“ wird der Maßstab als ungeprüft gekennzeichnet. Ein aktivierter gültiger Plate-Solve ersetzt diese Angaben.
+- **Plausibilitätsprüfung:** Die App prüft Maßstab, Entfernung und Bild-/Sensorabmessungen. Vorhandene Optikangaben lassen sich mit dem gelösten Maßstab vergleichen.
+- **Messen:** Linie oder Kreis; Verschieben mit mittlerer Maustaste oder Leertaste + Ziehen, Zoom per Mausrad. Messungen sind einzeln löschbar und werden nach geänderten Eingaben neu berechnet.
+- **Export:** PNG oder JPEG in Originalauflösung, wahlweise mit Beschriftungen, Legende, Maßstabsleiste und Info-Leiste.
+- **Bildwechsel:** Automatische und manuelle Kalibrierungen sowie die bisherige Deep-Sky-Zielentfernung werden verworfen. Verspätete Antworten können nicht auf ein anderes Bild angewendet werden.
+- **Design:** Helles oder dunkles Design, lokal im Browser gespeichert.
+
+**Bildformate:** JPG, PNG, WebP, TIFF und FITS. TIFF und FITS müssen bereits gestreckt sein; die App streckt nicht selbst und reduziert die Anzeige auf 8 Bit. XISF vorher als TIFF, FITS oder PNG exportieren. Unterstützte Varianten und Prüffälle stehen in der [Testanleitung](TESTING.md).
+
+### Datenschutz und Offline-Nutzung
+
+Messen und Export laufen in deinem Browser. Ohne die jeweiligen Online-Knöpfe werden keine Bilder an SkySolver und keine Objektnamen an SIMBAD gesendet.
+
+- **„Bildkopie senden und lösen“** übermittelt die erzeugte Bildkopie an SkySolver. Laut [Anbieterangaben](https://skysolver.app/de/api-docs) werden Bilder und Ergebnisse nicht gespeichert.
+- **„Online suchen“** übermittelt nur den Objektnamen an die offiziellen SIMBAD-Server, kein Bild und keine Messdaten.
+- Die jeweiligen Dienste erhalten technisch auch deine IP-Adresse. Einzelheiten stehen in der App unter **„Hinweise“**.
+
+**Offline verwenden:** [index.html herunterladen](https://github.com/astromatz/localsizemeasurer/blob/main/index.html) über **„Download raw file“** und lokal per Doppelklick öffnen. Messen, manueller Maßstab, Offline-Katalog und Export funktionieren ohne Internet. Die Online-Hilfen benötigen eine Verbindung.
+
+## PixInsight-Script
+
+Aktuelle Version: **2.4.2**, getestet mit PixInsight 1.9.6 (Build 1713). Voraussetzung: PixInsight ab 1.9.4.
+
+Das Script verwendet ein in PixInsight geöffnetes Bild. Vorhandene Plate-Solve-Daten oder Brennweite und Pixelgröße aus dem Header dienen als Messgrundlage. Die Entfernung kann bei **SIMBAD und NED** gesucht oder aus dem lokalen Katalog übernommen werden. Deine Bilddaten werden nicht verändert.
+
+### Installation
+
+**Empfohlen: Update-Repository**
+
+1. In PixInsight **Resources → Updates → Manage Repositories** öffnen.
+2. **Add** klicken und diese Adresse mit abschließendem Schrägstrich eintragen:
+
+   ```text
+   https://raw.githubusercontent.com/astromatz/localsizemeasurer/main/updates/
+   ```
+
+3. Über **Resources → Updates → Check for Updates** das Paket mit **Apply** installieren und PixInsight neu starten.
+4. Das Script steht unter **Script → Utilities → LocalSizeMeasurer**. Updates werden künftig über PixInsight angeboten.
+
+Das Repository ist nicht signiert; PixInsight zeigt deshalb vor dem Download eine Warnung. Wer das Script zuvor über **Feature Scripts** eingebunden hat, sollte diesen Ordner dort mit **Remove** entfernen, damit kein doppelter Menüeintrag entsteht.
+
+**Einmal ausprobieren:** **Script → Execute Script File …** öffnen und `LSM_2_4.js` auswählen. Script, Dokumentation und optionales Icon im selben Ordner ablegen.
+
+**Alternativ dauerhaft einbinden:** Über **Script → Feature Scripts … → Add** den Script-Ordner hinzufügen und mit **Done** bestätigen.
+
+### Schnellstart im Script
+
+1. Bild in PixInsight öffnen und aktivieren.
+2. Script starten, Modus wählen und Entfernung eintragen, suchen oder aus dem Katalog übernehmen.
+3. Maßstab und Warnungen prüfen. Ohne Plate-Solve fragt das Script nach der Bildauflösung.
+4. Mit gedrückter linker Maustaste messen: **L** = Linie, **K** = Kreis, **Esc** bricht eine laufende Messung ab.
+5. **„Eingaben ändern …“** passt die Messgrundlage an und berechnet vorhandene Messungen neu. **„Bild speichern …“** exportiert das annotierte Bild.
+
+Schließt sich das Messfenster über Esc oder das Fenster-X, bietet das Script bei ungespeicherten Messungen das Wiederöffnen an. Die ausführliche [Script-Dokumentation](LocalSizeMeasurer_Doc.html) erklärt die Bedienung.
+
+**Unterschiede zur Web-App:** Das Script nutzt PixInsights Bild- und Headerfunktionen einschließlich XISF. Die Web-App liest Brennweite, Pixelgröße und vorhandene WCS-Lösungen nicht aus dem Dateiheader; sie bietet dafür eigenständiges Online-Solving. Das PixInsight-Script und seine Update-Pakete wurden mit der Web-Veröffentlichung 1.6.0 nicht geändert.
+
+## Genauigkeit
+
+- Gemessen wird die **Projektion** senkrecht zur Sichtlinie. Eine geneigte Struktur kann tatsächlich größer sein.
+- Eine Größenmessung hängt unmittelbar von der angenommenen Entfernung ab. Unterschiedliche Quellen können deutlich voneinander abweichen; eine genaue Winkelkalibrierung ersetzt keine zuverlässige Entfernung.
+- Es gilt `2 · d · tan(θ/2)`. Beim bestätigten Mond-Solving werden projizierte Kilometerwerte direkt aus km/Pixel berechnet. Das sind keine Strecken oder Flächen auf der gekrümmten Mondoberfläche, besonders am Rand.
+- Die Mondkalibrierung verwendet den Referenzradius 1737,4 km des Dienstes. Ein Durchmesser über die volle Scheibe sollte entsprechend etwa **3474,8 km** ergeben. Eine numerische Messunsicherheit liefert der Dienst nicht.
+
+## Dateien und Tests
+
+| Datei / Ordner | Inhalt |
+|---|---|
+| `index.html` | Eigenständig nutzbare Web-App 1.6.0 |
+| `LSM_2_4.js` | PixInsight-Script 2.4.2 |
+| `LocalSizeMeasurer_Doc.html` | Ausführliche Script-Dokumentation |
+| `LocalSizeMeasurer.svg` | Gemeinsames Icon |
+| `updates/` | PixInsight-Updatepakete und `updates.xri` |
+| `TESTING.md` | Testanleitung, Grenzen und Verbindungsprüfungen |
+| `tests/` | Automatisierte Web-App-Regressionen |
+| `tools/check_object_servers.cjs` | Optionale Liveprüfung der SIMBAD-Server |
+
+Mit **Node.js ab Version 18** und ohne zusätzliche Pakete:
+
+```sh
+node --test tests/*.test.cjs
+```
+
+Die 100 Regressionen prüfen Solving, Entfernungsabfragen und dynamische Nutzerführung mit nachgebildeten DOM-, Canvas- und API-Schnittstellen. Sie laden keine Bilder hoch. GitHub Actions führt sie bei Änderungen an `main` und bei Pull Requests aus. Echte Bilddateien, Browserdarstellung und Online-Dienste werden zusätzlich praktisch geprüft; siehe [TESTING.md](TESTING.md).
 
 ## Feedback
 
-Fehler gefunden, Rechnung unplausibel oder eine Idee? Ich freue mich über ein [Issue](../../issues) oder eine Nachricht. Hilfreich sind dabei:
-- Kamera, Brennweite und Bearbeitungsschritte (Debayer, Binning, Resample, Drizzle)
-- der Konsolenbericht des Scripts (steht in der PixInsight-Konsole)
-- bei der Web-App: ein Screenshot der Seitenleiste „Prüfungen“
+Fehler oder eine unplausible Rechnung? Bitte ein [Issue](https://github.com/astromatz/localsizemeasurer/issues) erstellen. Hilfreich sind Version, Bildformat, gewählter Maßstabsweg und ein Screenshot der Prüfungen. Beim Script zusätzlich den PixInsight-Konsolenbericht angeben. Für Fehler der Objektsuche bitte die Verbindungsdetails nennen.
 
-## Credits
+## Credits und Lizenz
 
-Die ursprüngliche Idee und die Excel-Tabelle, mit der ich seit 2021 gerechnet habe, stammen von **Rainer und Daniel**. Herzlichen Dank für die Vorarbeit und die Inspiration!
-▶ [Rechner! Ausdehnung pro Pixel in Kilometer bzw. Lichtjahre bei Mond Krater oder Planeten bestimmen (YouTube)](https://www.youtube.com/watch?v=s6AZzTCcYxc)
+Die ursprüngliche Idee und die Excel-Tabelle stammen von **Rainer und Daniel**. Herzlichen Dank für die Vorarbeit und die Inspiration!
+
+▶ [Rechner! Ausdehnung pro Pixel in Kilometer bzw. Lichtjahre bei Mond, Krater oder Planeten bestimmen (YouTube)](https://www.youtube.com/watch?v=s6AZzTCcYxc)
 
 Script und Web-App sind mit Unterstützung von KI („Vibe Coding“) entstanden.
 
-## Lizenz
-
-MIT-Lizenz – siehe [LICENSE](LICENSE). Du darfst das Script frei nutzen, verändern und weitergeben, solange der Urheberhinweis erhalten bleibt. Es gibt keine Gewähr für die Richtigkeit der Ergebnisse.
+[MIT-Lizenz](LICENSE). Nutzung, Anpassung und Weitergabe sind unter Beibehaltung des Urheberhinweises erlaubt. Es gibt keine Gewähr für die Richtigkeit der Ergebnisse.
