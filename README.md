@@ -2,11 +2,15 @@
 
 # LocalSizeMeasurer
 
-> **Testbranch: SkySolver · Web v1.5.0-test**
+> **Testbranch: SkySolver und Objektsuche · Web v1.5.1-test**
 >
 > Diese Version liegt ausschließlich auf `codex/skysolver-test`. `main`, die veröffentlichte GitHub-Pages-App und das PixInsight-Script bleiben unverändert.
 >
-> **Zum Ausprobieren:** [index.html dieses Branches öffnen](https://github.com/astromatz/localsizemeasurer/blob/codex/skysolver-test/index.html), über **Download raw file** herunterladen und lokal per Doppelklick im Browser öffnen. Für das Online-Solving ist eine Internetverbindung nötig.
+> **Zum Ausprobieren:** [index.html dieses Branches öffnen](https://github.com/astromatz/localsizemeasurer/blob/codex/skysolver-test/index.html), über **Download raw file** herunterladen und lokal per Doppelklick im Browser öffnen. Für Online-Solving und Online-Objektsuche ist eine Internetverbindung nötig.
+>
+> **Neu in Schritt 3:** Objekt eingeben → **Online suchen** → Literaturwert mit Quelle prüfen → **Entfernung übernehmen**. SIMBAD wird zuerst bei Harvard, dann bei IDIA und als letzter Rückfall in Straßburg abgefragt. Bei Fehlern, Zeitüberschreitung oder fehlenden Entfernungsdaten wird automatisch weitergeschaltet. Der zuletzt erfolgreiche Server wird für die laufende Sitzung bevorzugt. **Katalogwert laden (offline)** funktioniert ohne Netzwerk.
+>
+> Die Suche überträgt nur den Objektnamen, kein Bild. Verfügbare Fehlerangaben und Quellen erscheinen auch in der Messgrundlage bzw. im Export. Fehlende Fehlerangaben bleiben unbekannt. NED wird im Browser wegen fehlender CORS-Freigabe des geprüften Endpunkts nicht direkt eingebunden. Die folgenden Angaben zur Web-App beschreiben die veröffentlichte Hauptversion.
 >
 > Anleitung, Grenzen und Prüffälle: [TESTING_SKYSOLVER.md](TESTING_SKYSOLVER.md).
 

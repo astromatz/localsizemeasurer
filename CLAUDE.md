@@ -2,7 +2,7 @@
 
 ## Abweichender Stand dieses Testbranches
 
-Branch `codex/skysolver-test`: Web-App **v1.5.0-test**, optionale SkySolver-Integration. Die folgenden historischen Angaben „kein Upload / keine Astrometrie“ beschreiben die bisherige Hauptversion und gelten hier nur ohne aktives Online-Solving. Der Nutzer hat diese Testintegration ausdrücklich beauftragt.
+Branch `codex/skysolver-test`: Web-App **v1.5.1-test**, optionale SkySolver-Integration und SIMBAD-Entfernungssuche. Die folgenden historischen Angaben „kein Upload / keine Astrometrie“ beschreiben die bisherige Hauptversion und gelten hier nur ohne aktives Online-Solving. Der Nutzer hat diese Testintegration ausdrücklich beauftragt.
 
 - `main`, GitHub-Pages-Einstellung, PixInsight-Script und Update-Pakete nicht verändern oder mergen.
 - Alles bleibt in der eigenständig lokal nutzbaren `index.html`.
@@ -11,7 +11,9 @@ Branch `codex/skysolver-test`: Web-App **v1.5.0-test**, optionale SkySolver-Inte
 - Sonne/Planeten ohne Sternfeld: manuelle Optik/Bildskala. Keine automatische Unterstützung vortäuschen.
 - Keine Anfrage vor explizitem Klick; keine Originalmetadaten hochladen. Bilder/Kalibrierungen nicht im lokalen Speicher ablegen.
 - Bildwechsel verwirft jede Kalibrierung und bricht laufende Anfragen ab. Generationsnummern schützen vor verspäteten Antworten und Datei-Ladevorgängen.
-- `node --test tests/skysolver.test.cjs`: Regressionen mit simulierten DOM-/Canvas-/API-Schnittstellen. Echte Browser-/API-Tests siehe `TESTING_SKYSOLVER.md`.
+- Objektsuche: expliziter Suchklick, direkte JSON-TAP-Abfragen mit CORS und ohne Cookies/Referrer. Offizielle Server Harvard → IDIA → Straßburg, je 12 s Timeout, bei Fehler oder fehlender geeigneter Entfernung weiter. Letzten Erfolg in der Sitzung bevorzugen, ausgefallene Server 5 Minuten hinten anstellen; kein dauerhaftes Speichern.
+- Literaturwerte separat anzeigen und erst nach ausdrücklichem Übernehmen einsetzen; Herkunft in Messgrundlage und Export erhalten. Unbekannte Fehler niemals durch 0 % oder Standardwerte ersetzen. Keine Schätzung aus Nachbarsternen, keine Rotverschiebungs-Näherung. NED ist am getesteten Endpunkt nicht CORS-fähig und wird nicht über fremde Proxys abgefragt.
+- `node --test tests/*.test.cjs`: Regressionen mit simulierten DOM-/Canvas-/API-Schnittstellen. Echte Browser-/API-Tests siehe `TESTING_SKYSOLVER.md`.
 
 ---
 

@@ -1,4 +1,4 @@
-# SkySolver-Testversion v1.5.0-test
+# SkySolver-Testversion v1.5.1-test
 
 Die Testversion liegt ausschließlich im Branch `codex/skysolver-test`. Die veröffentlichte App unter https://astromatz.github.io/localsizemeasurer/ bleibt unverändert. Bitte zum Ausprobieren weder den Branch mergen noch die GitHub-Pages-Quelle umstellen.
 
@@ -6,9 +6,9 @@ Die Testversion liegt ausschließlich im Branch `codex/skysolver-test`. Die ver�
 
 1. [index.html im Testbranch](https://github.com/astromatz/localsizemeasurer/blob/codex/skysolver-test/index.html) öffnen.
 2. Oben rechts im Dateibereich **Download raw file** verwenden (Download-Symbol). Die Datei als `index.html` speichern.
-3. Die heruntergeladene Datei per Doppelklick in einem aktuellen Edge, Chrome, Firefox oder Safari öffnen. Im Kopf muss **Testversion v1.5.0-test** stehen.
+3. Die heruntergeladene Datei per Doppelklick in einem aktuellen Edge, Chrome, Firefox oder Safari öffnen. Im Kopf muss **Testversion v1.5.1-test** stehen.
 4. Ein eigenes, bereits gestrecktes Astrofoto laden und die Frage zum Bildzustand beantworten. Bei unbekannter Bearbeitung ist „Weiß ich nicht“ passend.
-5. In Schritt 2 die Bildart wählen und **Bildkopie senden und lösen** drücken. Die Internetverbindung wird erst bei diesem Klick benutzt. Die generierte Demo hat keine echte Himmelsposition und lässt sich absichtlich nicht lösen.
+5. In Schritt 2 die Bildart wählen und **Bildkopie senden und lösen** drücken. Die Verbindung zu SkySolver wird erst bei diesem Klick aufgebaut. Die separate SIMBAD-Verbindung startet nur über „Online suchen“ in Schritt 3. Die generierte Demo hat keine echte Himmelsposition und lässt sich absichtlich nicht lösen.
 
 Eine Branch-Adresse unter der bisherigen GitHub-Pages-URL ist kein separater Testserver. Diese Version wird lokal geöffnet.
 
@@ -20,6 +20,60 @@ Eine Branch-Adresse unter der bisherigen GitHub-Pages-URL ist kein separater Tes
 - Die App nutzt zunächst einen konstanten Maßstab aus der Bildmitte. Bei Weitwinkelbildern kann der örtliche Maßstab abweichen. Panorama-/Fisheye-Projektionslösungen werden deshalb nicht als konstante Kalibrierung übernommen.
 - Falls Optikangaben vorliegen, bleibt ihr Vergleich mit der gelösten Skala sichtbar.
 - Manuelle Bildskala und automatische Kalibrierung können sich gegenseitig ablösen; der jeweils aktivierte Weg wird als Quelle angezeigt.
+
+## Objektsuche in Schritt 3
+
+1. Objektname eingeben, z. B. **M31**, **NGC 7000** oder **Melotte 15**. Bekannte deutsche Namen und vollständige Einträge aus der Vorschlagsliste werden auf die Katalognummer abgebildet.
+2. **Online suchen** klicken. Es wird nur der Name übermittelt, kein Bild und keine Messdaten. Vor diesem Klick keine SIMBAD-Anfragen.
+3. Gefundene Entfernungen werden einzeln mit Hauptname, SIMBAD-Objekttyp, Quelle, Methode, Bibcode und verfügbaren Fehlern angezeigt. Der erste Literaturwert ist nach Bibcode absteigend sortiert; das ist keine automatische Bewertung seiner Qualität. Für Sterne selbst kann eine inverse Parallaxe mit S/N ≥ 5 angeboten werden.
+4. Wert prüfen und **Entfernung übernehmen** klicken. Erst das ersetzt Entfernung, Einheit, Objektart und Fehlerangabe. Herkunft und Bibcode erscheinen in der Messgrundlage und im Export.
+5. Alternativ **Katalogwert laden (offline)** klicken: übernimmt einen bekannten lokalen Richtwert ohne Internet. Alle Werte bleiben editierbar. Eine manuelle Änderung an Entfernung, Einheit, Fehler oder Objektart entfernt die bisherige Quellenzuordnung.
+
+**Fehlerangaben:** SIMBAD liefert den unteren Fehler teilweise negativ. Beide Seiten werden nach Betrag berücksichtigt; für das vorhandene symmetrische Prozentfeld wird konservativ die größere Seite verwendet und aufgerundet. Fehlt eine Seite, ist sie ungültig oder sind beide null, bleibt das Fehlerfeld leer: „Unsicherheit nicht beziffert“, keine Ergebnisspanne. Die Streuung verschiedener Literaturwerte ist keine Messunsicherheit und wird nicht als solche übernommen. Bei starken Unterschieden erscheint eine Warnung.
+
+**Bewusste Grenzen:** Keine Zuordnung von Nachbarsternen zum Nebel, keine pauschale Hubble-Näherung, keine Grenzwerte und keine als `redshift`/Hubble ausgewiesenen Distanzwerte. Keine automatische Objekterkennung aus dem Solver-Ergebnis. Sonnensystem-Entfernungen bleiben wie bisher über Körperauswahl oder manuelle Eingabe verfügbar. Der SIMBAD-Hauptname kann vom Suchnamen abweichen: Melotte 15 wird beispielsweise als IC 1805 geführt.
+
+### Redundanz und Verbindungsprüfung
+
+- Reihenfolge beim ersten Aufruf: **Harvard → IDIA → Straßburg**. Nur offizielle SIMBAD-Endpunkte, keine fremden CORS-Proxys.
+- Je Server maximal **12 Sekunden**, einschließlich Laden und Auswerten der Antwort. Abbrechen, Suchtext ändern, anderes Bild laden oder Objektart ändern beendet die laufende Suche. Verspätete Antworten können kein neues Ergebnis überschreiben.
+- HTTP-/Netzwerk-/CORS-Fehler, HTML statt JSON, ungültige Tabellen und fehlende geeignete Entfernungen führen zum nächsten Server. Der Browser kann Netzwerk- und CORS-Fehler nicht zuverlässig auseinanderhalten; die Meldung benennt beide Möglichkeiten.
+- Der zuletzt erfolgreiche Server wird in der laufenden Sitzung bevorzugt; ausgefallene Server werden 5 Minuten nach hinten sortiert. Es werden keine Suchergebnisse oder Serverpräferenzen dauerhaft gespeichert.
+- **Verbindungsdetails** zeigt alle tatsächlich versuchten Server und ihre Ergebnisse. Bisherige Entfernungswerte werden durch Suchen, Fehler oder Abbruch nicht ersetzt.
+- NED lieferte am geprüften Overview-Endpunkt keinen `Access-Control-Allow-Origin`-Header und eine Fehlerantwort. Es wird deshalb nicht direkt integriert.
+
+Live-Prüfung in dieser Sitzung mit der tatsächlichen Abfrage und dem Parser aus `index.html`:
+
+| Server | Ergebnis | Browserfreigabe |
+|---|---|---|
+| Harvard | HTTP 200, M31: 12 geeignete Entfernungsangaben | `Access-Control-Allow-Origin: *` |
+| IDIA | HTTP 200, M31: 12 geeignete Entfernungsangaben | `Access-Control-Allow-Origin: *` |
+| Straßburg | HTTP 404, Wartungs-/Ausfallseite | kein CORS-Header |
+
+Zusätzlich erfolgreich: Melotte 15 → IC 1805 (9 Angaben), Vega (Sternparallaxe), NGC 7000 (2 Angaben) sowie eine erfundene Katalognummer als sauberer Nichttreffer. Die HTTP-Liveprüfung verwendete `Origin: null`, entsprechend einer lokal geöffneten HTML-Datei. Das ist eine Prüfung der Serverantwort und CORS-Header, kein visueller Browsernachweis.
+
+Die offiziellen Spiegel sind auf der [CDS-Statusseite](https://simbad.unistra.fr/) dokumentiert. Der Harvard-Spiegel enthält laut CDS Daten bis 14.10.2026; Aktualität der Literatur immer prüfen.
+
+Wiederholbare Liveprüfung (mit Internet, öffentliche Objektnamen):
+
+```sh
+node tools/check_object_servers.cjs
+```
+
+Die Prüfung meldet den bekannten Straßburger HTTP-Fehler separat. Harvard und IDIA müssen HTTP 200, eine gültige Tabelle und CORS-Freigabe liefern. Verfügbarkeit ist eine Momentaufnahme.
+
+### Zusätzliche manuelle Prüffälle
+
+| Prüfung | Erwartung |
+|---|---|
+| M31 eintippen, noch nicht suchen | Keine Netzwerkanfrage, keine automatische Änderung der Entfernung |
+| M31 suchen, verschiedene Literaturwerte auswählen | Quelle und Fehler passen zur Auswahl; Übernahme erst per Klick |
+| Harvard im Browser blockieren, dann suchen | IDIA wird automatisch verwendet; Details zeigen den Harvard-Fehler |
+| Alle SIMBAD-Server blockieren | Verständliche Meldung; Offline-Katalog und freie Entfernung bleiben nutzbar |
+| Ergebnis ohne Fehlerangaben übernehmen | Leeres Fehlerfeld; keine numerische Ergebnisspanne |
+| Während einer Suche Namen ändern, Bild wechseln oder abbrechen | Kein verspätetes altes Ergebnis |
+| Online-Wert übernehmen, anschließend Entfernung ändern | Online-Herkunft entfernt, manuelle Eingabe gilt |
+| Mit bekanntem Maßstab messen und PNG/JPEG mit Info-Leiste exportieren | Gewählte Objektentfernung und Quelle im Ergebnis und Export |
 
 ## Mondbilder
 
@@ -71,13 +125,13 @@ Bei einer Sonnensystemaufnahme mit genügend sichtbaren Sternen kann „Sternfel
 ## Automatische Regressionen
 
 ```sh
-node --test tests/skysolver.test.cjs
+node --test tests/*.test.cjs
 ```
 
 Die Tests benötigen Node.js ab Version 18 und keine Zusatzpakete. Sie führen das vollständige App-Script mit nachgebildeten DOM-, Canvas- und API-Schnittstellen aus. Es werden keine echten Bilder übertragen.
 
 Prüfumfang: Rückrechnung auf Originalpixel, getrennte Mond-Einheiten, Ablehnung unsicherer oder widersprüchlicher Antworten, gegenseitige Auswahl der Kalibrierungswege, projizierte Mondgrößen, Exportgrundlage, Bild-/Objektwechsel, Lade-Rennen, Abbruch, späte Antworten, Zeitüberschreitung, Rate-Limits, Server-/Netzwerkfehler und Größenbegrenzung.
 
-**Stand bei Erstellung:** 45 Logiktests erfolgreich in einer JavaScript-Laufzeit ausgeführt; beide Inline-Scripts auf Syntax geprüft. Der Node-Aufruf wird zusätzlich durch den auf diesen Branch begrenzten Workflow „SkySolver test branch“ auf GitHub ausgeführt; sein Status steht im Actions-Reiter. Echte Bilddekodierung/PNG-Erzeugung, visuelle Browserprüfungen und ein echter API-Solving-Durchlauf stehen mit den eigenen Aufnahmen noch aus.
+**Stand dieser Erweiterung:** 76 automatisierte Regressionen erfolgreich (45 Solver- und 31 Objektsuche-Tests). Die Tests führen das vollständige App-Script mit nachgebildetem DOM/Canvas/Netzwerk aus. Beide Inline-Scripts wurden zusätzlich auf Syntax geprüft. Echte SIMBAD-Abfragen und deren Auswertung sind wie oben dokumentiert getestet. Eine visuelle Browserprüfung dieser Erweiterung war in dieser Sitzung nicht möglich, da beide verfügbaren Browser den lokalen Testserver nicht erreichen konnten; insbesondere Darstellung, Dateiaufruf in Edge/Firefox/Safari und Export mit echten Bildern praktisch prüfen. Die zuvor vom Nutzer bestätigte Solver-Funktion wird durch die bestehenden Regressionen geschützt.
 
 API-Referenz: https://skysolver.app/de/api-docs

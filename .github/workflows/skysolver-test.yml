@@ -24,4 +24,4 @@ jobs:
           git fetch --depth 1 origin "$TEST_COMMIT"
           git checkout --detach FETCH_HEAD
       - name: Run regression tests without external dependencies
-        run: node --test tests/skysolver.test.cjs
+        run: node --test tests/*.test.cjs
