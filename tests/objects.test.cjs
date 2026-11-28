@@ -17,7 +17,7 @@ test('Start, Eingabe und Offline-Katalog senden keine Anfrage',()=>{
  const a=app();a.set('cat','M42').fire('input');assert.equal(a.elements.d.value,'');a.elements.obLocal.click();assert.ok(a.calc().dly>0);assert.equal(a.requests.length,0);
 });
 test('Online-Suche sendet nur den Objektnamen und sichere GET-Optionen',async()=>{
- const a=app({fetch:async()=>response(table([row()]))});a.image();await a.objectSearch();const r=a.requests[0];
+ const a=app({fetch:async()=>response(table([row()]))});a.image();a.set("cat","M31");await a.objectSearch();const r=a.requests[0];
  assert.match(r.url,/^https:\/\/simbad.cfa.harvard.edu/);assert.match(decodeURIComponent(r.url),/M31/);assert.equal(r.init.method,'GET');assert.equal(r.init.body,undefined);
  for(const [key,value] of Object.entries({mode:'cors',credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'}))assert.equal(r.init[key],value);
  assert.equal(a.elements.d.value,'');assert.equal(a.OB.candidates.length,1);assert.equal(a.elements.obResult.classList.contains('hide'),false);
@@ -78,7 +78,7 @@ test('Unbekannte, nichtnumerische oder fehlende Entfernungen und Grenzen werden 
  const a=app();for(const extra of [{unit:'mag'},{dist:null},{dist:'100'},{dist:0},{dist:-3},{dist:Infinity},{dist:1e20},{qual:'<'},{qual:'>'},{method:'redshift'}])assert.equal(a.LSMObjects.parse(table([row(extra)]),'SIMBAD').candidates.length,0);
 });
 test('Fehlende Fehler werden niemals als Null oder pauschale zehn Prozent übernommen',async()=>{
- const a=app({fetch:async()=>response(table([row({minus_err:null,plus_err:null})]))});await a.objectSearch();a.objectApply();assert.equal(a.elements.er.value,'');
+ const a=app({fetch:async()=>response(table([row({minus_err:null,plus_err:null})]))});a.image();a.set("cat","M31");await a.objectSearch();a.objectApply();assert.equal(a.elements.er.value,'');
  assert.equal(a.calc().distUnknown,true);assert.ok(Number.isNaN(a.calc().dLo));assert.match(a.basis(a.calc()).dist,/Unsicherheit nicht beziffert/);
  a.set('fl','480');a.set('pxd','3,76');a.S.shapes.push({t:'l',a:{x:0,y:0},b:{x:100,y:0},col:'#fff'});a.results([]);assert.match(a.elements.res.innerHTML,/keine bezifferte Unsicherheit/);assert.doesNotMatch(a.elements.res.innerHTML,/± 0/);
 });
@@ -132,5 +132,5 @@ test('Null-Fehler und unvollständige Fehlerpaare bleiben unbekannt',()=>{
 });
 test('Übernommene Suchentfernung und Sternfeldkalibrierung arbeiten zusammen',async()=>{
  const a=app({fetch:async url=>url.includes('skysolver.app')?response({solved:true,width:3000,height:2000,scale_arcsec:3.24}):response(table([row()]))});
- a.image();await a.solverStart();await a.objectSearch();a.objectApply();assert.equal(a.calc().sc,1.62);assert.equal(a.calc().psUse,true);assert.equal(a.calc().auto.kind,'stars');assert.ok(a.size(a.calc(),100).k>0);assert.match(a.basis(a.calc()).dist,/SIMBAD/);
+ a.image();a.set("cat","M31");await a.solverStart();await a.objectSearch();a.objectApply();assert.equal(a.calc().sc,1.62);assert.equal(a.calc().psUse,true);assert.equal(a.calc().auto.kind,'stars');assert.ok(a.size(a.calc(),100).k>0);assert.match(a.basis(a.calc()).dist,/SIMBAD/);
 });

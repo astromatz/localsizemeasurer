@@ -2,15 +2,17 @@
 
 # LocalSizeMeasurer
 
-> **Testbranch: SkySolver und Objektsuche · Web v1.5.1-test**
+> **Testbranch: SkySolver und Objektsuche · Web v1.6.0-test**
 >
 > Diese Version liegt ausschließlich auf `codex/skysolver-test`. `main`, die veröffentlichte GitHub-Pages-App und das PixInsight-Script bleiben unverändert.
 >
 > **Zum Ausprobieren:** [index.html dieses Branches öffnen](https://github.com/astromatz/localsizemeasurer/blob/codex/skysolver-test/index.html), über **Download raw file** herunterladen und lokal per Doppelklick im Browser öffnen. Für Online-Solving und Online-Objektsuche ist eine Internetverbindung nötig.
 >
-> **Neu in Schritt 3:** Objekt eingeben → **Online suchen** → Literaturwert mit Quelle prüfen → **Entfernung übernehmen**. SIMBAD wird zuerst bei Harvard, dann bei IDIA und als letzter Rückfall in Straßburg abgefragt. Bei Fehlern, Zeitüberschreitung oder fehlenden Entfernungsdaten wird automatisch weitergeschaltet. Der zuletzt erfolgreiche Server wird für die laufende Sitzung bevorzugt. **Katalogwert laden (offline)** funktioniert ohne Netzwerk.
+> **Online-Entfernungssuche:** Objekt eingeben → **Online suchen** → Literaturwert mit Quelle prüfen → **Entfernung übernehmen**. SIMBAD wird zuerst bei Harvard, dann bei IDIA und als letzter Rückfall in Straßburg abgefragt. Bei Fehlern, Zeitüberschreitung oder fehlenden Entfernungsdaten wird automatisch weitergeschaltet. Der zuletzt erfolgreiche Server wird für die laufende Sitzung bevorzugt. **Katalogwert laden (offline)** funktioniert ohne Netzwerk.
 >
 > Die Suche überträgt nur den Objektnamen, kein Bild. Verfügbare Fehlerangaben und Quellen erscheinen auch in der Messgrundlage bzw. im Export. Fehlende Fehlerangaben bleiben unbekannt. NED wird im Browser wegen fehlender CORS-Freigabe des geprüften Endpunkts nicht direkt eingebunden. Die folgenden Angaben zur Web-App beschreiben die veröffentlichte Hauptversion.
+>
+> **Neue Nutzerführung:** **Bild laden → Messung vorbereiten → Messen.** In der Vorbereitung stehen Solving und Objektsuche gemeinsam oben. Erfolgreiche Kalibrierungen und übernommene Entfernungen erscheinen als kompakte Anzeigen mit „Ändern“. Die Statuszeile nennt noch fehlende Angaben; „Jetzt messen“ wird erst freigegeben, wenn die Berechnungsgrundlage vorliegt. Kamera, Optik und Fragen zur Bildbearbeitung sind über aufklappbare manuelle Eingaben erreichbar. Nach erfolgreichem Solving sind sie nicht erforderlich. Beim bestätigten Mondmaßstab ist eine Entfernung nur für die Winkelanzeige nötig. Sonne und Planeten ohne Sterne führen direkt zu den manuellen Wegen. Hinweise und Datenschutz sind über einen separaten Knopf erreichbar.
 >
 > Anleitung, Grenzen und Prüffälle: [TESTING_SKYSOLVER.md](TESTING_SKYSOLVER.md).
 
@@ -104,7 +106,7 @@ Details stehen in der Dokumentation.
 
 - **Lokal oder optional online:** Messen und Export laufen im Browser. Erst mit „Bildkopie senden und lösen“ wird eine gegebenenfalls verkleinerte PNG-Kopie ohne Messungen und ohne Metadaten der Originaldatei an SkySolver geschickt. Laut Anbieter werden Bilder und Ergebnisse nicht gespeichert.
 - **Sternfeld-Solving:** Bestimmt den Winkelmaßstab, rechnet ihn auf die Originalauflösung zurück und verwendet ihn statt der Optikangaben. Der Wert gilt in der Bildmitte; bei größeren Bildfeldern kann der lokale Maßstab abweichen. Panorama-/Fisheye-Projektionslösungen werden nicht als konstante Kalibrierung übernommen.
-- **Mond-Solving:** Eigener Endpunkt, ausschließlich sicher bestätigte Lösungen. Die projizierten Kilometerwerte werden direkt aus km/Pixel berechnet. Keine Oberflächenstrecken; der Abstand in Schritt 3 dient nur der ungefähren Winkelanzeige. Eine numerische Messunsicherheit wird nicht behauptet.
+- **Mond-Solving:** Eigener Endpunkt, ausschließlich sicher bestätigte Lösungen. Die projizierten Kilometerwerte werden direkt aus km/Pixel berechnet. Keine Oberflächenstrecken; die optionale Entfernung in der Vorbereitung dient nur der ungefähren Winkelanzeige. Eine numerische Messunsicherheit wird nicht behauptet.
 - **Sonne und Planeten:** Ohne Sternfeld gibt es keinen passenden SkySolver-Endpunkt. Optikangaben oder manuelle Bildskala bleiben verfügbar; bei sichtbaren Sternen kann Sternfeld-Solving versucht werden.
 - **Bildwechsel:** Automatische und manuelle Kalibrierungen werden verworfen. Verspätete Antworten und veraltete Ladevorgänge können kein neues Bild überschreiben.
 - **Vier Schritte:** Bild prüfen → Optik → Entfernung → Messen. Ein fünfter Reiter „Hinweise“ enthält Version, Credits und Datenschutz.

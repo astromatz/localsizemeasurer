@@ -2,7 +2,7 @@
 
 ## Abweichender Stand dieses Testbranches
 
-Branch `codex/skysolver-test`: Web-App **v1.5.1-test**, optionale SkySolver-Integration und SIMBAD-Entfernungssuche. Die folgenden historischen Angaben „kein Upload / keine Astrometrie“ beschreiben die bisherige Hauptversion und gelten hier nur ohne aktives Online-Solving. Der Nutzer hat diese Testintegration ausdrücklich beauftragt.
+Branch `codex/skysolver-test`: Web-App **v1.6.0-test**, optionale SkySolver-Integration und SIMBAD-Entfernungssuche. Die folgenden historischen Angaben „kein Upload / keine Astrometrie“ beschreiben die bisherige Hauptversion und gelten hier nur ohne aktives Online-Solving. Der Nutzer hat diese Testintegration ausdrücklich beauftragt.
 
 - `main`, GitHub-Pages-Einstellung, PixInsight-Script und Update-Pakete nicht verändern oder mergen.
 - Alles bleibt in der eigenständig lokal nutzbaren `index.html`.
@@ -13,6 +13,9 @@ Branch `codex/skysolver-test`: Web-App **v1.5.1-test**, optionale SkySolver-Inte
 - Bildwechsel verwirft jede Kalibrierung und bricht laufende Anfragen ab. Generationsnummern schützen vor verspäteten Antworten und Datei-Ladevorgängen.
 - Objektsuche: expliziter Suchklick, direkte JSON-TAP-Abfragen mit CORS und ohne Cookies/Referrer. Offizielle Server Harvard → IDIA → Straßburg, je 12 s Timeout, bei Fehler oder fehlender geeigneter Entfernung weiter. Letzten Erfolg in der Sitzung bevorzugen, ausgefallene Server 5 Minuten hinten anstellen; kein dauerhaftes Speichern.
 - Literaturwerte separat anzeigen und erst nach ausdrücklichem Übernehmen einsetzen; Herkunft in Messgrundlage und Export erhalten. Unbekannte Fehler niemals durch 0 % oder Standardwerte ersetzen. Keine Schätzung aus Nachbarsternen, keine Rotverschiebungs-Näherung. NED ist am getesteten Endpunkt nicht CORS-fähig und wird nicht über fremde Proxys abgefragt.
+- Nutzerführung v1.6: drei Schritte (intern 0=Bild, 1=Vorbereitung, 2=Messen), Hinweise separat (3). Beide Online-Hilfen gemeinsam im Vorbereitungsschritt. Erfolgreiches Solving und explizit übernommene Distanzen klappen ihre Eingaben zu; „Ändern“ erhält alle Werte und öffnet sie wieder. Keine fiktiven Kamera-/Brennweitenwerte aus einem Maßstab erzeugen.
+- `scaleReady()`/`measurementReady()` steuern Status, Navigation, Messdarstellung und Export einheitlich. Die Original-/Binning-Fragen gelten nur für den Optikweg; ein aktivierter gültiger Plate-Solve benötigt sie nicht. Verifizierte Mond-km/Pixel reichen auch ohne Distanz; dann keine Winkelanzeige. Sonne/Planeten ohne Sterne: manuelle Wege offen, Himmelskörper ohne Mondvorbelegung wählen. Neues Bild verwirft auch die alte Zielentfernung und Quellenzuordnung.
+- `UI.scaleEdit`/`UI.distEdit` steuern nur die Darstellung; Eingaben werden beim Tippen nicht automatisch zugeklappt. „Angaben verwenden“ beendet die manuelle Eingabe. Online-Distanzen weiterhin ausschließlich per „Entfernung übernehmen“. Quellen und unbekannte Fehler auch in den kompakten Anzeigen erhalten.
 - `node --test tests/*.test.cjs`: Regressionen mit simulierten DOM-/Canvas-/API-Schnittstellen. Echte Browser-/API-Tests siehe `TESTING_SKYSOLVER.md`.
 
 ---

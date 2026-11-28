@@ -1,4 +1,4 @@
-# SkySolver-Testversion v1.5.1-test
+# SkySolver-Testversion v1.6.0-test
 
 Die Testversion liegt ausschließlich im Branch `codex/skysolver-test`. Die veröffentlichte App unter https://astromatz.github.io/localsizemeasurer/ bleibt unverändert. Bitte zum Ausprobieren weder den Branch mergen noch die GitHub-Pages-Quelle umstellen.
 
@@ -6,22 +6,35 @@ Die Testversion liegt ausschließlich im Branch `codex/skysolver-test`. Die ver�
 
 1. [index.html im Testbranch](https://github.com/astromatz/localsizemeasurer/blob/codex/skysolver-test/index.html) öffnen.
 2. Oben rechts im Dateibereich **Download raw file** verwenden (Download-Symbol). Die Datei als `index.html` speichern.
-3. Die heruntergeladene Datei per Doppelklick in einem aktuellen Edge, Chrome, Firefox oder Safari öffnen. Im Kopf muss **Testversion v1.5.1-test** stehen.
-4. Ein eigenes, bereits gestrecktes Astrofoto laden und die Frage zum Bildzustand beantworten. Bei unbekannter Bearbeitung ist „Weiß ich nicht“ passend.
-5. In Schritt 2 die Bildart wählen und **Bildkopie senden und lösen** drücken. Die Verbindung zu SkySolver wird erst bei diesem Klick aufgebaut. Die separate SIMBAD-Verbindung startet nur über „Online suchen“ in Schritt 3. Die generierte Demo hat keine echte Himmelsposition und lässt sich absichtlich nicht lösen.
+3. Die heruntergeladene Datei per Doppelklick in einem aktuellen Edge, Chrome, Firefox oder Safari öffnen. Im Kopf muss **Testversion v1.6.0-test** stehen.
+4. Ein eigenes, bereits gestrecktes Astrofoto laden und die Bildart wählen: Sternfeld/Deep-Sky, Mond oder Sonne/Planet ohne Sterne. Mit **Messung vorbereiten** fortfahren. Fragen zu Originalbild und Bearbeitung sind erst beim manuellen Optikweg nötig.
+5. In Schritt 2 **Bildkopie senden und lösen** drücken. Daneben lässt sich die Entfernung online suchen und ausdrücklich übernehmen. Bei vollständigen Angaben erscheint **Bereit zum Messen**; **Jetzt messen** führt zu Schritt 3. Die Verbindung zu SkySolver wird erst bei diesem Klick aufgebaut. Die separate SIMBAD-Verbindung startet nur über „Online suchen“ in Schritt 2. Die generierte Demo hat keine echte Himmelsposition und lässt sich absichtlich nicht lösen.
 
 Eine Branch-Adresse unter der bisherigen GitHub-Pages-URL ist kein separater Testserver. Diese Version wird lokal geöffnet.
+
+## Dynamische Vorbereitung (v1.6)
+
+- **Drei Schritte:** Bild laden → Messung vorbereiten → Messen. Hinweise/Datenschutz sind ein separater Knopf im Kopfbereich; Zurück führt zur zuvor verwendeten Seite.
+- In der gemeinsamen Vorbereitung stehen Maßstab und Entfernung nebeneinander (Desktop) bzw. untereinander (kleine Bildschirme). Beide Online-Hilfen können zuerst genutzt werden. Es gibt keinen automatischen Upload oder automatischen Start einer Suche.
+- Erfolgreiches Solving zeigt den aktiven Maßstab und ausdrücklich **Keine Kamera- oder Optikangaben erforderlich**. Die manuellen Angaben sind eingeklappt und jederzeit über **Ändern** oder **Optikangaben zur Kontrolle ergänzen** erreichbar. Kamera/Brennweite werden nicht aus dem Maßstab erfunden.
+- Eine gefundene Entfernung ist vor **Entfernung übernehmen** noch nicht bestätigt. Die Statuszeile nennt **Entfernung noch auswählen und übernehmen**. Nach Übernahme erscheinen Objekt, Entfernung, Quelle und Unsicherheit in einer kompakten Anzeige mit **Ändern**; das bisherige Formular klappt zu.
+- Manuelle Eingaben klappen beim Tippen nicht unerwartet zu. **Angaben verwenden** bestätigt die Darstellung. Die Rechenwerte werden wie bisher direkt aktualisiert.
+- **Jetzt messen** und der Reiter **Messen** sind gesperrt, solange Angaben fehlen, das Bild lädt oder eine Online-Bestimmung läuft. Der direkte Sprung zum Messen und der Export verwenden dieselbe Bereitschaftsprüfung. Nach Abschluss wird nicht automatisch die Seite gewechselt.
+- Der Optikweg verlangt weiterhin die Original-/Bearbeitungsangaben, einschließlich Faktor bei zusätzlichem Zuschnitt. Ein gültiger aktivierter Plate-Solve oder eine Mondkalibrierung benötigt diese Angaben nicht.
+- Beim Mond reichen verifizierte km/Pixel für die projizierte Größe. Ohne Entfernung ist die Winkelanzeige nicht verfügbar; Kilometerwerte, Maßstabsleiste und Export funktionieren weiterhin. Eine Referenzentfernung oder eigene Entfernung kann über **Entfernung für Winkelanzeige ergänzen** geöffnet werden.
+- Sonne/Planeten ohne Sterne öffnen sofort die manuellen Wege. Der Himmelskörper muss gewählt werden; kein versehentlicher Mondabstand wird als Planetenentfernung angeboten.
+- Neues Bild verwirft auch die alte Deep-Sky-Entfernung und ihre Quellenzuordnung. Optik-Profile bleiben nutzbar.
 
 ## Deep-Sky und Sternfelder
 
 - „Sternfeld / Deep-Sky“ wählen.
 - Nach Erfolg erscheint der auf die Originalauflösung bezogene Maßstab in Bogensekunden/Pixel. Die Kalibrierung ist automatisch aktiviert; Kamera und Brennweite sind dann optional.
-- Die Entfernung des Zielobjekts in Schritt 3 bleibt erforderlich. Sie wird durch Solving nicht ermittelt.
+- Die Entfernung des Zielobjekts in Schritt 2 bleibt erforderlich. Sie wird durch Solving nicht ermittelt.
 - Die App nutzt zunächst einen konstanten Maßstab aus der Bildmitte. Bei Weitwinkelbildern kann der örtliche Maßstab abweichen. Panorama-/Fisheye-Projektionslösungen werden deshalb nicht als konstante Kalibrierung übernommen.
 - Falls Optikangaben vorliegen, bleibt ihr Vergleich mit der gelösten Skala sichtbar.
 - Manuelle Bildskala und automatische Kalibrierung können sich gegenseitig ablösen; der jeweils aktivierte Weg wird als Quelle angezeigt.
 
-## Objektsuche in Schritt 3
+## Objektsuche in Schritt 2
 
 1. Objektname eingeben, z. B. **M31**, **NGC 7000** oder **Melotte 15**. Bekannte deutsche Namen und vollständige Einträge aus der Vorschlagsliste werden auf die Katalognummer abgebildet.
 2. **Online suchen** klicken. Es wird nur der Name übermittelt, kein Bild und keine Messdaten. Vor diesem Klick keine SIMBAD-Anfragen.
@@ -122,6 +135,21 @@ Bei einer Sonnensystemaufnahme mit genügend sichtbaren Sternen kann „Sternfel
 | PNG-/JPEG-Export mit Info-Leiste | Originalauflösung, richtige Quelle und passende Messgrundlage |
 | Lokale Datei in Edge/Chrome, Firefox und Safari | Upload-CORS, Dateiimport und Export praktisch prüfen |
 
+## Zusätzliche Prüfungen der neuen Nutzerführung
+
+| Prüfung | Erwartung |
+|---|---|
+| Bild laden, ohne Original-/Binning-Fragen zu beantworten | Vorbereitung erreichbar; keine Netzwerkanfrage |
+| Solving erfolgreich, Kamera/Brennweite leer | Maßstab bestätigt, Optik eingeklappt, keine weiteren Optikangaben gefordert |
+| Suchtreffer vorhanden, noch nicht übernommen | Konkreter Hinweis zum Übernehmen; ohne bisherige Entfernung bleibt Messen gesperrt |
+| Entfernung übernehmen | Kompakte Anzeige mit Quelle; „Jetzt messen“ freigegeben, falls Maßstab vorhanden |
+| „Ändern“ und manuelle Korrektur | Werte erhalten, Herkunft angepasst, Formular bleibt beim Tippen offen |
+| Solving scheitert oder Server offline | Fehlermeldung und manueller Maßstabsweg erreichbar/geöffnet |
+| Mondkalibrierung, Distanzfeld leer | Kilometerwerte und Export möglich; Winkel unbekannt |
+| Sonne/Planet ohne Sterne wählen | Manuelle Wege direkt offen; Himmelskörper explizit wählen |
+| Neues Bild oder andere Bildart | Keine alte bestätigte Zielentfernung oder unpassende Kalibrierung weiterverwendet |
+| Hinweise öffnen und Zurück | Vorheriger Schritt mit Werten und Messungen erhalten |
+
 ## Automatische Regressionen
 
 ```sh
@@ -132,6 +160,6 @@ Die Tests benötigen Node.js ab Version 18 und keine Zusatzpakete. Sie führen d
 
 Prüfumfang: Rückrechnung auf Originalpixel, getrennte Mond-Einheiten, Ablehnung unsicherer oder widersprüchlicher Antworten, gegenseitige Auswahl der Kalibrierungswege, projizierte Mondgrößen, Exportgrundlage, Bild-/Objektwechsel, Lade-Rennen, Abbruch, späte Antworten, Zeitüberschreitung, Rate-Limits, Server-/Netzwerkfehler und Größenbegrenzung.
 
-**Stand dieser Erweiterung:** 76 automatisierte Regressionen erfolgreich (45 Solver- und 31 Objektsuche-Tests). Die Tests führen das vollständige App-Script mit nachgebildetem DOM/Canvas/Netzwerk aus. Beide Inline-Scripts wurden zusätzlich auf Syntax geprüft. Echte SIMBAD-Abfragen und deren Auswertung sind wie oben dokumentiert getestet. Eine visuelle Browserprüfung dieser Erweiterung war in dieser Sitzung nicht möglich, da beide verfügbaren Browser den lokalen Testserver nicht erreichen konnten; insbesondere Darstellung, Dateiaufruf in Edge/Firefox/Safari und Export mit echten Bildern praktisch prüfen. Die zuvor vom Nutzer bestätigte Solver-Funktion wird durch die bestehenden Regressionen geschützt.
+**Stand dieser Erweiterung:** 100 automatisierte Regressionen erfolgreich (45 Solver-, 31 Objektsuche- und 24 Tests der dynamischen Vorbereitung). Die Tests führen das vollständige App-Script mit nachgebildetem DOM/Canvas/Netzwerk aus. Beide Inline-Scripts wurden zusätzlich auf Syntax geprüft. Echte SIMBAD-Abfragen und deren Auswertung sind wie oben dokumentiert getestet. Die HTML-Struktur wurde zusätzlich auf korrekte Verschachtelung und Zuordnung der Eingaben zum Vorbereitungsschritt geprüft. Eine visuelle Browserprüfung war in dieser Sitzung nicht möglich: Die Browser konnten den lokalen Testserver nicht erreichen; eine eingebettete Testseite wurde durch die Browserrichtlinie abgelehnt. Insbesondere Darstellung, Dateiaufruf in Edge/Firefox/Safari und Export mit echten Bildern praktisch prüfen. Die zuvor vom Nutzer bestätigte Solver-Funktion wird durch die bestehenden Regressionen geschützt.
 
 API-Referenz: https://skysolver.app/de/api-docs
