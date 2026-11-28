@@ -1,10 +1,10 @@
 # CLAUDE.md – LocalSizeMeasurer (LSM)
 
-## Abweichender Stand dieses Testbranches
+## Aktueller Stand: Web-App 1.6.0
 
-Branch `codex/skysolver-test`: Web-App **v1.6.0-test**, optionale SkySolver-Integration und SIMBAD-Entfernungssuche. Die folgenden historischen Angaben „kein Upload / keine Astrometrie“ beschreiben die bisherige Hauptversion und gelten hier nur ohne aktives Online-Solving. Der Nutzer hat diese Testintegration ausdrücklich beauftragt.
+Web-App **v1.6.0** wird nach dem vom Nutzer bestätigten Test über `main` und GitHub Pages veröffentlicht. Enthalten sind optionales SkySolver-Solving, SIMBAD-Entfernungssuche und die dynamische Messvorbereitung. Die folgenden historischen Angaben „kein Upload / keine Astrometrie“ gelten nur ohne aktive Online-Hilfen.
 
-- `main`, GitHub-Pages-Einstellung, PixInsight-Script und Update-Pakete nicht verändern oder mergen.
+- Die Veröffentlichung und der Merge nach `main` wurden vom Nutzer ausdrücklich beauftragt. Der abgeschlossene Testbranch kann danach entfernt werden. PixInsight-Script und Update-Pakete bleiben bei dieser Web-Veröffentlichung unverändert.
 - Alles bleibt in der eigenständig lokal nutzbaren `index.html`.
 - Sternfelder: `POST /api/v1/solve/image`, PNG-Kopie mit maximal 3000 Pixeln auf der langen Seite; Maßstab mit dem exakten isotropen Kopierfaktor auf Originalpixel umrechnen.
 - Mond: `POST /api/v1/solve/moon`, maximal 2048 Pixel. Nur `verified` akzeptieren. `scale_km_px` niemals mit Bogensekunden/Pixel verwechseln. Direkte projizierte Kilometergrößen, keine selenografischen Oberflächenstrecken. Entfernung nur für ungefähre Winkelanzeige; keine erfundene numerische Unsicherheit.
@@ -16,7 +16,7 @@ Branch `codex/skysolver-test`: Web-App **v1.6.0-test**, optionale SkySolver-Inte
 - Nutzerführung v1.6: drei Schritte (intern 0=Bild, 1=Vorbereitung, 2=Messen), Hinweise separat (3). Beide Online-Hilfen gemeinsam im Vorbereitungsschritt. Erfolgreiches Solving und explizit übernommene Distanzen klappen ihre Eingaben zu; „Ändern“ erhält alle Werte und öffnet sie wieder. Keine fiktiven Kamera-/Brennweitenwerte aus einem Maßstab erzeugen.
 - `scaleReady()`/`measurementReady()` steuern Status, Navigation, Messdarstellung und Export einheitlich. Die Original-/Binning-Fragen gelten nur für den Optikweg; ein aktivierter gültiger Plate-Solve benötigt sie nicht. Verifizierte Mond-km/Pixel reichen auch ohne Distanz; dann keine Winkelanzeige. Sonne/Planeten ohne Sterne: manuelle Wege offen, Himmelskörper ohne Mondvorbelegung wählen. Neues Bild verwirft auch die alte Zielentfernung und Quellenzuordnung.
 - `UI.scaleEdit`/`UI.distEdit` steuern nur die Darstellung; Eingaben werden beim Tippen nicht automatisch zugeklappt. „Angaben verwenden“ beendet die manuelle Eingabe. Online-Distanzen weiterhin ausschließlich per „Entfernung übernehmen“. Quellen und unbekannte Fehler auch in den kompakten Anzeigen erhalten.
-- `node --test tests/*.test.cjs`: Regressionen mit simulierten DOM-/Canvas-/API-Schnittstellen. Echte Browser-/API-Tests siehe `TESTING_SKYSOLVER.md`.
+- `node --test tests/*.test.cjs`: Regressionen mit simulierten DOM-/Canvas-/API-Schnittstellen. Echte Browser-/API-Tests siehe `TESTING.md`.
 
 ---
 

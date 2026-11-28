@@ -1,9 +1,12 @@
-name: SkySolver test branch
+name: Web app tests
 
 on:
   push:
     branches:
-      - codex/skysolver-test
+      - main
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
 
 permissions:
