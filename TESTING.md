@@ -1,12 +1,14 @@
-# Web-App 1.6.2 – Tests und Grenzen
+# Web-App 1.6.3 – Tests und Grenzen
 
-Die Web-App 1.6.2 wird nach bestätigtem Nutzertest auf `main` veröffentlicht. Gegenüber 1.6.1: „Hinweise“ neu gegliedert (Grenzen der Ergebnisse, Rechenannahmen, Credits, Datenschutz – Datenschutz inhaltlich unverändert), Schritt 2 mit „Automatisch (Internetverbindung nötig)“ und „Ohne Internet: …“, Objektname oben und „Katalogwert laden“ im Offline-Teil, Vergleichsfaktoren mit zwei signifikanten Stellen, Hinweiszeile unter den Ergebnissen, Kugelform-Hinweis bei Mond/Planeten auch im manuellen Weg, Statusleiste erst ab Schritt 2. Rechnung, Solving und Objektsuche sind unverändert. Die aktuelle Anwendung steht unter https://astromatz.github.io/localsizemeasurer/. Das PixInsight-Script 2.4.3 ändert gegenüber 2.4.2 nur die Dokumentation; das Update-Paket ist neu gebaut.
+Die Web-App 1.6.3 ist auf `main` veröffentlicht (06.12.2026). Gegenüber 1.6.2: Die Messbeschriftung verdeckt keine Endpunkte mehr (siehe „Messbeschriftung“), Credits mit vollen Namen. Rechnung, Solving und Objektsuche sind unverändert. Das PixInsight-Script 2.4.4 übernimmt dieselbe Beschriftungsregel im Messfenster und im Export; das Update-Paket ist neu gebaut. Die aktuelle Anwendung steht unter https://astromatz.github.io/localsizemeasurer/.
+
+Vorher (1.6.2): Gegenüber 1.6.1: „Hinweise“ neu gegliedert (Grenzen der Ergebnisse, Rechenannahmen, Credits, Datenschutz – Datenschutz inhaltlich unverändert), Schritt 2 mit „Automatisch (Internetverbindung nötig)“ und „Ohne Internet: …“, Objektname oben und „Katalogwert laden“ im Offline-Teil, Vergleichsfaktoren mit zwei signifikanten Stellen, Hinweiszeile unter den Ergebnissen, Kugelform-Hinweis bei Mond/Planeten auch im manuellen Weg, Statusleiste erst ab Schritt 2. Rechnung, Solving und Objektsuche sind unverändert. Die aktuelle Anwendung steht unter https://astromatz.github.io/localsizemeasurer/. Das PixInsight-Script 2.4.3 ändert gegenüber 2.4.2 nur die Dokumentation; das Update-Paket ist neu gebaut.
 
 ## Web-App öffnen und prüfen
 
 1. [index.html auf main](https://github.com/astromatz/localsizemeasurer/blob/main/index.html) öffnen.
 2. Oben rechts im Dateibereich **Download raw file** verwenden (Download-Symbol). Die Datei als `index.html` speichern.
-3. Die heruntergeladene Datei per Doppelklick in einem aktuellen Edge, Chrome, Firefox oder Safari öffnen. Unter „Hinweise“ muss **Version 1.6.2** stehen.
+3. Die heruntergeladene Datei per Doppelklick in einem aktuellen Edge, Chrome, Firefox oder Safari öffnen. Unter „Hinweise“ muss **Version 1.6.3** stehen.
 4. Ein eigenes, bereits gestrecktes Astrofoto laden und die Bildart wählen: Sternfeld/Deep-Sky, Mond oder Sonne/Planet ohne Sterne. Mit **Messung vorbereiten** fortfahren. Fragen zu Originalbild und Bearbeitung sind erst beim manuellen Optikweg nötig.
 5. In Schritt 2 **Bildkopie senden und lösen** drücken. Daneben lässt sich die Entfernung online suchen und ausdrücklich übernehmen. Bei vollständigen Angaben erscheint **Bereit zum Messen**; **Jetzt messen** führt zu Schritt 3. Die Verbindung zu SkySolver wird erst bei diesem Klick aufgebaut. Die separate SIMBAD-Verbindung startet nur über „Online suchen“ in Schritt 2. Die generierte Demo hat keine echte Himmelsposition und lässt sich absichtlich nicht lösen.
 
@@ -24,6 +26,14 @@ Alternativ kann die veröffentlichte App direkt auf GitHub Pages geprüft werden
 - Beim Mond reichen verifizierte km/Pixel für die projizierte Größe. Ohne Entfernung ist die Winkelanzeige nicht verfügbar; Kilometerwerte, Maßstabsleiste und Export funktionieren weiterhin. Eine Referenzentfernung oder eigene Entfernung kann über **Entfernung für Winkelanzeige ergänzen** geöffnet werden.
 - Sonne/Planeten ohne Sterne öffnen sofort die manuellen Wege. Der Himmelskörper muss gewählt werden; kein versehentlicher Mondabstand wird als Planetenentfernung angeboten.
 - Neues Bild verwirft auch die alte Deep-Sky-Entfernung und ihre Quellenzuordnung. Optik-Profile bleiben nutzbar.
+
+## Messbeschriftung (v1.6.3 / Script 2.4.4)
+
+- **Beim Ziehen** steht der Live-Wert fest oben links im Bildfenster (ca. 8 px Rand). Liegt die laufende Linie, der Kreis oder der Mauszeiger dort, weicht er nach oben rechts aus (notfalls unten rechts; unten links liegt die Legende). Die Live-Werte in der Seitenleiste bzw. die Statuszeile des Scripts bleiben unverändert.
+- **Fertige Linien** sind neben der Linie beschriftet, auf der Seite, die nach oben zeigt (senkrechte Linie: rechts). Die Beschriftung berührt weder Linie noch Endpunkte, auch bei kurzen, flach ansteigenden Linien. Würde sie über den Bildrand hinausragen, steht sie auf der Gegenseite.
+- **Fertige Kreise:** Beschriftung oberhalb des Kreises; liegt der gezogene Randpunkt in der oberen Hälfte, unterhalb.
+- **Export** (Web und Script): gleiche Regel wie für fertige Messungen; Abstände wachsen mit der Schrift.
+- Prüfen: Beispielbild, kurze ansteigende Linie (ca. 35 px) ziehen – beim Ziehen ist der Endpunkt unter dem Mauszeiger frei, danach steht „#1 …“ über der Linie. Eine Linie oben links ziehen – der Live-Wert springt nach oben rechts. Linie direkt am oberen Bildrand – Beschriftung darunter. Bild speichern und die Beschriftungen im Export prüfen.
 
 ## Deep-Sky und Sternfelder
 
@@ -168,5 +178,7 @@ Prüfumfang: Rückrechnung auf Originalpixel, getrennte Mond-Einheiten, Ablehnun
 **Stand 1.6.1:** Nur Hinweistexte geändert. 100 automatisierte Regressionen erfolgreich, beide Inline-Scripts syntaktisch geprüft. In Chrome hell und dunkel ohne Konsolenfehler geöffnet; beim Laden und Öffnen der Hinweise keine Anfrage an externe Server.
 
 **Stand 1.6.2:** 102 automatisierte Regressionen erfolgreich (2 neue: Sichtbarkeit von Statusleiste, Objektname und Offline-Katalog; Rundung der Vergleiche und Ergebnis-Hinweis). In Chrome (1440 px und 390 px, hell und dunkel) mit Beispielbild durchgespielt: Deep-Sky mit Offline-Katalog und manuellem Plate-Solve-Wert, Mond über manuelle Bildskala, Hinweise und Zurück. Keine Konsolenfehler, keine Anfrage an externe Server, keine Überbreite auf schmalem Bildschirm.
+
+**Stand 1.6.3:** 108 automatisierte Regressionen erfolgreich (6 neue in `tests/labels.test.cjs`: fertige Linie in allen Richtungen und Längen 12–150 px ohne Berührung von Strecke und Endpunkt-Marken, Mond-Beispiel 35 px, Bildrand mit Gegenseite, Kreis oben/unten, Live-Beschriftung oben links mit Ausweichen nach oben rechts, Export mit identischer Platzierung). In Chrome (1440 px und 390 px, hell und dunkel) mit Beispielbild: kurze ansteigende Linie, Linie in der Ecke oben links, Export mit Linien am oberen und rechten Rand und Kreis. Keine Konsolenfehler. Script 2.4.4: Syntax geprüft, Platzierungsgeometrie mit denselben Fällen in Node geprüft; Test in PixInsight durch Mathias offen.
 
 API-Referenz: https://skysolver.app/de/api-docs

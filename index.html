@@ -244,7 +244,7 @@ td details summary{cursor:pointer;color:var(--a);font-size:12px}td details div{m
 
 <div class="card hide" id="s4"><h2>Hinweise</h2>
 <div class="ft">
-<p><b>LocalSizeMeasurer Web v1.6.2</b> – Browser-Version des PixInsight-Scripts LocalSizeMeasurer.</p>
+<p><b>LocalSizeMeasurer Web v1.6.3</b> – Browser-Version des PixInsight-Scripts LocalSizeMeasurer.</p>
 <h3 class="sh">Grenzen der Ergebnisse</h3>
 <p>Die App liefert <b>Richtwerte für die Größenordnung</b>, keine wissenschaftlichen Messwerte. Wie belastbar ein Ergebnis ist, hängt vor allem davon ab:</p>
 <ul>
@@ -265,7 +265,7 @@ td details summary{cursor:pointer;color:var(--a);font-size:12px}td details div{m
 <tr><td>Einheiten</td><td>1 Lj = 9,4607 · 10¹² km · 1 AE = 149.597.870,7 km · 1 pc = 3,2616 Lj</td></tr>
 </table>
 <h3 class="sh">Credits</h3>
-<p>Idee und ursprünglicher Excel-Rechner von Rainer und Daniel – <a href="https://www.youtube.com/watch?v=s6AZzTCcYxc" target="_blank" rel="noopener">„Rechner! Ausdehnung pro Pixel in Kilometer bzw. Lichtjahre bei Mond Krater oder Planeten bestimmen“</a> (YouTube). Danke und Gruß an die beiden! Online-Maßstab: <a href="https://skysolver.app/" target="_blank" rel="noopener">SkySolver</a>. Online-Entfernungen: SIMBAD-Datenbank, betrieben vom CDS, Straßburg.</p>
+<p>Idee und ursprünglicher Excel-Rechner von Daniel Nimmervoll und Rainer Raupach – <a href="https://www.youtube.com/watch?v=s6AZzTCcYxc" target="_blank" rel="noopener">„Rechner! Ausdehnung pro Pixel in Kilometer bzw. Lichtjahre bei Mond Krater oder Planeten bestimmen“</a> (YouTube). Danke und Gruß an die beiden! Online-Maßstab: <a href="https://skysolver.app/" target="_blank" rel="noopener">SkySolver</a>. Online-Entfernungen: SIMBAD-Datenbank, betrieben vom CDS, Straßburg.</p>
 <h3 class="sh">Datenschutz</h3>
 <p>Ohne Online-Solving und Online-Objektsuche verarbeitet die App Bilder und Eingaben ausschließlich in deinem Browser. Erst mit „Bildkopie senden und lösen“ überträgt sie eine gegebenenfalls verkleinerte PNG-Kopie ohne Messungen und ohne die Metadaten der Originaldatei an skysolver.app. Dabei erhalten SkySolver und dessen Dienstleister Cloudflare (Auslieferung) und Hetzner (Server) technisch auch deine IP-Adresse. Laut SkySolver werden Bilder, Sternlisten und Ergebnisse weder gespeichert noch protokolliert; siehe <a href="https://skysolver.app/de/privacy" target="_blank" rel="noopener">Datenschutzhinweis</a> und <a href="https://skysolver.app/de/terms" target="_blank" rel="noopener">Nutzungsbedingungen</a> von SkySolver. Ohne diesen Klick wird keine Verbindung zu SkySolver aufgebaut.</p>
 <p>„Online suchen“ sendet nur den eingegebenen Objektnamen an die offiziellen SIMBAD-Server bei Harvard (USA), IDIA (Südafrika) und gegebenenfalls CDS (Frankreich). Bei einem Ausfall oder fehlenden Entfernungsdaten folgen automatisch die weiteren Server. Dabei erhalten diese technisch auch deine IP-Adresse. Das Bild wird bei der Objektsuche nicht übertragen. Ohne Suchklick entsteht keine SIMBAD-Verbindung; der Offline-Katalog benötigt keine Verbindung. Suchergebnisse werden nicht dauerhaft gespeichert.</p>
@@ -274,7 +274,7 @@ td details summary{cursor:pointer;color:var(--a);font-size:12px}td details div{m
 </div>
 <script>
 // ===== Daten =====
-var VERSION="1.6.2";
+var VERSION="1.6.3";
 // Kameras: [Hersteller, Modell, Pixel horizontal, Pixelgröße µm (0 = aus Sensorbreite berechnen), Sensorbreite mm (0 = nicht nötig), Typ c/m, Hinweis]
 // Geprüft 11/2026 gegen Hersteller-, Handbuch- und Händlerangaben. Astrokameras: Pixelgröße laut Hersteller.
 // Foto-Kameras: Pixelgröße = Sensorbreite ÷ Pixelzahl (Hersteller nennen sie meist nicht).
@@ -1049,11 +1049,35 @@ function toI(e){var r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*cv.width/r
  if(S.img){ix=Math.max(0,Math.min(S.img.w,ix));iy=Math.max(0,Math.min(S.img.h,iy))}return{x:ix,y:iy,sx:x,sy:y}}
 // R = {g: Zeichenfläche, v: Ansicht, W/H: Größe, k: Strichstärke/Schrift}
 function shp(R,s,col){var g=R.g,v=R.v,k=R.k,ax=s.a.x*v.s+v.x,ay=s.a.y*v.s+v.y,bx=s.b.x*v.s+v.x,by=s.b.y*v.s+v.y,dx=bx-ax,dy=by-ay;g.strokeStyle=col;g.lineWidth=2*k;g.beginPath();
-if(s.t==="c"){var r=Math.hypot(dx,dy);g.arc(ax,ay,r,0,2*Math.PI);g.moveTo(ax-5*k,ay);g.lineTo(ax+5*k,ay);g.moveTo(ax,ay-5*k);g.lineTo(ax,ay+5*k);g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke();return{x:ax,y:ay-r-8*k,c:1}}
+if(s.t==="c"){var r=Math.hypot(dx,dy);g.arc(ax,ay,r,0,2*Math.PI);g.moveTo(ax-5*k,ay);g.lineTo(ax+5*k,ay);g.moveTo(ax,ay-5*k);g.lineTo(ax,ay+5*k);g.moveTo(ax,ay);g.lineTo(bx,by);g.stroke();return{t:"c",ax:ax,ay:ay,bx:bx,by:by,r:r}}
 var l=Math.hypot(dx,dy),nx=0,ny=1;if(l>.5){nx=-dy/l;ny=dx/l}
-g.moveTo(ax,ay);g.lineTo(bx,by);g.moveTo(ax-5*k*nx,ay-5*k*ny);g.lineTo(ax+5*k*nx,ay+5*k*ny);g.moveTo(bx-5*k*nx,by-5*k*ny);g.lineTo(bx+5*k*nx,by+5*k*ny);g.stroke();return{x:(ax+bx)/2+8*k,y:(ay+by)/2-8*k,c:0}}
-function tag(R,x,y,txt,col,center){var g=R.g,k=R.k;g.font="bold "+(12*k)+"px system-ui,sans-serif";var w=g.measureText(txt).width;if(center)x-=w/2;x=Math.max(4*k,Math.min(R.W-w-8*k,x));y=Math.max(16*k,Math.min(R.H-6*k,y));
- g.fillStyle="rgba(8,9,11,.78)";g.fillRect(x-4*k,y-13*k,w+8*k,18*k);g.fillStyle=col;g.fillText(txt,x,y)}
+g.moveTo(ax,ay);g.lineTo(bx,by);g.moveTo(ax-5*k*nx,ay-5*k*ny);g.lineTo(ax+5*k*nx,ay+5*k*ny);g.moveTo(bx-5*k*nx,by-5*k*ny);g.lineTo(bx+5*k*nx,by+5*k*ny);g.stroke();return{t:"l",ax:ax,ay:ay,bx:bx,by:by,r:0}}
+// Beschriftung platzieren (v1.6.3): fertige Messungen neben der Linie, laufende Messung oben links im Bildfenster
+// (Ausweichen nach oben rechts, notfalls unten rechts; unten links liegt die Legende).
+function ptRectD(px,py,b){var dx=Math.max(b.x-px,0,px-b.x-b.w),dy=Math.max(b.y-py,0,py-b.y-b.h);return Math.hypot(dx,dy)}
+function ptSegD(px,py,ax,ay,bx,by){var dx=bx-ax,dy=by-ay,q=dx*dx+dy*dy,t=q?Math.max(0,Math.min(1,((px-ax)*dx+(py-ay)*dy)/q)):0;return Math.hypot(px-ax-t*dx,py-ay-t*dy)}
+function segCross(a,b,c,d){function o(p,q,r){return (q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0])}var d1=o(c,d,a),d2=o(c,d,b),d3=o(a,b,c),d4=o(a,b,d);return ((d1>0&&d2<0)||(d1<0&&d2>0))&&((d3>0&&d4<0)||(d3<0&&d4>0))}
+function segRectD(ax,ay,bx,by,b){if(ptRectD(ax,ay,b)===0||ptRectD(bx,by,b)===0)return 0;var c=[[b.x,b.y],[b.x+b.w,b.y],[b.x+b.w,b.y+b.h],[b.x,b.y+b.h]],d=Math.min(ptRectD(ax,ay,b),ptRectD(bx,by,b));
+ for(var i=0;i<4;i++){var p=c[i],q=c[(i+1)%4];if(segCross([ax,ay],[bx,by],p,q))return 0;d=Math.min(d,ptSegD(p[0],p[1],ax,ay,bx,by))}return d}
+function tagHits(an,b,pad,ptr){if(segRectD(an.ax,an.ay,an.bx,an.by,b)<pad)return true;
+ if(an.t==="c"){var near=ptRectD(an.ax,an.ay,b),far=0;[[b.x,b.y],[b.x+b.w,b.y],[b.x,b.y+b.h],[b.x+b.w,b.y+b.h]].forEach(function(p){far=Math.max(far,Math.hypot(p[0]-an.ax,p[1]-an.ay))});if(near<=an.r+pad&&far>=an.r-pad)return true}
+ if(ptr){var pb={x:an.bx,y:an.by,w:ptr.w,h:ptr.h};if(!(pb.x>b.x+b.w+pad||pb.x+pb.w<b.x-pad||pb.y>b.y+b.h+pad||pb.y+pb.h<b.y-pad))return true}
+ return false}
+function tagFits(R,b,m){return b.x>=m&&b.y>=m&&b.x+b.w<=R.W-m&&b.y+b.h<=R.H-m}
+function tagClamp(R,b,m){b.x=Math.max(m,Math.min(R.W-b.w-m,b.x));b.y=Math.max(m,Math.min(R.H-b.h-m,b.y));return b}
+function tagBox(R,an,w,h,live){var k=R.k,m=2*k,gap=6*k,b;
+ if(live){var e=8*k,pad=gap+5*k,ptr={w:14*k,h:22*k},cs=[[e,e],[R.W-w-e,e],[R.W-w-e,R.H-h-e]];
+  for(var i=0;i<cs.length;i++){b={x:cs[i][0],y:cs[i][1],w:w,h:h};if(!tagHits(an,b,pad,ptr))return b}
+  return {x:e,y:e,w:w,h:h}}
+ if(an.t==="c"){var up=an.by>=an.ay,ya=an.ay-an.r-gap-h,yb=an.ay+an.r+gap,first={x:an.ax-w/2,y:up?ya:yb,w:w,h:h},second={x:an.ax-w/2,y:up?yb:ya,w:w,h:h};
+  if(tagFits(R,first,m))return first;if(tagFits(R,second,m))return second;return tagClamp(R,first,m)}
+ var dx=an.bx-an.ax,dy=an.by-an.ay,l=Math.hypot(dx,dy),nx=0,ny=-1;
+ if(l>.5){nx=-dy/l;ny=dx/l;if(Math.abs(ny)<1e-6){ny=0;nx=1}else if(ny>0){nx=-nx;ny=-ny}}
+ var mx=(an.ax+an.bx)/2,my=(an.ay+an.by)/2,d=(w/2)*Math.abs(nx)+(h/2)*Math.abs(ny)+gap,
+  p1={x:mx+d*nx-w/2,y:my+d*ny-h/2,w:w,h:h},p2={x:mx-d*nx-w/2,y:my-d*ny-h/2,w:w,h:h};
+ if(tagFits(R,p1,m))return p1;if(tagFits(R,p2,m))return p2;return tagClamp(R,p1,m)}
+function tag(R,an,txt,col,live){var g=R.g,k=R.k;g.font="bold "+(12*k)+"px system-ui,sans-serif";var w=g.measureText(txt).width,b=tagBox(R,an,w+8*k,18*k,live);
+ g.fillStyle="rgba(8,9,11,.78)";g.fillRect(b.x,b.y,b.w,b.h);g.fillStyle=col;g.fillText(txt,b.x+4*k,b.y+13*k);return b}
 function legend(R,o,max){if(!S.shapes.length)return 0;var g=R.g,k=R.k;g.font=(12*k)+"px system-ui,sans-serif";var st=Math.max(0,S.shapes.length-max),rows=[{t:"Messungen ("+S.shapes.length+") – "+(SOL()?"Sonnensystem":"Deepsky"),c:"#e8e8e6"}];
  if(st>0)rows.push({t:"… "+st+" ältere nicht angezeigt",c:"#9aa0a6"});
  for(var i=st;i<S.shapes.length;i++)rows.push({t:legTxt(S.shapes[i],i,o),c:S.shapes[i].col,sw:1});
@@ -1061,8 +1085,8 @@ function legend(R,o,max){if(!S.shapes.length)return 0;var g=R.g,k=R.k;g.font=(12
  var h=rows.length*rh+10*k,x=10*k,y=Math.max(4*k,R.H-10*k-h);g.fillStyle="rgba(8,9,11,.85)";g.fillRect(x,y,w,h);
  rows.forEach(function(r,j){var top=y+5*k+j*rh,tx=x+pad;if(r.sw){g.fillStyle=r.c;g.fillRect(tx,top+4*k,10*k,10*k);tx+=18*k}g.fillStyle=r.c;g.fillText(r.t,tx,top+13*k)});return x+w}
 function drawAll(){if(!S.img)return;var o=calc(),ok=measurementReady(o),R={g:g,v:S.v,W:cv.width,H:cv.height,k:1};g.clearRect(0,0,cv.width,cv.height);g.imageSmoothingEnabled=S.v.s<1;g.drawImage(S.img.el,S.v.x,S.v.y,S.img.w*S.v.s,S.img.h*S.v.s);
-S.shapes.forEach(function(s,i){var an=shp(R,s,s.col);if($("shL").checked)tag(R,an.x,an.y,"#"+(i+1)+(ok?"  "+shortTxt(s,o):""),s.col,an.c)});
-if(S.cur){var an=shp(R,S.cur,"#59d668");if(ok)tag(R,an.x,an.y,shortTxt(S.cur,o),"#59d668",an.c)}
+S.shapes.forEach(function(s,i){var an=shp(R,s,s.col);if($("shL").checked)tag(R,an,"#"+(i+1)+(ok?"  "+shortTxt(s,o):""),s.col,0)});
+if(S.cur){var an=shp(R,S.cur,"#59d668");if(ok)tag(R,an,shortTxt(S.cur,o),"#59d668",1)}
 if(ok&&$("shG").checked)legend(R,o,12);$("zl").textContent="Zoom "+fx(S.v.s*100,0)+" %"}
 function liveVals(s){var o=calc(),px=len(s),z=size(o,px),c=s.t==="c";var h="<div>"+(c?"Durchmesser":"Länge")+"<b>"+fx(px,1)+" px</b></div><div>Winkel<b>"+fAng(z.as)+"</b></div><div>Größe<b>"+fSize(z.k)+"</b></div><div>Vergleich<b>≈ "+fCmp(z.k,0)+"</b><span class=\"src\">"+(SOL()?"Bezug: Erde Ø 12.742 km":"Bezug: Ø 100 AE")+"</span></div>";
 if(c)h+="<div style=\"grid-column:1/-1\">Fläche<b>"+fArea(z.k)+" (≈ "+fCmp(z.k,1)+")</b></div>";$("lv4").innerHTML=h;
@@ -1121,7 +1145,7 @@ function exportCanvas(op){var o=calc(),W=S.img.w,H=S.img.h,k=Math.max(1,Math.max
  c.height=H+bh;if(c.height!==H+bh||c.width!==W)throw Err("Das Bild ist zu groß für den Browser.");
  x.fillStyle="#08090b";x.fillRect(0,0,W,H+bh);x.drawImage(S.img.el,0,0,W,H);
  var R={g:x,v:{s:1,x:0,y:0},W:W,H:H,k:k};
- S.shapes.forEach(function(s,i){var an=shp(R,s,s.col);if(op.lab)tag(R,an.x,an.y,"#"+(i+1)+"  "+shortTxt(s,o),s.col,an.c)});
+ S.shapes.forEach(function(s,i){var an=shp(R,s,s.col);if(op.lab)tag(R,an,"#"+(i+1)+"  "+shortTxt(s,o),s.col,0)});
  var lw=op.leg?legend(R,o,Math.max(3,Math.floor(H*.6/(18*k))-2)):0;
  if(op.bar)scaleBar(R,o,lw);
  if(bh){x.fillStyle="#141517";x.fillRect(0,H,W,bh);x.fillStyle="#2e3133";x.fillRect(0,H,W,Math.max(1,k));x.font=fs+"px system-ui,sans-serif";

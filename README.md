@@ -6,8 +6,8 @@
 
 LocalSizeMeasurer berechnet die projizierte Ausdehnung von Objekten auf deinem Astrofoto. Ziehe Linien oder Kreise über Nebel, Galaxien, Sternhaufen, Mond oder Planeten: Du erhältst Größen in Lichtjahren bzw. Kilometern und anschauliche Vergleiche.
 
-- **[Web-App öffnen](https://astromatz.github.io/localsizemeasurer/)** — Version **1.6.2**, direkt im Browser, ohne PixInsight.
-- **PixInsight-Script 2.4.3** — Installation über das Update-Repository, siehe [unten](#pixinsight-script).
+- **[Web-App öffnen](https://astromatz.github.io/localsizemeasurer/)** — Version **1.6.3**, direkt im Browser, ohne PixInsight.
+- **PixInsight-Script 2.4.4** — Installation über das Update-Repository, siehe [unten](#pixinsight-script).
 
 ## Web-App
 
@@ -63,7 +63,7 @@ Messen und Export laufen in deinem Browser. Ohne die jeweiligen Online-Knöpfe w
 
 ## PixInsight-Script
 
-Aktuelle Version: **2.4.2**, getestet mit PixInsight 1.9.6 (Build 1713). Voraussetzung: PixInsight ab 1.9.4.
+Aktuelle Version: **2.4.4**, getestet mit PixInsight 1.9.6 (Build 1713). Voraussetzung: PixInsight ab 1.9.4.
 
 Das Script verwendet ein in PixInsight geöffnetes Bild. Vorhandene Plate-Solve-Daten oder Brennweite und Pixelgröße aus dem Header dienen als Messgrundlage. Die Entfernung kann bei **SIMBAD und NED** gesucht oder aus dem lokalen Katalog übernommen werden. Deine Bilddaten werden nicht verändert.
 
@@ -115,8 +115,8 @@ Schließt sich das Messfenster über Esc oder das Fenster-X, bietet das Script b
 
 | Datei / Ordner | Inhalt |
 |---|---|
-| `index.html` | Eigenständig nutzbare Web-App 1.6.2 |
-| `LSM_2_4.js` | PixInsight-Script 2.4.3 |
+| `index.html` | Eigenständig nutzbare Web-App 1.6.3 |
+| `LSM_2_4.js` | PixInsight-Script 2.4.4 |
 | `LocalSizeMeasurer_Doc.html` | Ausführliche Script-Dokumentation |
 | `LocalSizeMeasurer.svg` | Gemeinsames Icon |
 | `updates/` | PixInsight-Updatepakete und `updates.xri` |
@@ -138,7 +138,7 @@ Fehler oder eine unplausible Rechnung? Bitte ein [Issue](https://github.com/astr
 
 ## Credits und Lizenz
 
-Die ursprüngliche Idee und die Excel-Tabelle stammen von **Rainer und Daniel**. Herzlichen Dank für die Vorarbeit und die Inspiration!
+Die ursprüngliche Idee und die Excel-Tabelle stammen von **Daniel Nimmervoll und Rainer Raupach**. Herzlichen Dank für die Vorarbeit und die Inspiration!
 
 ▶ [Rechner! Ausdehnung pro Pixel in Kilometer bzw. Lichtjahre bei Mond, Krater oder Planeten bestimmen (YouTube)](https://www.youtube.com/watch?v=s6AZzTCcYxc)
 
