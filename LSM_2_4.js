@@ -14,7 +14,7 @@
 #include <pjsr/StdCursor.jsh>
 
 /*
- * LocalSizeMeasurer v2.4.2
+ * LocalSizeMeasurer v2.4.3
  *
  * Interaktives Mess-Lineal fuer PixInsight (PJSR):
  *  - Echte physikalische Raumdimensionen (Lichtjahre, Lichttage, km, AE)
@@ -56,6 +56,10 @@
  *    nach rsc/icons/script/LocalSizeMeasurer/)
  *  - Icon als Emblem im Kopf des Parameter-Dialogs (fehlt die Datei, bleibt der Kopf wie bisher)
  *
+ * Neu in v2.4.3 (nur Dokumentation, Code unveraendert):
+ *  - Eigener Abschnitt "Grenzen und Genauigkeit der Ergebnisse" mit Rechenannahmen
+ *  - Hinweis zur Datenuebermittlung bei der Online-Suche
+ *
  * Credits & Inspiration:
  *  - Urspruengliche Idee & Excel-Rechner (seit 2021 genutzt): Rainer und Daniel
  *    Quelle: "Rechner! Ausdehnung pro Pixel in Kilometer bzw. Lichtjahre bei Mond Krater oder Planeten bestimmen"
@@ -66,7 +70,7 @@
 // ============================================================================
 // Konstanten & Physikalische Referenzen
 // ============================================================================
-#define VERSION            "2.4.2"
+#define VERSION            "2.4.3"
 #define TITLE              "LocalSizeMeasurer"
 
 var ARCSEC_PER_RAD     = 648000 / Math.PI;          // 206264,806247...

@@ -1,6 +1,18 @@
 # CLAUDE.md – LocalSizeMeasurer (LSM)
 
-## Aktueller Stand: Web-App 1.6.1
+## Aktueller Stand: Web-App 1.6.2 / Script 2.4.3 (Testbranch `claude/grenzen-hinweise-1.6.2`)
+
+Revision „Grenzen der Ergebnisse“ (Sitzung 06.12.2026), von Mathias freigegeben: Antworten (a) Katalogknopf in den Offline-Teil, Rundung **nicht** ins Script, Hinweiszeile bei den Ergebnissen ja, Auslieferung über Testbranch. Merge nach `main` erst nach Mathias' Test.
+- Web „Hinweise“ gegliedert: **Grenzen der Ergebnisse** (Entfernung 1:1 und 5–30 %, Spanne nur aus Entfernung · Objektrand/Streckung · Pixel und Seeing mit Beispiel 480 mm/3,76 µm/3.000 Lj ≈ 0,023 Lj ≈ 1.500 AE · Projektion und Tiefe · Mond/Planeten Randverkürzung, parallel zum Rand messen · Maßstab konstant/Plate-Solve) → **Rechenannahmen** (Tabelle: Formel, Optikmaßstab, Mondkalibrierung, Sonnensystem Ø 100 AE ≈ Kuipergürtel-Rand, Erde Ø 12.742 km, Einheiten) → Credits → Datenschutz (Inhalt unverändert, drei Absätze).
+- Fachlicher Grundsatz: Der relative Pixelfehler hängt von der Linienlänge ab, nicht von der Entfernung. Hauptfehlerquellen in dieser Reihenfolge nennen: Entfernung, Objektrand, Pixel/Seeing, Projektion.
+- Schritt 2: Unterüberschrift „Automatisch (Internetverbindung nötig)“ in beiden Feldern; manuelle Teile „Ohne Internet: Bildskala oder Kamera und Optik“ bzw. „Ohne Internet: Offline-Katalog oder eigene Werte“. Objektname (`#objName`, mit `#catInfo`) steht oben im Entfernungsfeld; „Katalogwert laden“ (`#catOffline`) im Offline-Teil. Beide bei Objektart Sonnensystem ausgeblendet (Wrapper ohne `.tb`, weil `.tb` sonst `.hide` überschreibt).
+- Schritt 3: Hinweiszeile unter der Ergebnistabelle mit Link „Grenzen der Ergebnisse“ (`data-g="3"`). Vergleichskachel mit Bezug (Ø 100 AE bzw. Erde Ø 12.742 km). Messgrundlage „Bildzustand …“; bei Plate-Solve/Mond „ohne Einfluss – Maßstab direkt an diesem Bild bestimmt“ (auch Export-Info-Leiste). Kugelform-Hinweis bei allen Mond-/Planeten-Messungen (nicht bei Komet/Asteroid frei).
+- `fMul`: Vergleichsfaktoren mit 2 signifikanten Stellen (nur Web; Script bleibt bei `formatMultiplier`, Entscheidung Mathias).
+- Statusleiste `#prepBar` erst ab Schritt 2.
+- Script 2.4.3: Code unverändert, nur VERSION/Kopfkommentar. Doku: neuer Abschnitt **5. Grenzen und Genauigkeit der Ergebnisse** (aus Abschnitt 4 herausgelöst, ergänzt, mit Rechenannahmen), Abschnitte 6–10 umnummeriert, Datenübermittlungssatz in Abschnitt 4. Update-Paket `20261206-LocalSizeMeasurer-2.4.3.zip` gebaut (liegt erst nach Merge auf `main` für Nutzer bereit).
+- Bei neuen Grenzen oder Annahmen alle Stellen nachziehen: „Hinweise“ in `index.html`, Doku Abschnitt 5, README „Genauigkeit“.
+
+## Vorheriger Stand: Web-App 1.6.1
 
 Web-App **v1.6.1** (Funktionen wie 1.6.0, nur Hinweistexte ergänzt) wird nach dem vom Nutzer bestätigten Test über `main` und GitHub Pages veröffentlicht. Enthalten sind optionales SkySolver-Solving, SIMBAD-Entfernungssuche und die dynamische Messvorbereitung. Daten verlassen die App nur nach ausdrücklichem Klick auf eine der beiden Online-Hilfen; alles andere läuft im Browser.
 
@@ -22,7 +34,7 @@ Web-App **v1.6.1** (Funktionen wie 1.6.0, nur Hinweistexte ergänzt) wird nach d
 ---
 
 Diese Datei übergibt den Projektstand aus dem claude.ai-Projekt „LSM“ an Claude Code.
-Stand: 06.12.2026 (Script v2.4.2, Web v1.6.1)
+Stand: 06.12.2026 (Script v2.4.3, Web v1.6.2 auf Testbranch)
 
 ## Über den Nutzer (Mathias)
 - Kann nicht programmieren. Bei Code-Änderungen immer **komplette, fertige Dateien** liefern, keine Schnipsel zum Einfügen.
@@ -32,7 +44,7 @@ Stand: 06.12.2026 (Script v2.4.2, Web v1.6.1)
 
 ## Repo-Inhalt (astromatz/localsizemeasurer, Branch main)
 - `index.html` – **LocalSizeMeasurer Web**, Standalone-Web-App (eine HTML-Datei, läuft lokal per Doppelklick und auf GitHub Pages)
-- `LSM_2_4.js` – aktuelles PixInsight-Script (PJSR), v2.4.2
+- `LSM_2_4.js` – aktuelles PixInsight-Script (PJSR), v2.4.3
 - `LocalSizeMeasurer.svg` – Icon (Quelle für Script, Update-Paket, Doku und Web-App)
 - `updates/` + `tools/build_update.py` – PixInsight-Update-Repository
 - Dokumentation (`LocalSizeMeasurer_Doc.html`), `README`, MIT-Lizenz
@@ -43,7 +55,7 @@ Stand: 06.12.2026 (Script v2.4.2, Web v1.6.1)
 - Referenz-Setup zum Testen: Brennweite 480 mm (Apo), Pixel 3,76 µm (ASI2600MC Pro), Entfernung 3000 Lichtjahre.
 - Wichtig: Maus-Events am ImageWindow funktionieren nicht. Interaktion läuft ausschließlich **dialog-intern** (Bitmap in ScrollBox mit eigenen Maus-Handlern).
 - Skalenberechnung in `getPixelscale()` gekapselt; Maßstab kann aus Plate-Solve kommen.
-- Versionsgeschichte: v1.0 → Merge mit v0.93 (gecachte Bitmap, Mausrad-Zoom, AutoSTF per PixelMath) → v2.1 → v2.2 (Plate-Solve-Maßstab, robustere Online-Suche, Eingabe-Parser, Rückfrage vor Beenden) → v2.3 (AE-Ausgabe im Sonnensystem-Modus entfernt, Plausibilitätsprüfung Binning/Debayern/Resample; in PixInsight an einem gelösten Bild getestet) → **v2.4** (Angleichung an die Web-App, siehe unten) → **v2.4.1** (Wiederöffnen nach Esc/Fenster-X). Beide von Mathias in PixInsight erfolgreich getestet. → **v2.4.2** (Script-Icon, siehe Abschnitt „Icon“; Test in PixInsight offen).
+- Versionsgeschichte: v1.0 → Merge mit v0.93 (gecachte Bitmap, Mausrad-Zoom, AutoSTF per PixelMath) → v2.1 → v2.2 (Plate-Solve-Maßstab, robustere Online-Suche, Eingabe-Parser, Rückfrage vor Beenden) → v2.3 (AE-Ausgabe im Sonnensystem-Modus entfernt, Plausibilitätsprüfung Binning/Debayern/Resample; in PixInsight an einem gelösten Bild getestet) → **v2.4** (Angleichung an die Web-App, siehe unten) → **v2.4.1** (Wiederöffnen nach Esc/Fenster-X). Beide von Mathias in PixInsight erfolgreich getestet. → **v2.4.2** (Script-Icon, siehe Abschnitt „Icon“; Test in PixInsight offen) → **v2.4.3** (nur Doku: Grenzen und Rechenannahmen, Datenübermittlungssatz).
 - 10–100 Lj mit einer Nachkommastelle: im Script schon seit v2.3, in der Web-App seit v1.4.
 - Später geplant: Bild mit Maßstab speichern/exportieren.
 
@@ -103,7 +115,7 @@ Entscheidungen Mathias: „Weiß ich nicht“ in der Web-App ja · Einheit **Lj*
 - Test Mathias: Esc ohne laufende Messung schließt das Messfenster sofort (PixInsight/Qt, vom Script nicht abfangbar; war vermutlich schon in v2.3 so, die Rückfrage griff nur beim Knopf).
 - **v2.4.1:** `main()` führt den Messdialog in einer Schleife aus. Endete er nicht über „Messmodus beenden“ (`md.endedByButton`) und gibt es ungespeicherte Messungen (`md.unsavedCount()`), Rückfrage und erneutes `md.execute()` mit allen Messungen. Von Mathias getestet: Wiederöffnen mit allen Messungen funktioniert (Esc und Fenster-X), nach dem Speichern keine Rückfrage.
 
-**Bedienunterschiede, die bleiben:** Taste V/Verschieben-Werkzeug nur Web. Script nummeriert Messungen nach dem Löschen nicht um (passt zum Konsolenbericht), Web schon.
+**Bedienunterschiede, die bleiben:** Taste V/Verschieben-Werkzeug nur Web. Vergleichsfaktoren: Web 2 signifikante Stellen, Script wie bisher. Script nummeriert Messungen nach dem Löschen nicht um (passt zum Konsolenbericht), Web schon.
 
 **Gefunden, bewusst zurückgestellt (nur auf ausdrücklichen Wunsch)**
 - Web W3: „Hinweise“ aus der Schrittleiste als Info-Knopf in den Kopf.
@@ -141,5 +153,5 @@ Entscheidungen Mathias: „Weiß ich nicht“ in der Web-App ja · Einheit **Lj*
 - v2.4.2 über das Update-Repository in PixInsight installieren und prüfen (Emblem im Parameter-Dialog).
 - Script und Web-App an Karsten und Dietmar zum Testen geben, Feedback einarbeiten.
 - Vorstellung im nächsten Astro-Workshop.
-- Beim nächsten Script-Release: in `LocalSizeMeasurer_Doc.html` (Abschnitt 4, Online-Objektsuche) einen Satz ergänzen, dass der Objektname nur nach Klick auf „Online suchen“ an SIMBAD (CDS/Harvard) und NED übermittelt wird. Erst mit dem Release ändern, weil die Doku Teil des Update-Pakets ist.
+- Web 1.6.2 und Script 2.4.3 (Testbranch) durch Mathias prüfen, dann nach `main` mergen.
 - Grundsatz: Die Web-App soll alle Faktoren berücksichtigen, die PixInsight ab Werk mitbringt, oder sie als Fehlerquelle ausschließen. Dabei komfortable Nutzerführung ohne überfrachtete Oberfläche.

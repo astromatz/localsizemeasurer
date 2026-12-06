@@ -1,12 +1,12 @@
-# Web-App 1.6.1 – Tests und Grenzen
+# Web-App 1.6.2 – Tests und Grenzen
 
-Die Web-App 1.6.1 wird nach bestätigtem Nutzertest auf `main` veröffentlicht. Gegenüber 1.6.0 sind nur Hinweistexte geändert (Datenschutz, Nutzungsbedingungen und Credits zu SkySolver und SIMBAD); Rechnung, Solving und Objektsuche sind unverändert. Die aktuelle Anwendung steht unter https://astromatz.github.io/localsizemeasurer/. Das PixInsight-Script und seine Update-Pakete sind unabhängig davon unverändert.
+Die Web-App 1.6.2 wird nach bestätigtem Nutzertest auf `main` veröffentlicht. Gegenüber 1.6.1: „Hinweise“ neu gegliedert (Grenzen der Ergebnisse, Rechenannahmen, Credits, Datenschutz – Datenschutz inhaltlich unverändert), Schritt 2 mit „Automatisch (Internetverbindung nötig)“ und „Ohne Internet: …“, Objektname oben und „Katalogwert laden“ im Offline-Teil, Vergleichsfaktoren mit zwei signifikanten Stellen, Hinweiszeile unter den Ergebnissen, Kugelform-Hinweis bei Mond/Planeten auch im manuellen Weg, Statusleiste erst ab Schritt 2. Rechnung, Solving und Objektsuche sind unverändert. Die aktuelle Anwendung steht unter https://astromatz.github.io/localsizemeasurer/. Das PixInsight-Script 2.4.3 ändert gegenüber 2.4.2 nur die Dokumentation; das Update-Paket ist neu gebaut.
 
 ## Web-App öffnen und prüfen
 
 1. [index.html auf main](https://github.com/astromatz/localsizemeasurer/blob/main/index.html) öffnen.
 2. Oben rechts im Dateibereich **Download raw file** verwenden (Download-Symbol). Die Datei als `index.html` speichern.
-3. Die heruntergeladene Datei per Doppelklick in einem aktuellen Edge, Chrome, Firefox oder Safari öffnen. Unter „Hinweise“ muss **Version 1.6.1** stehen.
+3. Die heruntergeladene Datei per Doppelklick in einem aktuellen Edge, Chrome, Firefox oder Safari öffnen. Unter „Hinweise“ muss **Version 1.6.2** stehen.
 4. Ein eigenes, bereits gestrecktes Astrofoto laden und die Bildart wählen: Sternfeld/Deep-Sky, Mond oder Sonne/Planet ohne Sterne. Mit **Messung vorbereiten** fortfahren. Fragen zu Originalbild und Bearbeitung sind erst beim manuellen Optikweg nötig.
 5. In Schritt 2 **Bildkopie senden und lösen** drücken. Daneben lässt sich die Entfernung online suchen und ausdrücklich übernehmen. Bei vollständigen Angaben erscheint **Bereit zum Messen**; **Jetzt messen** führt zu Schritt 3. Die Verbindung zu SkySolver wird erst bei diesem Klick aufgebaut. Die separate SIMBAD-Verbindung startet nur über „Online suchen“ in Schritt 2. Die generierte Demo hat keine echte Himmelsposition und lässt sich absichtlich nicht lösen.
 
@@ -148,6 +148,9 @@ Bei einer Sonnensystemaufnahme mit genügend sichtbaren Sternen kann „Sternfel
 | Mondkalibrierung, Distanzfeld leer | Kilometerwerte und Export möglich; Winkel unbekannt |
 | Sonne/Planet ohne Sterne wählen | Manuelle Wege direkt offen; Himmelskörper explizit wählen |
 | Neues Bild oder andere Bildart | Keine alte bestätigte Zielentfernung oder unpassende Kalibrierung weiterverwendet |
+| Objektname eintragen, „Ohne Internet: …“ öffnen, „Katalogwert laden“ (z. B. M42) | Katalogentfernung übernommen, keine Netzwerkanfrage |
+| Objektart „Mond / Planet / Sonne“ | Objektname und „Katalogwert laden“ ausgeblendet |
+| Messung ziehen | Vergleich mit zwei signifikanten Stellen und Bezug (Ø 100 AE bzw. Erde Ø 12.742 km); unter der Tabelle Hinweiszeile, Link „Grenzen der Ergebnisse“ öffnet die Hinweise |
 | Hinweise öffnen und Zurück | Vorheriger Schritt mit Werten und Messungen erhalten |
 
 ## Automatische Regressionen
@@ -163,5 +166,7 @@ Prüfumfang: Rückrechnung auf Originalpixel, getrennte Mond-Einheiten, Ablehnun
 **Stand zur Veröffentlichung 1.6.0:** 100 automatisierte Regressionen erfolgreich (45 Solver-, 31 Objektsuche- und 24 Tests der dynamischen Vorbereitung). Die Tests führen das vollständige App-Script mit nachgebildetem DOM/Canvas/Netzwerk aus. Beide Inline-Scripts wurden zusätzlich auf Syntax geprüft. Echte SIMBAD-Abfragen und deren Auswertung sind wie oben dokumentiert getestet. Die HTML-Struktur wurde zusätzlich auf korrekte Verschachtelung und Zuordnung der Eingaben zum Vorbereitungsschritt geprüft. Eine visuelle Browserprüfung war in dieser Sitzung nicht möglich: Die Browser konnten den lokalen Testserver nicht erreichen; eine eingebettete Testseite wurde durch die Browserrichtlinie abgelehnt. Insbesondere Darstellung, Dateiaufruf in Edge/Firefox/Safari und Export mit echten Bildern praktisch prüfen. Der Nutzer hat Solving, Objektsuche und die dynamische Nutzerführung vor der Veröffentlichung erfolgreich praktisch getestet. Die automatisierten Regressionen ergänzen diese Prüfung.
 
 **Stand 1.6.1:** Nur Hinweistexte geändert. 100 automatisierte Regressionen erfolgreich, beide Inline-Scripts syntaktisch geprüft. In Chrome hell und dunkel ohne Konsolenfehler geöffnet; beim Laden und Öffnen der Hinweise keine Anfrage an externe Server.
+
+**Stand 1.6.2:** 102 automatisierte Regressionen erfolgreich (2 neue: Sichtbarkeit von Statusleiste, Objektname und Offline-Katalog; Rundung der Vergleiche und Ergebnis-Hinweis). In Chrome (1440 px und 390 px, hell und dunkel) mit Beispielbild durchgespielt: Deep-Sky mit Offline-Katalog und manuellem Plate-Solve-Wert, Mond über manuelle Bildskala, Hinweise und Zurück. Keine Konsolenfehler, keine Anfrage an externe Server, keine Überbreite auf schmalem Bildschirm.
 
 API-Referenz: https://skysolver.app/de/api-docs

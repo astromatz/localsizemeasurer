@@ -243,7 +243,7 @@
     <li><b>Modus &amp; Entfernung w&auml;hlen:</b> Best&auml;tigen oder w&auml;hlen Sie im Parameter-Dialog den passenden Modus (<i>Deepsky</i> oder <i>Sonnensystem</i>). Nutzen Sie die <b>Online-Suche (SIMBAD/NED)</b> oder den integrierten Referenzkatalog.</li>
     <li><b>Ma&#223;stab pr&#252;fen:</b> Der Parameter-Dialog zeigt die Skala aus Plate-Solve und aus Brennweite/Pixelgr&#246;&#223;e. Bei Abweichungen &#252;ber 2 % erscheint eine orangefarbene Warnung, wenn m&#246;glich mit der wahrscheinlichen Ursache (siehe Abschnitt 3). Ohne Plate-Solve muss die Frage &#8222;Pixelgr&#246;&#223;e passt zum Bild?&#8220; beantwortet werden.</li>
     <li><b>Interaktiv Messen:</b> Im Viewer-Fenster k&ouml;nnen Sie mit der Maus Strecken (Taste <kbd>L</kbd>) oder Kreisfl&auml;chen (Taste <kbd>K</kbd>) ziehen.</li>
-    <li><b>Exportieren:</b> Mit <b>&bdquo;Bild speichern &hellip;&ldquo;</b> exportieren Sie das Bild mit allen Messungen, Beschriftungen, Legende, Ma&#223;stabsleiste und Metadaten-Banner als PNG oder JPEG. Beschriftungen und Legende werden dabei <b>immer</b> eingezeichnet, auch wenn sie im Messfenster ausgeblendet sind (siehe Abschnitt 6).</li>
+    <li><b>Exportieren:</b> Mit <b>&bdquo;Bild speichern &hellip;&ldquo;</b> exportieren Sie das Bild mit allen Messungen, Beschriftungen, Legende, Ma&#223;stabsleiste und Metadaten-Banner als PNG oder JPEG. Beschriftungen und Legende werden dabei <b>immer</b> eingezeichnet, auch wenn sie im Messfenster ausgeblendet sind (siehe Abschnitt 7).</li>
   </ol>
 
   <h2>2. Die beiden Betriebsmodi</h2>
@@ -254,7 +254,7 @@
     <ul>
       <li><b>Entfernungsma&szlig;stab:</b> Lichtjahre (Lj), Lichttage, Lichtstunden und Astronomische Einheiten (AE).</li>
       <li><b>Fl&auml;chenma&szlig;stab:</b> Quadrat-Lichtjahre (Lj&sup2;).</li>
-      <li><b>Vergleichsgr&ouml;&szlig;e:</b> Vielfaches des Sonnensystems (definiert als 100 AE Scheibendurchmesser, Fl&auml;che ca. 7.854 AE&sup2;).</li>
+      <li><b>Vergleichsgr&ouml;&szlig;e:</b> Vielfaches des Sonnensystems (definiert als 100 AE Scheibendurchmesser, etwa bis zum Rand des Kuiperg&#252;rtels; Fl&auml;che ca. 7.854 AE&sup2;).</li>
       <li><b>Objekt-Erkennung:</b> Integrierter Gaia-EDR3- und Cepheiden-Katalog sowie direkte <b>SIMBAD-TAP- und NED-Online-Abfrage</b>.</li>
     </ul>
   </div>
@@ -319,6 +319,7 @@
   <h2>4. Online-Objektsuche (SIMBAD TAP &amp; NED)</h2>
   <div class="card">
     <p>Deepsky-Entfernungen lassen sich direkt &#252;ber das Netzwerk abfragen (PJSR-Download-Engine, <code>FileDownload</code> mit <code>NetworkTransfer</code>-Fallback). Die Entfernung bleibt immer ein <b>Richtwert mit Unsicherheit</b>. Das Script zeigt Methode, Quelle, Streuung und gegebenenfalls eine Warnung an.</p>
+    <p><b>Daten&#252;bermittlung:</b> Erst ein Klick auf &#8222;Online suchen&#8220; &#252;bermittelt den eingegebenen Objektnamen an SIMBAD (CDS Stra&#223;burg, Harvard CfA) und gegebenenfalls an NED (NASA/IPAC). Bilddaten werden nie &#252;bertragen. Ohne diesen Klick baut das Script keine Verbindung auf; der lokale Katalog funktioniert offline.</p>
     <ul>
       <li><b>SIMBAD TAP (CDS Stra&#223;burg, Harvard CFA):</b> Synchrone ADQL-Abfragen auf <code>basic</code>, <code>ident</code> und <code>mesDistance</code>. Probiert werden mehrere Namensvarianten, z. B. &#8222;NGC 7000&#8220;, &#8222;NGC7000&#8220;, &#8222;Sh 2-132&#8220; oder &#8222;NAME Orion Nebula&#8220;.</li>
       <li><b>NED (NASA/IPAC):</b> Fallback f&#252;r extragalaktische Objekte. Es werden nur eindeutig erkennbare Felder verwendet (explizite Distanz in Mpc oder die Rotverschiebung), nichts wird erraten.</li>
@@ -350,24 +351,38 @@
       <li>Ungew&#246;hnliche Werte (z. B. Entfernung unter 1 Lj, Brennweite unter 5 mm, Pixelgr&#246;&#223;e &#252;ber 50 &#181;m) l&#246;sen eine R&#252;ckfrage aus.</li>
       <li>Wird die Entfernung von Hand ge&#228;ndert, wechselt die Auswahl automatisch auf &#8222;Freie Eingabe&#8220;. Der Wert bleibt dadurch beim n&#228;chsten Start erhalten.</li>
     </ul>
-
-    <h3>Grenzen und Genauigkeit der Kalkulation (Was man beachten sollte)</h3>
-    <div class="highlight-card" style="margin-top: 10px;">
-      <ul>
-        <li><b>2D-Projektion vs. 3D-Realit&auml;t:</b> Ein Astrofotobild zeigt stets die 2-dimensionale Projektion an der Himmelssph&auml;re. Eine gezogene Linie misst die Ausdehnung <i>senkrecht zur Sichtlinie</i>. Ist eine Struktur oder Galaxie gegen die Bildebene geneigt (z.&thinsp;B. Spiralgalaxien in Schr&auml;gansicht oder langgestreckte Nebelr&uuml;ssel), stellt das Messergebnis die Mindestgr&ouml;&szlig;e dar; die tats&auml;chliche 3D-L&auml;nge ist um den Neigungswinkel (cos &#952;) gr&ouml;&szlig;er.</li>
-        <li><b>R&auml;umliche Tiefenausdehnung bei Nebeln:</b> Gasnebel (wie der Nordamerika- oder Rosettennebel) sind riesige 3D-Gaswolken, die sich oft &uuml;ber dutzende bis hunderte Lichtjahre Tiefe erstrecken. Die angenommene Distanz bezieht sich meist auf den ionisierenden Sternhaufen im Kern.</li>
-        <li><b>Reichweite der Parallaxenmessung:</b> Bis etwa 10.000 bis 15.000 Lichtjahre liefert Gaia herausragend pr&auml;zise geometrische Distanzen. Bei noch gr&ouml;&szlig;eren Distanzen wird der Parallaxenwinkel extrem klein (&#960; &lt; 0,05 mas), wodurch die relative Unsicherheit naturgem&auml;&szlig; ansteigt.</li>
-        <li><b>Eigenbewegungen naher Galaxien (Peculiar Velocity):</b> Bei nahen Galaxien der Lokalen Gruppe (wie M31 Andromeda oder M33) &uuml;berlagern gravitative Eigenbewegungen die kosmologische Expansion. Hier sind klassische Standardkerzen (Cepheiden/TRGB) der reinen Rotverschiebung &uuml;berlegen.</li>
-        <li><b>Distanzen sind Richtwerte:</b> Je nach Methode und Ver&#246;ffentlichung k&#246;nnen Entfernungen um 5 bis 30 % schwanken. Die angezeigte Streuung ist ein Anhaltspunkt, keine Fehlergrenze im statistischen Sinn.</li>
-        <li><b>Hubble-Fluss und Sternsuche:</b> Beide Methoden sind N&#228;herungen und als solche gekennzeichnet. F&#252;r wichtige Aussagen sollte die Entfernung aus der Originalliteratur gepr&#252;ft und von Hand eingetragen werden.</li>
-        <li><b>Bildverzerrung:</b> Der Ma&#223;stab wird als &#252;ber das Bild konstant angenommen. Bei sehr gro&#223;en Feldern oder starker Verzeichnung ergeben sich am Bildrand kleine Abweichungen.</li>
-        <li><b>Tangens statt N&#228;herung:</b> Die projizierte L&#228;nge wird mit <i>L</i> = 2 &#183; <i>d</i> &#183; tan(&#952;/2) berechnet und nicht mit der Kleinwinkeln&#228;herung.</li>
-
-      </ul>
-    </div>
   </div>
 
-  <h2>5. Tastaturk&uuml;rzel &amp; Steuerung (Cheat Sheet)</h2>
+  <h2>5. Grenzen und Genauigkeit der Ergebnisse</h2>
+  <div class="card">
+    <p>LocalSizeMeasurer liefert <b>Richtwerte f&#252;r die Gr&#246;&#223;enordnung</b>, keine wissenschaftlichen Messwerte. Wie belastbar ein Ergebnis ist, h&#228;ngt vor allem von diesen Punkten ab &#8211; ungef&#228;hr nach ihrem Gewicht geordnet:</p>
+    <div class="highlight-card" style="margin-top: 10px;">
+      <ul>
+        <li><b>Entfernung:</b> Sie geht 1:1 ins Ergebnis ein &#8211; 10 % mehr Entfernung ergeben 10 % mehr Gr&#246;&#223;e. Je nach Methode und Ver&#246;ffentlichung schwanken Entfernungen um 5 bis 30 %. Die angezeigte Streuung bzw. Spanne ist ein Anhaltspunkt, keine Fehlergrenze im statistischen Sinn, und enth&#228;lt nur die Entfernung &#8211; nicht Pixel, Objektrand oder Projektion.</li>
+        <li><b>Objektrand:</b> Wo ein Nebel oder eine Galaxie &#8222;aufh&#246;rt&#8220;, h&#228;ngt von Belichtungszeit, Himmelsqualit&#228;t und Streckung ab. Dasselbe Objekt kann in zwei Bildern deutlich unterschiedlich gro&#223; wirken &#8211; das ver&#228;ndert das Ergebnis oft st&#228;rker als jede Rechenungenauigkeit.</li>
+        <li><b>Pixel und Seeing:</b> Ein Pixel steht in gro&#223;er Entfernung f&#252;r eine gro&#223;e Strecke, beim Referenz-Setup (480 mm, 3,76 &#181;m) in 3.000 Lj f&#252;r rund 0,023 Lj (&#8776; 1.500 AE). Entscheidend ist aber der Anteil an der Messstrecke: Bei 500 px L&#228;nge macht ein Pixel 0,2 % aus, bei 20 px schon 5 %. Details kleiner als ein Sternscheibchen (FWHM) lassen sich nicht sinnvoll messen.</li>
+        <li><b>2D-Projektion vs. 3D-Realit&auml;t:</b> Ein Astrofotobild zeigt stets die 2-dimensionale Projektion an der Himmelssph&auml;re. Eine gezogene Linie misst die Ausdehnung <i>senkrecht zur Sichtlinie</i>. Ist eine Struktur oder Galaxie gegen die Bildebene geneigt (z.&thinsp;B. Spiralgalaxien in Schr&auml;gansicht oder langgestreckte Nebelr&uuml;ssel), stellt das Messergebnis die Mindestgr&ouml;&szlig;e dar; die tats&auml;chliche 3D-L&auml;nge ist um den Neigungswinkel (cos &#952;) gr&ouml;&szlig;er.</li>
+        <li><b>R&auml;umliche Tiefenausdehnung bei Nebeln:</b> Gasnebel (wie der Nordamerika- oder Rosettennebel) sind riesige 3D-Gaswolken, die sich oft &uuml;ber dutzende bis hunderte Lichtjahre Tiefe erstrecken. Die angenommene Distanz bezieht sich meist auf den ionisierenden Sternhaufen im Kern.</li>
+        <li><b>Mond und Planeten:</b> Die Oberfl&#228;che ist gekr&#252;mmt. Zum Rand der Scheibe hin erscheinen Strukturen in Richtung Rand verk&#252;rzt; Krater dort daher parallel zum Scheibenrand messen. Gemessen wird immer die projizierte Strecke, keine Strecke auf der Oberfl&#228;che. Die Entfernung schwankt mit dem Aufnahmetag &#8211; f&#252;r genaue Werte die Tagesentfernung (z. B. aus JPL Horizons) als freie Eingabe verwenden.</li>
+        <li><b>Bildverzerrung:</b> Der Ma&#223;stab wird als &#252;ber das Bild konstant angenommen. Bei sehr gro&#223;en Feldern oder starker Verzeichnung ergeben sich am Bildrand kleine Abweichungen.</li>
+        <li><b>Reichweite der Parallaxenmessung:</b> Bis etwa 10.000 bis 15.000 Lichtjahre liefert Gaia herausragend pr&auml;zise geometrische Distanzen. Bei noch gr&ouml;&szlig;eren Distanzen wird der Parallaxenwinkel extrem klein (&#960; &lt; 0,05 mas), wodurch die relative Unsicherheit naturgem&auml;&szlig; ansteigt.</li>
+        <li><b>Eigenbewegungen naher Galaxien (Peculiar Velocity):</b> Bei nahen Galaxien der Lokalen Gruppe (wie M31 Andromeda oder M33) &uuml;berlagern gravitative Eigenbewegungen die kosmologische Expansion. Hier sind klassische Standardkerzen (Cepheiden/TRGB) der reinen Rotverschiebung &uuml;berlegen.</li>
+        <li><b>Hubble-Fluss und Sternsuche:</b> Beide Methoden sind N&#228;herungen und als solche gekennzeichnet. F&#252;r wichtige Aussagen sollte die Entfernung aus der Originalliteratur gepr&#252;ft und von Hand eingetragen werden.</li>
+      </ul>
+    </div>
+
+    <h3>Rechenannahmen</h3>
+    <table>
+      <tbody>
+        <tr><td><b>Projizierte Gr&#246;&#223;e</b></td><td>L = 2 &#183; d &#183; tan(&#952;/2), keine Kleinwinkeln&#228;herung (Formeln siehe Abschnitt 8)</td></tr>
+        <tr><td><b>Vergleich Sonnensystem</b></td><td>Scheibe mit &#216; 100 AE (etwa bis zum Rand des Kuiperg&#252;rtels), Fl&#228;che &#8776; 7.854 AE&#178;</td></tr>
+        <tr><td><b>Vergleich Erde</b></td><td>&#216; 12.742 km (mittlerer Durchmesser) &#183; Erdscheibe &#960; &#183; 6.371&#178; km&#178; &#8776; 1,275 &#183; 10&#8312; km&#178;</td></tr>
+        <tr><td><b>Einheiten</b></td><td>1 Lj = 9,4607 &#183; 10&#185;&#178; km &#183; 1 AE = 149.597.870,7 km &#183; 1 pc = 3,2616 Lj</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>6. Tastaturk&uuml;rzel &amp; Steuerung (Cheat Sheet)</h2>
   <table>
     <thead>
       <tr>
@@ -450,12 +465,12 @@
       <tr><td><b>AutoSTF</b></td><td>Schaltet die automatische Bildschirmstreckung ein oder aus. Zoom und Messungen bleiben erhalten; die Messwerte &#228;ndern sich dadurch nicht.</td></tr>
       <tr><td><b>+ / &minus; / 1:1 / Einpassen</b></td><td>Zoom-Buttons, entsprechen Mausrad, <kbd>1</kbd> und <kbd>F</kbd>.</td></tr>
       <tr><td><b>Eingaben &#228;ndern &hellip;</b></td><td>&#214;ffnet den Parameter-Dialog erneut, vorbelegt mit den aktuellen Werten. Optik, Entfernung, Faktor und auch der Modus (Deepsky/Sonnensystem) lassen sich &#228;ndern. Die vorhandenen Messungen bleiben erhalten und werden neu berechnet; die Konsole gibt die neuen Werte und alle Messungen erneut aus.</td></tr>
-      <tr><td><b>Bild speichern &hellip;</b></td><td>Export des annotierten Bildes (siehe Abschnitt 6).</td></tr>
+      <tr><td><b>Bild speichern &hellip;</b></td><td>Export des annotierten Bildes (siehe Abschnitt 7).</td></tr>
       <tr><td><b>Messmodus beenden</b></td><td>Schlie&#223;t das Messfenster, bei nicht gespeicherten Messungen mit R&#252;ckfrage. Schlie&#223;t PixInsight das Fenster anders (<kbd>Esc</kbd>, Fenster-X), bietet das Script an, es mit allen Messungen wieder zu &#246;ffnen.</td></tr>
     </tbody>
   </table>
 
-  <h2>6. Export &amp; Datenspeicherung</h2>
+  <h2>7. Export &amp; Datenspeicherung</h2>
   <div class="card">
     <p>Mit dem Button <b>&bdquo;Bild speichern &hellip;&ldquo;</b> erzeugt <code>LocalSizeMeasurer</code> eine reproduzierbare Bilddatei:</p>
     <ul>
@@ -468,7 +483,7 @@
     </ul>
   </div>
 
-  <h2>7. Mathematische &amp; Physikalische Formeln</h2>
+  <h2>8. Mathematische &amp; Physikalische Formeln</h2>
   <div class="card">
     <h3>Pixelma&szlig;stab (Scale)</h3>
     <div class="formula-box">
@@ -489,7 +504,7 @@
     <p>Die Kreisfl&auml;che wird aus dem Radius <i>r</i> der gezogenen Strecke berechnet und mit Referenzfl&auml;chen (Erdscheibe bzw. Sonnensystem) verglichen.</p>
   </div>
 
-  <h2>8. Entstehungsgeschichte &amp; Danksagung (Credits)</h2>
+  <h2>9. Entstehungsgeschichte &amp; Danksagung (Credits)</h2>
   <div class="card" style="border-left: 4px solid var(--accent-gold);">
     <p>
       Die urspr&uuml;ngliche Idee zu diesem Rechner stammt von <b>Rainer und Daniel</b>, mit deren Excel-Tabelle ich bereits seit 2021 gerechnet habe. Nun habe ich dank <i>Vibe Coding</i> das Ganze in ein vollwertiges, interaktives Skript direkt f&uuml;r PixInsight umgesetzt und um Funktionen wie interaktive Vektormessungen (Linie und Kreisfl&auml;che), Bild-Export mit Annotationen, automatische Header-Inspektion sowie Online-Katalogabfragen (SIMBAD TAP &amp; NED) erweitert.
@@ -503,9 +518,9 @@
     </p>
   </div>
 
-  <h2>9. Versionshistorie</h2>
+  <h2>10. Versionshistorie</h2>
   <ul>
-    <li><b>v2.4 (2.4.2):</b> Eigenes Script-Icon (Galaxie mit Messlinie), auch als Emblem im Parameter-Dialog. <b>2.4.1:</b> Schlie&#223;en per <kbd>Esc</kbd> oder Fenster-X verliert keine Messungen mehr (R&#252;ckfrage und Wieder&#246;ffnen). <b>2.4.0:</b> Angleichung an LocalSizeMeasurer Web: Ergebnisliste im Messfenster mit L&#246;schen einzelner Messungen; <b>Eingaben &#228;ndern &hellip;</b> ohne Neustart (Messungen bleiben erhalten); <kbd>Esc</kbd> bricht nur die laufende Messung ab; Werkzeug als Umschaltkn&#246;pfe; &#8222;Einpassen&#8220; statt &#8222;Fit&#8220;; Einheit &#8222;Lj&#8220; statt &#8222;lj&#8220;.</li>
+    <li><b>v2.4 (2.4.3):</b> Nur Dokumentation: neuer Abschnitt 5 &#8222;Grenzen und Genauigkeit der Ergebnisse&#8220; mit Rechenannahmen; Hinweis zur Daten&#252;bermittlung bei der Online-Suche. <b>2.4.2:</b> Eigenes Script-Icon (Galaxie mit Messlinie), auch als Emblem im Parameter-Dialog. <b>2.4.1:</b> Schlie&#223;en per <kbd>Esc</kbd> oder Fenster-X verliert keine Messungen mehr (R&#252;ckfrage und Wieder&#246;ffnen). <b>2.4.0:</b> Angleichung an LocalSizeMeasurer Web: Ergebnisliste im Messfenster mit L&#246;schen einzelner Messungen; <b>Eingaben &#228;ndern &hellip;</b> ohne Neustart (Messungen bleiben erhalten); <kbd>Esc</kbd> bricht nur die laufende Messung ab; Werkzeug als Umschaltkn&#246;pfe; &#8222;Einpassen&#8220; statt &#8222;Fit&#8220;; Einheit &#8222;Lj&#8220; statt &#8222;lj&#8220;.</li>
     <li><b>v2.3 (2.3.6):</b> Sonnensystem-Modus: Messwerte nur noch in km, AE nur f&#252;r die Objektentfernung; Faktor-Erkennung bei Skalenabweichung (2, 3, 4, 0,5) mit Ursache und Abhilfe; Plate-Solve-Skala aus Fenster-L&#246;sung, PCL-Matrix, Astrometry:Resolution und FITS-WCS mit Gegenpr&#252;fung; veraltete Header-L&#246;sungen werden &#252;ber die Bildgr&#246;&#223;e (NAXIS1/NAXIS2) erkannt und verworfen (behebt einen Ma&#223;stabsfehler um Faktor 2 nach Super-Pixel-Debayer); R&#252;ckfrage &#8222;Pixelgr&#246;&#223;e passt zum Bild?&#8220; mit Faktor-Eingabe, wenn kein Plate-Solve vorliegt; Warnung vor doppelter Korrektur; Debayer- und Drizzle-Erkennung; Hinweis bei exakter &#220;bereinstimmung von Optik und Plate-Solve (ASIAIR); Konsolenbericht zeigt Matrix- und Vektor-Werte.</li>
     <li><b>v2.2:</b> Plate-Solve-Skala wird jetzt tats&#228;chlich f&#252;r die Messung verwendet (inkl. Abweichungswarnung, Quellenanzeige und Binning-Abgleich); WCS-Skala aus CD-Matrix bzw. CDELT&#215;PC; XISF-Brennweite korrekt in Metern; robustere Online-Suche (Einheiten-Whitelist, Median aus mehreren Literaturwerten, Parallaxe nur bei S/N &#8805; 5, Zentralstern-Fallback nur noch f&#252;r Nebel/Haufen, strenger NED-Parser, Hubble-Fluss nur f&#252;r 0,003 &#8804; z &#8804; 0,1, Zeitbudget und Offline-Erkennung, Abgleich mit dem Katalog, Sesame entfernt); Namensvarianten f&#252;r Sh2-132 u. &#228;. repariert; Zahleneingabe mit deutschen Tausenderpunkten und Plausibilit&#228;tsr&#252;ckfragen; handge&#228;nderte Entfernungen bleiben erhalten; Header-Objektnamen werden nur noch sicher zugeordnet; R&#252;ckfrage vor dem Beenden mit ungespeicherten Messungen; Rechtsklick bricht nur die laufende Messung ab; Scrollbalken, <kbd>1</kbd> und <kbd>F</kbd> funktionieren; AutoSTF-Umschalten mit Zwischenspeicher; Ma&#223;stabsleiste im Export; Dokumentation an den Code angeglichen (Formeln als HTML).</li>
     <li><b>v2.1 (Finale Version):</b> Umfassende Qualit&auml;tskontrolle und Code-H&auml;rtung; numerischer NaN/Inf-Schutz bei Bild-Sampling und Skalenberechnungen; erweiterte SIMBAD TAP Identifier-Aufl&ouml;sung mit Leerzeichen- und Case-Toleranz; intelligenter Zielordner-Vorschlag beim Export annotierter Bilder; Tastaturk&uuml;rzel f&uuml;r Bildzoom (<kbd>+</kbd> und <kbd>&minus;</kbd>); robustes Ressourcen- und Graphics-Lifecycle-Management.</li>
@@ -519,7 +534,7 @@
 </main>
 
 <footer>
-  LocalSizeMeasurer v2.4.2 &bull; Script f&uuml;r PixInsight (PJSR), getestet mit PixInsight 1.9.6
+  LocalSizeMeasurer v2.4.3 &bull; Script f&uuml;r PixInsight (PJSR), getestet mit PixInsight 1.9.6
 </footer>
 
 </body>
