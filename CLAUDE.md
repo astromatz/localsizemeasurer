@@ -1,8 +1,8 @@
 # CLAUDE.md – LocalSizeMeasurer (LSM)
 
-## Aktueller Stand: Web-App 1.6.3 / Script 2.4.4 (Testbranch `claude/beschriftung-1.6.3`)
+## Aktueller Stand: Web-App 1.6.3 / Script 2.4.4 (auf `main`, PR #11)
 
-Grundlage: HANDOVER_BESCHRIFTUNG.md aus dem claude.ai-Projekt (06.12.2026), Entscheidungen von Mathias. Merge nach `main` erst nach Mathias' Test.
+Grundlage: HANDOVER_BESCHRIFTUNG.md aus dem claude.ai-Projekt (06.12.2026), Entscheidungen von Mathias. Auf Mathias' ausdrücklichen Auftrag nach `main` gemergt (06.12.2026); Web per Browser getestet, Script 2.4.4 in PixInsight noch **ungetestet**. Gemergte Testbranches wurden gelöscht.
 - Credits mit vollen Namen „Daniel Nimmervoll und Rainer Raupach“ (Reihenfolge so gewünscht) in `index.html` (Hinweise), Doku Abschnitt 9, README, Script-Kopfkommentar.
 - Messbeschriftung verdeckte den Endpunkt (fester Versatz Mitte + 8 px rechts/hoch). Neu, gleiche Regeln in Web und Script:
   - Laufende Messung: Box fest oben links im Bildfenster (8 px). Schneidet sie Linie/Kreis inkl. Endpunkt-Marken (+ Rand) oder den Mauszeiger, nach oben rechts; notfalls unten rechts (nicht unten links: Legende).
@@ -13,7 +13,7 @@ Grundlage: HANDOVER_BESCHRIFTUNG.md aus dem claude.ai-Projekt (06.12.2026), Ents
 - Script: globale Funktionen `labelBox`/`lblHits` u. a. vor `drawExportTag`; `drawShape` liefert `{circle,ax,ay,bx,by,r}`, `drawTag(g,an,txt,color,live)` (Mauszeiger = Kreuz ±10 px), `drawExportTag(g,font,an,txt,color,W,H,gap)`.
 - Update-Paket `20261206-LocalSizeMeasurer-2.4.4.zip` gebaut.
 
-## Vorheriger Stand: Web-App 1.6.2 / Script 2.4.3 (auf `main`, PR #10)
+## Vorheriger Stand: Web-App 1.6.2 / Script 2.4.3 (PR #10)
 
 Revision „Grenzen der Ergebnisse“ (Sitzung 06.12.2026), von Mathias freigegeben: Antworten (a) Katalogknopf in den Offline-Teil, Rundung **nicht** ins Script, Hinweiszeile bei den Ergebnissen ja, Auslieferung über Testbranch. Von Mathias getestet und nach `main` gemergt.
 - Web „Hinweise“ gegliedert: **Grenzen der Ergebnisse** (Entfernung 1:1 und 5–30 %, Spanne nur aus Entfernung · Objektrand/Streckung · Pixel und Seeing mit Beispiel 480 mm/3,76 µm/3.000 Lj ≈ 0,023 Lj ≈ 1.500 AE · Projektion und Tiefe · Mond/Planeten Randverkürzung, parallel zum Rand messen · Maßstab konstant/Plate-Solve) → **Rechenannahmen** (Tabelle: Formel, Optikmaßstab, Mondkalibrierung, Sonnensystem Ø 100 AE ≈ Kuipergürtel-Rand, Erde Ø 12.742 km, Einheiten) → Credits → Datenschutz (Inhalt unverändert, drei Absätze).
@@ -47,7 +47,7 @@ Web-App **v1.6.1** (Funktionen wie 1.6.0, nur Hinweistexte ergänzt) wird nach d
 ---
 
 Diese Datei übergibt den Projektstand aus dem claude.ai-Projekt „LSM“ an Claude Code.
-Stand: 06.12.2026 (Script v2.4.4, Web v1.6.3 auf Testbranch; auf `main`: Script v2.4.3, Web v1.6.2)
+Stand: 06.12.2026 (Script v2.4.4, Web v1.6.3, beide auf `main`)
 
 ## Über den Nutzer (Mathias)
 - Kann nicht programmieren. Bei Code-Änderungen immer **komplette, fertige Dateien** liefern, keine Schnipsel zum Einfügen.
@@ -57,7 +57,7 @@ Stand: 06.12.2026 (Script v2.4.4, Web v1.6.3 auf Testbranch; auf `main`: Script 
 
 ## Repo-Inhalt (astromatz/localsizemeasurer, Branch main)
 - `index.html` – **LocalSizeMeasurer Web**, Standalone-Web-App (eine HTML-Datei, läuft lokal per Doppelklick und auf GitHub Pages)
-- `LSM_2_4.js` – aktuelles PixInsight-Script (PJSR), v2.4.3
+- `LSM_2_4.js` – aktuelles PixInsight-Script (PJSR), v2.4.4
 - `LocalSizeMeasurer.svg` – Icon (Quelle für Script, Update-Paket, Doku und Web-App)
 - `updates/` + `tools/build_update.py` – PixInsight-Update-Repository
 - Dokumentation (`LocalSizeMeasurer_Doc.html`), `README`, MIT-Lizenz
@@ -68,7 +68,7 @@ Stand: 06.12.2026 (Script v2.4.4, Web v1.6.3 auf Testbranch; auf `main`: Script 
 - Referenz-Setup zum Testen: Brennweite 480 mm (Apo), Pixel 3,76 µm (ASI2600MC Pro), Entfernung 3000 Lichtjahre.
 - Wichtig: Maus-Events am ImageWindow funktionieren nicht. Interaktion läuft ausschließlich **dialog-intern** (Bitmap in ScrollBox mit eigenen Maus-Handlern).
 - Skalenberechnung in `getPixelscale()` gekapselt; Maßstab kann aus Plate-Solve kommen.
-- Versionsgeschichte: v1.0 → Merge mit v0.93 (gecachte Bitmap, Mausrad-Zoom, AutoSTF per PixelMath) → v2.1 → v2.2 (Plate-Solve-Maßstab, robustere Online-Suche, Eingabe-Parser, Rückfrage vor Beenden) → v2.3 (AE-Ausgabe im Sonnensystem-Modus entfernt, Plausibilitätsprüfung Binning/Debayern/Resample; in PixInsight an einem gelösten Bild getestet) → **v2.4** (Angleichung an die Web-App, siehe unten) → **v2.4.1** (Wiederöffnen nach Esc/Fenster-X). Beide von Mathias in PixInsight erfolgreich getestet. → **v2.4.2** (Script-Icon, siehe Abschnitt „Icon“; Test in PixInsight offen) → **v2.4.3** (nur Doku: Grenzen und Rechenannahmen, Datenübermittlungssatz).
+- Versionsgeschichte: v1.0 → Merge mit v0.93 (gecachte Bitmap, Mausrad-Zoom, AutoSTF per PixelMath) → v2.1 → v2.2 (Plate-Solve-Maßstab, robustere Online-Suche, Eingabe-Parser, Rückfrage vor Beenden) → v2.3 (AE-Ausgabe im Sonnensystem-Modus entfernt, Plausibilitätsprüfung Binning/Debayern/Resample; in PixInsight an einem gelösten Bild getestet) → **v2.4** (Angleichung an die Web-App, siehe unten) → **v2.4.1** (Wiederöffnen nach Esc/Fenster-X). Beide von Mathias in PixInsight erfolgreich getestet. → **v2.4.2** (Script-Icon, siehe Abschnitt „Icon“; Test in PixInsight offen) → **v2.4.3** (nur Doku: Grenzen und Rechenannahmen, Datenübermittlungssatz) → **v2.4.4** (Messbeschriftung neben der Linie, Live-Wert oben links; Credits mit vollen Namen; Test in PixInsight offen).
 - 10–100 Lj mit einer Nachkommastelle: im Script schon seit v2.3, in der Web-App seit v1.4.
 - Später geplant: Bild mit Maßstab speichern/exportieren.
 
@@ -166,5 +166,6 @@ Entscheidungen Mathias: „Weiß ich nicht“ in der Web-App ja · Einheit **Lj*
 - v2.4.2 über das Update-Repository in PixInsight installieren und prüfen (Emblem im Parameter-Dialog).
 - Script und Web-App an Karsten und Dietmar zum Testen geben, Feedback einarbeiten.
 - Vorstellung im nächsten Astro-Workshop.
-- Web 1.6.3 und Script 2.4.4 (Testbranch `claude/beschriftung-1.6.3`) durch Mathias prüfen (Script in PixInsight 1.9.6), dann nach `main` mergen.
+- Script 2.4.4 über das Update-Repository in PixInsight 1.9.6 installieren und prüfen: kurze ansteigende Linie (Live-Wert oben links, danach Beschriftung neben der Linie), Kreis mit Randpunkt oben (Beschriftung unterhalb), Export eines großen Bildes.
+- SkySolver-Meldung „nicht erreichbar … Internetverbindung“ ist irreführend, wenn der Dienst kurz gestört ist (am 06.12.2026 einmal aufgetreten, danach weg). Entscheidung Mathias: so lassen.
 - Grundsatz: Die Web-App soll alle Faktoren berücksichtigen, die PixInsight ab Werk mitbringt, oder sie als Fehlerquelle ausschließen. Dabei komfortable Nutzerführung ohne überfrachtete Oberfläche.
