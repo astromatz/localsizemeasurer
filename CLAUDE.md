@@ -1,8 +1,8 @@
 # CLAUDE.md – LocalSizeMeasurer (LSM)
 
-## Aktueller Stand: Web-App 1.6.0
+## Aktueller Stand: Web-App 1.6.1
 
-Web-App **v1.6.0** wird nach dem vom Nutzer bestätigten Test über `main` und GitHub Pages veröffentlicht. Enthalten sind optionales SkySolver-Solving, SIMBAD-Entfernungssuche und die dynamische Messvorbereitung. Die folgenden historischen Angaben „kein Upload / keine Astrometrie“ gelten nur ohne aktive Online-Hilfen.
+Web-App **v1.6.1** (Funktionen wie 1.6.0, nur Hinweistexte ergänzt) wird nach dem vom Nutzer bestätigten Test über `main` und GitHub Pages veröffentlicht. Enthalten sind optionales SkySolver-Solving, SIMBAD-Entfernungssuche und die dynamische Messvorbereitung. Daten verlassen die App nur nach ausdrücklichem Klick auf eine der beiden Online-Hilfen; alles andere läuft im Browser.
 
 - Die Veröffentlichung und der Merge nach `main` wurden vom Nutzer ausdrücklich beauftragt. Der abgeschlossene Testbranch kann danach entfernt werden. PixInsight-Script und Update-Pakete bleiben bei dieser Web-Veröffentlichung unverändert.
 - Alles bleibt in der eigenständig lokal nutzbaren `index.html`.
@@ -10,6 +10,7 @@ Web-App **v1.6.0** wird nach dem vom Nutzer bestätigten Test über `main` und G
 - Mond: `POST /api/v1/solve/moon`, maximal 2048 Pixel. Nur `verified` akzeptieren. `scale_km_px` niemals mit Bogensekunden/Pixel verwechseln. Direkte projizierte Kilometergrößen, keine selenografischen Oberflächenstrecken. Entfernung nur für ungefähre Winkelanzeige; keine erfundene numerische Unsicherheit.
 - Sonne/Planeten ohne Sternfeld: manuelle Optik/Bildskala. Keine automatische Unterstützung vortäuschen.
 - Keine Anfrage vor explizitem Klick; keine Originalmetadaten hochladen. Bilder/Kalibrierungen nicht im lokalen Speicher ablegen.
+- Hinweistexte: Jede neue oder geänderte Online-Funktion an allen Stellen nachziehen – Hinweis im jeweiligen Schritt, Abschnitt „Hinweise“ in `index.html` (Credits, Datenschutz), README (Datenschutz, Credits), TESTING.md. Stand 1.6.1: SkySolver-Nutzungsbedingungen und -Datenschutzhinweis verlinkt, Cloudflare/Hetzner als Dienstleister von SkySolver genannt, Credits für SkySolver und SIMBAD/CDS, Satz „privates, nicht kommerzielles Hobbyprojekt“ mit Kontakt über GitHub-Issues. Bewusst schlank gehalten (Hobbyprojekt): kein Name, keine formelle Datenschutzerklärung.
 - Bildwechsel verwirft jede Kalibrierung und bricht laufende Anfragen ab. Generationsnummern schützen vor verspäteten Antworten und Datei-Ladevorgängen.
 - Objektsuche: expliziter Suchklick, direkte JSON-TAP-Abfragen mit CORS und ohne Cookies/Referrer. Offizielle Server Harvard → IDIA → Straßburg, je 12 s Timeout, bei Fehler oder fehlender geeigneter Entfernung weiter. Letzten Erfolg in der Sitzung bevorzugen, ausgefallene Server 5 Minuten hinten anstellen; kein dauerhaftes Speichern.
 - Literaturwerte separat anzeigen und erst nach ausdrücklichem Übernehmen einsetzen; Herkunft in Messgrundlage und Export erhalten. Unbekannte Fehler niemals durch 0 % oder Standardwerte ersetzen. Keine Schätzung aus Nachbarsternen, keine Rotverschiebungs-Näherung. NED ist am getesteten Endpunkt nicht CORS-fähig und wird nicht über fremde Proxys abgefragt.
@@ -21,7 +22,7 @@ Web-App **v1.6.0** wird nach dem vom Nutzer bestätigten Test über `main` und G
 ---
 
 Diese Datei übergibt den Projektstand aus dem claude.ai-Projekt „LSM“ an Claude Code.
-Stand: 21.11.2026 (Script v2.4.2, Web v1.4.1)
+Stand: 06.12.2026 (Script v2.4.2, Web v1.6.1)
 
 ## Über den Nutzer (Mathias)
 - Kann nicht programmieren. Bei Code-Änderungen immer **komplette, fertige Dateien** liefern, keine Schnipsel zum Einfügen.
@@ -47,7 +48,7 @@ Stand: 21.11.2026 (Script v2.4.2, Web v1.4.1)
 - Später geplant: Bild mit Maßstab speichern/exportieren.
 
 ## Teil 2: LocalSizeMeasurer Web (index.html)
-Ziel: niederschwellige, teilbare Browser-Version ohne PixInsight. Keine Astrometrie, kein Upload auf Server. Nutzer gibt Optik und Entfernung selbst ein. Oberfläche komplett auf Deutsch. Vorlage für die Parität: LSM_2_2.js / LSM_2_4.js. Die Berechnung am Nebel stimmt mit dem Script überein.
+Ziel: niederschwellige, teilbare Browser-Version ohne PixInsight. Rechnet im Browser. Seit v1.6 optional Online-Solving (SkySolver) und Entfernungssuche (SIMBAD), jeweils nur nach ausdrücklichem Klick (siehe „Aktueller Stand“). Ohne diese Hilfen gibt der Nutzer Optik und Entfernung selbst ein. Oberfläche komplett auf Deutsch. Vorlage für die Parität: LSM_2_2.js / LSM_2_4.js. Die Berechnung am Nebel stimmt mit dem Script überein.
 
 ### Umgesetzte Entscheidungen
 - Exakte Formel `2·d·tan(θ/2)`.
@@ -67,7 +68,7 @@ Ziel: niederschwellige, teilbare Browser-Version ohne PixInsight. Keine Astromet
 - Schritt 2 aufgeräumt: Abschnitte Teleskop / Kamera / Kontrolle mit Plate-Solve, Profile oben rechts, Pixelgröße standardmäßig direkt (Umschalter „aus Sensorbreite berechnen“), Seitenleiste ohne doppelte Werte. Optik-Profile speichern jetzt auch das Kameramodell.
 - Generiertes Beispielbild nur über einen „Ausprobieren“-Knopf.
 - Redesign: hell/dunkel umschaltbar, präzises Werkzeug, am Look von PixInsight orientiert, eher grau, Desktop-Fokus. Features dabei unverändert.
-- Versionsinfo, Credits (Rainer und Daniel) und Datenschutzhinweis in einem eigenen 5. Tab „Hinweise“ neben „Messen“.
+- Versionsinfo, Credits und Datenschutzhinweis unter „Hinweise“ (früher eigener Tab neben „Messen“, heute Knopf im Kopfbereich).
 
 - **v1.3:** TIFF und FITS laden (eigener Leser in index.html, keine Bibliothek): TIFF 8/16/32 Bit Ganzzahl + 32/64 Bit Gleitkomma, RGB/Graustufen, chunky/planar, Strips/Tiles, unkomprimiert/LZW/ZIP/PackBits, Predictor 2 und 3; FITS BITPIX 8/16/32/-32/-64 mit BZERO/BSCALE, RGB über NAXIS3, IMAGE-Extension, Zeilenfolge nach ROWORDER (Standard: unten zuerst). Entscheidung Mathias: **nur bereits gestreckte Bilder**, keine Streckung, lineare Abbildung auf 8 Bit (Ganzzahl: Typbereich; Gleitkomma: 0–1, sonst 0–Max). Hinweis im Ladefeld. Warnung in Schritt 1, wenn das Bild linear wirkt (Median < 8 und 99-%-Wert < 40 von 255) bzw. bei BAYERPAT. Nicht unterstützt (mit Fehlermeldung): JPEG-TIFF, Palette/CMYK/YCbCr, BigTIFF, 16-Bit-Float, .fz, XISF.
 - **v1.3:** Speichern-Dialog („Bild speichern …“ in der Werkzeugleiste und am Ende von Schritt 4): volle Auflösung, PNG/JPEG, wählbar Beschriftung, Legende, Maßstabsleiste (runde Länge in Lj/AE/km plus Winkel), Info-Leiste unter dem Bild. Chrome/Edge: echter Speichern-Dialog (showSaveFilePicker), sonst Download. Zeichenfunktionen nehmen dafür ein Render-Objekt (Strichstärke/Schrift skaliert mit der Bildgröße).
@@ -77,7 +78,7 @@ Ziel: niederschwellige, teilbare Browser-Version ohne PixInsight. Keine Astromet
 AutoSTF bzw. eigene Streckung, FITS-Header (Brennweite/Pixelgröße werden nicht ausgelesen).
 
 ### Bekannte Eigenheit
-Bild-Upload funktioniert nur, wenn die Datei lokal gespeichert oder über GitHub Pages geöffnet wird (nicht in einer eingebetteten Vorschau).
+Bild laden (Datei wählen oder ablegen) funktioniert nur, wenn die Seite lokal gespeichert oder über GitHub Pages geöffnet wird (nicht in einer eingebetteten Vorschau).
 
 ### Offen
 - Browser-Test von v1.3/v1.4 durch Mathias mit echten Exporten aus PixInsight (TIFF 16/32 Bit, FITS) – vor allem: Ist ein FITS aus PixInsight richtig herum oder gespiegelt? (Messung ist davon unabhängig.)
@@ -140,4 +141,5 @@ Entscheidungen Mathias: „Weiß ich nicht“ in der Web-App ja · Einheit **Lj*
 - v2.4.2 über das Update-Repository in PixInsight installieren und prüfen (Emblem im Parameter-Dialog).
 - Script und Web-App an Karsten und Dietmar zum Testen geben, Feedback einarbeiten.
 - Vorstellung im nächsten Astro-Workshop.
+- Beim nächsten Script-Release: in `LocalSizeMeasurer_Doc.html` (Abschnitt 4, Online-Objektsuche) einen Satz ergänzen, dass der Objektname nur nach Klick auf „Online suchen“ an SIMBAD (CDS/Harvard) und NED übermittelt wird. Erst mit dem Release ändern, weil die Doku Teil des Update-Pakets ist.
 - Grundsatz: Die Web-App soll alle Faktoren berücksichtigen, die PixInsight ab Werk mitbringt, oder sie als Fehlerquelle ausschließen. Dabei komfortable Nutzerführung ohne überfrachtete Oberfläche.

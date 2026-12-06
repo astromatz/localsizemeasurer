@@ -1,12 +1,12 @@
-# Web-App 1.6.0 – Tests und Grenzen
+# Web-App 1.6.1 – Tests und Grenzen
 
-Die Web-App 1.6.0 wird nach bestätigtem Nutzertest auf `main` veröffentlicht. Die aktuelle Anwendung steht unter https://astromatz.github.io/localsizemeasurer/. Das PixInsight-Script und seine Update-Pakete sind unabhängig davon unverändert.
+Die Web-App 1.6.1 wird nach bestätigtem Nutzertest auf `main` veröffentlicht. Gegenüber 1.6.0 sind nur Hinweistexte geändert (Datenschutz, Nutzungsbedingungen und Credits zu SkySolver und SIMBAD); Rechnung, Solving und Objektsuche sind unverändert. Die aktuelle Anwendung steht unter https://astromatz.github.io/localsizemeasurer/. Das PixInsight-Script und seine Update-Pakete sind unabhängig davon unverändert.
 
 ## Web-App öffnen und prüfen
 
 1. [index.html auf main](https://github.com/astromatz/localsizemeasurer/blob/main/index.html) öffnen.
 2. Oben rechts im Dateibereich **Download raw file** verwenden (Download-Symbol). Die Datei als `index.html` speichern.
-3. Die heruntergeladene Datei per Doppelklick in einem aktuellen Edge, Chrome, Firefox oder Safari öffnen. Unter „Hinweise“ muss **Version 1.6.0** stehen.
+3. Die heruntergeladene Datei per Doppelklick in einem aktuellen Edge, Chrome, Firefox oder Safari öffnen. Unter „Hinweise“ muss **Version 1.6.1** stehen.
 4. Ein eigenes, bereits gestrecktes Astrofoto laden und die Bildart wählen: Sternfeld/Deep-Sky, Mond oder Sonne/Planet ohne Sterne. Mit **Messung vorbereiten** fortfahren. Fragen zu Originalbild und Bearbeitung sind erst beim manuellen Optikweg nötig.
 5. In Schritt 2 **Bildkopie senden und lösen** drücken. Daneben lässt sich die Entfernung online suchen und ausdrücklich übernehmen. Bei vollständigen Angaben erscheint **Bereit zum Messen**; **Jetzt messen** führt zu Schritt 3. Die Verbindung zu SkySolver wird erst bei diesem Klick aufgebaut. Die separate SIMBAD-Verbindung startet nur über „Online suchen“ in Schritt 2. Die generierte Demo hat keine echte Himmelsposition und lässt sich absichtlich nicht lösen.
 
@@ -161,5 +161,7 @@ Die Tests benötigen Node.js ab Version 18 und keine Zusatzpakete. Sie führen d
 Prüfumfang: Rückrechnung auf Originalpixel, getrennte Mond-Einheiten, Ablehnung unsicherer oder widersprüchlicher Antworten, gegenseitige Auswahl der Kalibrierungswege, projizierte Mondgrößen, Exportgrundlage, Bild-/Objektwechsel, Lade-Rennen, Abbruch, späte Antworten, Zeitüberschreitung, Rate-Limits, Server-/Netzwerkfehler und Größenbegrenzung.
 
 **Stand zur Veröffentlichung 1.6.0:** 100 automatisierte Regressionen erfolgreich (45 Solver-, 31 Objektsuche- und 24 Tests der dynamischen Vorbereitung). Die Tests führen das vollständige App-Script mit nachgebildetem DOM/Canvas/Netzwerk aus. Beide Inline-Scripts wurden zusätzlich auf Syntax geprüft. Echte SIMBAD-Abfragen und deren Auswertung sind wie oben dokumentiert getestet. Die HTML-Struktur wurde zusätzlich auf korrekte Verschachtelung und Zuordnung der Eingaben zum Vorbereitungsschritt geprüft. Eine visuelle Browserprüfung war in dieser Sitzung nicht möglich: Die Browser konnten den lokalen Testserver nicht erreichen; eine eingebettete Testseite wurde durch die Browserrichtlinie abgelehnt. Insbesondere Darstellung, Dateiaufruf in Edge/Firefox/Safari und Export mit echten Bildern praktisch prüfen. Der Nutzer hat Solving, Objektsuche und die dynamische Nutzerführung vor der Veröffentlichung erfolgreich praktisch getestet. Die automatisierten Regressionen ergänzen diese Prüfung.
+
+**Stand 1.6.1:** Nur Hinweistexte geändert. 100 automatisierte Regressionen erfolgreich, beide Inline-Scripts syntaktisch geprüft. In Chrome hell und dunkel ohne Konsolenfehler geöffnet; beim Laden und Öffnen der Hinweise keine Anfrage an externe Server.
 
 API-Referenz: https://skysolver.app/de/api-docs
