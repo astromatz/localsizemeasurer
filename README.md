@@ -6,7 +6,7 @@
 
 LocalSizeMeasurer berechnet die projizierte Ausdehnung von Objekten auf deinem Astrofoto. Ziehe Linien oder Kreise über Nebel, Galaxien, Sternhaufen, Mond oder Planeten: Du erhältst Größen in Lichtjahren bzw. Kilometern und anschauliche Vergleiche.
 
-- **[Web-App öffnen](https://astromatz.github.io/localsizemeasurer/)** — Version **1.6.0**, direkt im Browser, ohne PixInsight.
+- **[Web-App öffnen](https://astromatz.github.io/localsizemeasurer/)** — Version **1.6.1**, direkt im Browser, ohne PixInsight.
 - **PixInsight-Script 2.4.2** — Installation über das Update-Repository, siehe [unten](#pixinsight-script).
 
 ## Web-App
@@ -54,9 +54,10 @@ Verfügbare Fehlerangaben werden übernommen; bei asymmetrischen Fehlern verwend
 
 Messen und Export laufen in deinem Browser. Ohne die jeweiligen Online-Knöpfe werden keine Bilder an SkySolver und keine Objektnamen an SIMBAD gesendet.
 
-- **„Bildkopie senden und lösen“** übermittelt die erzeugte Bildkopie an SkySolver. Laut [Anbieterangaben](https://skysolver.app/de/api-docs) werden Bilder und Ergebnisse nicht gespeichert.
+- **„Bildkopie senden und lösen“** übermittelt die erzeugte Bildkopie an SkySolver. Laut [Datenschutzhinweis](https://skysolver.app/de/privacy) werden Bilder, Sternlisten und Ergebnisse weder gespeichert noch protokolliert. Es gelten die [Nutzungsbedingungen](https://skysolver.app/de/terms) von SkySolver.
 - **„Online suchen“** übermittelt nur den Objektnamen an die offiziellen SIMBAD-Server, kein Bild und keine Messdaten.
-- Die jeweiligen Dienste erhalten technisch auch deine IP-Adresse. Einzelheiten stehen in der App unter **„Hinweise“**.
+- Die jeweiligen Dienste erhalten technisch auch deine IP-Adresse, bei SkySolver auch dessen Dienstleister Cloudflare und Hetzner. Einzelheiten stehen in der App unter **„Hinweise“**.
+- LocalSizeMeasurer ist ein privates, nicht kommerzielles Hobbyprojekt ohne Werbung und ohne Tracking.
 
 **Offline verwenden:** [index.html herunterladen](https://github.com/astromatz/localsizemeasurer/blob/main/index.html) über **„Download raw file“** und lokal per Doppelklick öffnen. Messen, manueller Maßstab, Offline-Katalog und Export funktionieren ohne Internet. Die Online-Hilfen benötigen eine Verbindung.
 
@@ -109,7 +110,7 @@ Schließt sich das Messfenster über Esc oder das Fenster-X, bietet das Script b
 
 | Datei / Ordner | Inhalt |
 |---|---|
-| `index.html` | Eigenständig nutzbare Web-App 1.6.0 |
+| `index.html` | Eigenständig nutzbare Web-App 1.6.1 |
 | `LSM_2_4.js` | PixInsight-Script 2.4.2 |
 | `LocalSizeMeasurer_Doc.html` | Ausführliche Script-Dokumentation |
 | `LocalSizeMeasurer.svg` | Gemeinsames Icon |
@@ -135,6 +136,8 @@ Fehler oder eine unplausible Rechnung? Bitte ein [Issue](https://github.com/astr
 Die ursprüngliche Idee und die Excel-Tabelle stammen von **Rainer und Daniel**. Herzlichen Dank für die Vorarbeit und die Inspiration!
 
 ▶ [Rechner! Ausdehnung pro Pixel in Kilometer bzw. Lichtjahre bei Mond, Krater oder Planeten bestimmen (YouTube)](https://www.youtube.com/watch?v=s6AZzTCcYxc)
+
+Online-Maßstab in der Web-App: [SkySolver](https://skysolver.app/). Online-Entfernungen: SIMBAD-Datenbank, betrieben vom CDS, Straßburg.
 
 Script und Web-App sind mit Unterstützung von KI („Vibe Coding“) entstanden.
 
