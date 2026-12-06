@@ -2,7 +2,7 @@
 function createApp(html,options){
  options=options||{};
  var markup=html.slice(0,html.lastIndexOf("<script>")).replace(/<script>[\s\S]*?<\/script>/g,"").replace(/<style>[\s\S]*?<\/style>/g,"");
- var elements={},all=[],draws=[],timers=new Map(),nextTimer=0,requestLog=[];
+ var elements={},all=[],draws=[],rects=[],timers=new Map(),nextTimer=0,requestLog=[];
  var micro=function(fn){Promise.resolve().then(fn)};
  function setTimer(fn,ms){var id=++nextTimer;timers.set(id,{fn:fn,ms:ms});if(ms<=30)micro(function(){if(timers.has(id)){timers.delete(id);fn()}});return id}
  function clearTimer(id){timers.delete(id)}
@@ -26,7 +26,7 @@ function createApp(html,options){
    }
   }});
   if(tag.toLowerCase()==="canvas"){
-   var ctx={fillRect:function(){},clearRect:function(){},beginPath:function(){},moveTo:function(){},lineTo:function(){},stroke:function(){},arc:function(){},fill:function(){},fillText:function(){},putImageData:function(){},
+   var ctx={fillRect:function(x,y,w,h){rects.push({x:x,y:y,w:w,h:h,style:this.fillStyle})},clearRect:function(){},beginPath:function(){},moveTo:function(){},lineTo:function(){},stroke:function(){},arc:function(){},fill:function(){},fillText:function(){},putImageData:function(){},
     drawImage:function(){draws.push([...arguments])},measureText:function(t){return {width:String(t).length*6}},
     createRadialGradient:function(){return {addColorStop:function(){}}},
     createImageData:function(w,h){return {data:new Uint8ClampedArray(w*h*4)}}
@@ -72,9 +72,9 @@ function createApp(html,options){
  var fetcher=async function(url,init){requestLog.push({url:url,init:init});if(options.fetch)return options.fetch(url,init);return {ok:true,status:200,headers:{get:function(){return null}},json:async function(){return options.response||{solved:true,width:3000,height:2000,scale_arcsec:3.24,stats:{matches:30,rms_px:.3}}}}};
  var script=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].pop()[1];
  var api=Function("document","window","localStorage","matchMedia","Image","FileReader","AbortController","fetch","setTimeout","clearTimeout",
-  script+"\nreturn {UI:UI,measurementReady:measurementReady,scaleReady:scaleReady,prepRender:prepRender,exOpen:exOpen,OB:OB,LSMObjects:LSMObjects,objectSearch:objectSearch,objectCancel:objectCancel,objectApply:objectApply,objectDetail:objectDetail,objectApplied:objectApplied,catPick:catPick,S:S,SV:SV,LSMSolver:LSMSolver,calc:calc,size:size,checks:checks,basis:basis,upd:upd,go:go,sample:sample,loadFile:loadFile,solverStart:solverStart,solverCancel:solverCancel,solverNewImage:solverNewImage,solverPrepare:solverPrepare,solverCurrent:solverCurrent,results:results,exportCanvas:exportCanvas};"
+  script+"\nreturn {UI:UI,measurementReady:measurementReady,scaleReady:scaleReady,prepRender:prepRender,exOpen:exOpen,OB:OB,LSMObjects:LSMObjects,objectSearch:objectSearch,objectCancel:objectCancel,objectApply:objectApply,objectDetail:objectDetail,objectApplied:objectApplied,catPick:catPick,S:S,SV:SV,LSMSolver:LSMSolver,calc:calc,size:size,checks:checks,basis:basis,upd:upd,go:go,sample:sample,loadFile:loadFile,solverStart:solverStart,solverCancel:solverCancel,solverNewImage:solverNewImage,solverPrepare:solverPrepare,solverCurrent:solverCurrent,results:results,exportCanvas:exportCanvas,shp:shp,tag:tag,tagBox:tagBox,drawAll:drawAll};"
  )(document,window,localStorage,matchMedia,Img,Reader,Controller,fetcher,setTimer,clearTimer);
- return Object.assign(api,{elements:elements,draws:draws,requests:requestLog,document:document,
+ return Object.assign(api,{elements:elements,draws:draws,rects:rects,requests:requestLog,document:document,
   timers:timers,runTimers:function(ms){for(var t of [...timers])if(t[1].ms===ms){timers.delete(t[0]);t[1].fn()}},
   set:function(id,value){elements[id].value=value;return elements[id]},
   image:function(w,h){api.solverNewImage();api.S.img={w:w||6000,h:h||4000,el:element("canvas"),name:"Test.png"};api.S.orig="unk";api.upd();return api.S.img}

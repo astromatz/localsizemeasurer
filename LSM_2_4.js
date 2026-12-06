@@ -14,7 +14,7 @@
 #include <pjsr/StdCursor.jsh>
 
 /*
- * LocalSizeMeasurer v2.4.3
+ * LocalSizeMeasurer v2.4.4
  *
  * Interaktives Mess-Lineal fuer PixInsight (PJSR):
  *  - Echte physikalische Raumdimensionen (Lichtjahre, Lichttage, km, AE)
@@ -60,8 +60,15 @@
  *  - Eigener Abschnitt "Grenzen und Genauigkeit der Ergebnisse" mit Rechenannahmen
  *  - Hinweis zur Datenuebermittlung bei der Online-Suche
  *
+ * Neu in v2.4.4:
+ *  - Messbeschriftung verdeckt keine Endpunkte mehr: fertige Messungen werden neben
+ *    der Linie beschriftet (im Messfenster und im gespeicherten Bild), die laufende
+ *    Messung oben links im Bildfenster (weicht nach oben rechts aus, wenn die Linie
+ *    oder der Mauszeiger dort liegt)
+ *  - Credits mit vollen Namen
+ *
  * Credits & Inspiration:
- *  - Urspruengliche Idee & Excel-Rechner (seit 2021 genutzt): Rainer und Daniel
+ *  - Urspruengliche Idee & Excel-Rechner (seit 2021 genutzt): Daniel Nimmervoll und Rainer Raupach
  *    Quelle: "Rechner! Ausdehnung pro Pixel in Kilometer bzw. Lichtjahre bei Mond Krater oder Planeten bestimmen"
  *    (https://www.youtube.com/watch?v=s6AZzTCcYxc)
  *  - PixInsight-Skript-Umsetzung & Erweiterung via Vibe Coding. Dank und Gruss an die beiden! :-)
@@ -70,7 +77,7 @@
 // ============================================================================
 // Konstanten & Physikalische Referenzen
 // ============================================================================
-#define VERSION            "2.4.3"
+#define VERSION            "2.4.4"
 #define TITLE              "LocalSizeMeasurer"
 
 var ARCSEC_PER_RAD     = 648000 / Math.PI;          // 206264,806247...
@@ -2223,16 +2230,140 @@ function report( it, p )
 // ============================================================================
 // Etappe 3: Bild mit Annotationen speichern (PNG / JPG)
 // ============================================================================
-function drawExportTag( g, font, x, y, txt, color, centered )
+// ----------------------------------------------------------------------------
+// Platzierung der Messbeschriftung (v2.4.4, gleiche Regeln wie Web 1.6.3)
+//   an = { circle, ax, ay, bx, by, r } in Zeichenkoordinaten, b = Box { x, y, w, h }
+//   Fertige Messungen: Box neben der Linie (Seite mit Normale nach oben,
+//   senkrechte Linie nach rechts), Abstand gap; passt sie nicht ins Bild,
+//   die Gegenseite; erst danach an den Rand schieben. Kreis: oberhalb,
+//   bei Randpunkt in der oberen Haelfte unterhalb.
+//   Laufende Messung: feste Ecke oben links, weicht nach oben rechts aus,
+//   notfalls unten rechts (unten links liegt die Legende).
+// ----------------------------------------------------------------------------
+function lblPtRectD( px, py, b )
+{
+   var dx = Math.max( b.x - px, 0, px - b.x - b.w );
+   var dy = Math.max( b.y - py, 0, py - b.y - b.h );
+   return Math.sqrt( dx * dx + dy * dy );
+}
+
+function lblPtSegD( px, py, ax, ay, bx, by )
+{
+   var dx = bx - ax, dy = by - ay, q = dx * dx + dy * dy;
+   var t = q > 0 ? Math.max( 0, Math.min( 1, ( ( px - ax ) * dx + ( py - ay ) * dy ) / q ) ) : 0;
+   var ex = px - ax - t * dx, ey = py - ay - t * dy;
+   return Math.sqrt( ex * ex + ey * ey );
+}
+
+function lblCross( a, b, c, d )
+{
+   function o( p, q, r ) { return ( q[0] - p[0] ) * ( r[1] - p[1] ) - ( q[1] - p[1] ) * ( r[0] - p[0] ); }
+   var d1 = o( c, d, a ), d2 = o( c, d, b ), d3 = o( a, b, c ), d4 = o( a, b, d );
+   return ( ( d1 > 0 && d2 < 0 ) || ( d1 < 0 && d2 > 0 ) ) && ( ( d3 > 0 && d4 < 0 ) || ( d3 < 0 && d4 > 0 ) );
+}
+
+function lblSegRectD( ax, ay, bx, by, b )
+{
+   var d = Math.min( lblPtRectD( ax, ay, b ), lblPtRectD( bx, by, b ) );
+   if ( d === 0 ) return 0;
+   var c = [ [ b.x, b.y ], [ b.x + b.w, b.y ], [ b.x + b.w, b.y + b.h ], [ b.x, b.y + b.h ] ];
+   for ( var i = 0; i < 4; ++i )
+   {
+      var p = c[i], q = c[( i + 1 ) % 4];
+      if ( lblCross( [ ax, ay ], [ bx, by ], p, q ) ) return 0;
+      d = Math.min( d, lblPtSegD( p[0], p[1], ax, ay, bx, by ) );
+   }
+   return d;
+}
+
+function lblHits( an, b, pad, ptr )
+{
+   if ( lblSegRectD( an.ax, an.ay, an.bx, an.by, b ) < pad ) return true;
+   if ( an.circle )
+   {
+      var near = lblPtRectD( an.ax, an.ay, b ), far = 0;
+      var c = [ [ b.x, b.y ], [ b.x + b.w, b.y ], [ b.x, b.y + b.h ], [ b.x + b.w, b.y + b.h ] ];
+      for ( var i = 0; i < 4; ++i )
+      {
+         var ex = c[i][0] - an.ax, ey = c[i][1] - an.ay;
+         far = Math.max( far, Math.sqrt( ex * ex + ey * ey ) );
+      }
+      if ( near <= an.r + pad && far >= an.r - pad ) return true;
+   }
+   if ( ptr )
+   {
+      var px = an.bx + ptr.dx, py = an.by + ptr.dy;
+      if ( !( px > b.x + b.w + pad || px + ptr.w < b.x - pad || py > b.y + b.h + pad || py + ptr.h < b.y - pad ) )
+         return true;
+   }
+   return false;
+}
+
+function lblFits( W, H, b, m )
+{
+   return b.x >= m && b.y >= m && b.x + b.w <= W - m && b.y + b.h <= H - m;
+}
+
+function lblClamp( W, H, b, m )
+{
+   b.x = Math.max( m, Math.min( W - b.w - m, b.x ) );
+   b.y = Math.max( m, Math.min( H - b.h - m, b.y ) );
+   return b;
+}
+
+// gap: Abstand zur Linie (groesser als die Endpunkt-Marken), live: laufende Messung,
+// ptr: Mauszeiger relativ zum Endpunkt B { dx, dy, w, h } (nur live)
+function labelBox( W, H, an, w, h, live, gap, ptr )
+{
+   var m = Math.max( 2, gap / 3 ), b;
+   if ( live )
+   {
+      var e = 8, pad = gap + 5;
+      var cs = [ [ e, e ], [ W - w - e, e ], [ W - w - e, H - h - e ] ];
+      for ( var i = 0; i < cs.length; ++i )
+      {
+         b = { x: cs[i][0], y: cs[i][1], w: w, h: h };
+         if ( !lblHits( an, b, pad, ptr ) ) return b;
+      }
+      return { x: e, y: e, w: w, h: h };
+   }
+   if ( an.circle )
+   {
+      var up = an.by >= an.ay;
+      var ya = an.ay - an.r - gap - h, yb = an.ay + an.r + gap;
+      var c1 = { x: an.ax - w / 2, y: up ? ya : yb, w: w, h: h };
+      var c2 = { x: an.ax - w / 2, y: up ? yb : ya, w: w, h: h };
+      if ( lblFits( W, H, c1, m ) ) return c1;
+      if ( lblFits( W, H, c2, m ) ) return c2;
+      return lblClamp( W, H, c1, m );
+   }
+   var dx = an.bx - an.ax, dy = an.by - an.ay, l = Math.sqrt( dx * dx + dy * dy );
+   var nx = 0, ny = -1;
+   if ( l > 0.5 )
+   {
+      nx = -dy / l; ny = dx / l;
+      if ( Math.abs( ny ) < 1e-6 ) { ny = 0; nx = 1; }
+      else if ( ny > 0 ) { nx = -nx; ny = -ny; }
+   }
+   var mx = ( an.ax + an.bx ) / 2, my = ( an.ay + an.by ) / 2;
+   var d = ( w / 2 ) * Math.abs( nx ) + ( h / 2 ) * Math.abs( ny ) + gap;
+   var p1 = { x: mx + d * nx - w / 2, y: my + d * ny - h / 2, w: w, h: h };
+   var p2 = { x: mx - d * nx - w / 2, y: my - d * ny - h / 2, w: w, h: h };
+   if ( lblFits( W, H, p1, m ) ) return p1;
+   if ( lblFits( W, H, p2, m ) ) return p2;
+   return lblClamp( W, H, p1, m );
+}
+
+function drawExportTag( g, font, an, txt, color, W, H, gap )
 {
    var tw = font.width( txt );
-   var th = font.ascent + font.descent;
-   if ( centered ) x -= tw / 2;
-   g.fillRect( Math.round( x - 4 ), Math.round( y - font.ascent - 3 ),
-               Math.round( x + tw + 4 ), Math.round( y + font.descent + 3 ),
+   var bh = font.ascent + font.descent + 6;
+   var b = labelBox( W, H, an, tw + 8, bh, false, gap, null );
+   g.fillRect( Math.round( b.x ), Math.round( b.y ),
+               Math.round( b.x + b.w ), Math.round( b.y + b.h ),
                new Brush( 0xC8000000 ) );
    g.pen = new Pen( color, 1 );
-   g.drawText( Math.round( x ), Math.round( y ), txt );
+   g.drawText( Math.round( b.x + 4 ), Math.round( b.y + 3 + font.ascent ), txt );
 }
 
 function drawExportLegend( g, font, bmp, history, params )
@@ -2418,6 +2549,8 @@ function saveAnnotatedImage( baseBitmap, origWidth, origHeight, history, params,
          font.bold = true;
          g.font = font;
          try { g.antialiasing = true; } catch ( eaa ) {}
+         // Abstand Beschriftung-Linie: groesser als Endpunkt-Marke plus Strichstaerke
+         var tagGap = Math.max( 4, Math.round( fontSize * 0.4 ) ) + Math.max( 1, Math.round( fontSize / 6 ) ) + 2;
 
          for ( var i = 0; i < history.length; ++i )
          {
@@ -2444,9 +2577,8 @@ function saveAnnotatedImage( baseBitmap, origWidth, origHeight, history, params,
                g.drawLine( p0.x, p0.y, p1.x, p1.y );
 
                var tagTxt = "#" + it.n + "  " + shortText( it.m, it.kind );
-               var tagY = p0.y - r - 6;
-               if ( tagY < fontSize + 8 ) tagY = p0.y + r + fontSize + 8;
-               drawExportTag( g, font, p0.x, tagY, tagTxt, col, true );
+               drawExportTag( g, font, { circle: true, ax: p0.x, ay: p0.y, bx: p1.x, by: p1.y, r: r },
+                              tagTxt, col, bw, bh, tagGap );
             }
             else
             {
@@ -2458,11 +2590,9 @@ function saveAnnotatedImage( baseBitmap, origWidth, origHeight, history, params,
                g.drawLine( p0.x - emk * nx, p0.y - emk * ny, p0.x + emk * nx, p0.y + emk * ny );
                g.drawLine( p1.x - emk * nx, p1.y - emk * ny, p1.x + emk * nx, p1.y + emk * ny );
 
-               var midX = ( p0.x + p1.x ) / 2;
-               var midY = ( p0.y + p1.y ) / 2;
-               if ( midY < fontSize + 8 ) midY = fontSize + 12;
                var tagTxt = "#" + it.n + "  " + shortText( it.m, it.kind );
-               drawExportTag( g, font, midX + 8, midY - 8, tagTxt, col, false );
+               drawExportTag( g, font, { circle: false, ax: p0.x, ay: p0.y, bx: p1.x, by: p1.y, r: 0 },
+                              tagTxt, col, bw, bh, tagGap );
             }
          }
 
@@ -3843,17 +3973,17 @@ constructor( preview, imgW, imgH, params, rebuildFn, meta )
       return w;
    }
 
-   function drawTag( g, x, y, txt, color, centered )
+   // v2.4.4: fertige Messungen neben der Linie, laufende Messung oben links (siehe labelBox)
+   function drawTag( g, an, txt, color, live )
    {
-      var tw = textWidth( g, txt ), th = 16;
-      if ( centered ) x -= tw / 2;
-      x = clamp( x, 4, Math.max( 4, vp.width - tw - 8 ) );
-      y = clamp( y, th + 2, Math.max( th + 2, vp.height - 8 ) );
-      g.fillRect( new Rect( Math.round( x - 3 ), Math.round( y - th + 2 ),
-                            Math.round( x + tw + 3 ), Math.round( y + 4 ) ),
+      var tw = textWidth( g, txt );
+      var b = labelBox( vp.width, vp.height, an, tw + 6, 18, live, 6,
+                        live ? { dx: -10, dy: -10, w: 20, h: 20 } : null );
+      g.fillRect( new Rect( Math.round( b.x ), Math.round( b.y ),
+                            Math.round( b.x + b.w ), Math.round( b.y + b.h ) ),
                   new Brush( 0xC0000000 ) );
       g.pen = new Pen( color, 1 );
-      g.drawText( x, y, txt );
+      g.drawText( Math.round( b.x + 3 ), Math.round( b.y + 14 ), txt );
    }
 
    function drawShape( g, kind, a, b, color )
@@ -3870,7 +4000,7 @@ constructor( preview, imgW, imgH, params, rebuildFn, meta )
          g.drawLine( v0.x - 5, v0.y, v0.x + 5, v0.y );
          g.drawLine( v0.x, v0.y - 5, v0.x, v0.y + 5 );
          g.drawLine( v0.x, v0.y, v1.x, v1.y );
-         return { x: v0.x, y: v0.y - r - 6, centered: true };
+         return { circle: true, ax: v0.x, ay: v0.y, bx: v1.x, by: v1.y, r: r };
       }
 
       g.drawLine( v0.x, v0.y, v1.x, v1.y );
@@ -3879,7 +4009,7 @@ constructor( preview, imgW, imgH, params, rebuildFn, meta )
       if ( len > 0.5 ) { nx = -dy / len; ny = dx / len; }
       g.drawLine( v0.x - 5 * nx, v0.y - 5 * ny, v0.x + 5 * nx, v0.y + 5 * ny );
       g.drawLine( v1.x - 5 * nx, v1.y - 5 * ny, v1.x + 5 * nx, v1.y + 5 * ny );
-      return { x: ( v0.x + v1.x ) / 2 + 8, y: ( v0.y + v1.y ) / 2 - 8, centered: false };
+      return { circle: false, ax: v0.x, ay: v0.y, bx: v1.x, by: v1.y, r: 0 };
    }
 
    function drawLegend( g )
@@ -3937,7 +4067,7 @@ constructor( preview, imgW, imgH, params, rebuildFn, meta )
             var it = history[i];
             var anc = drawShape( g, it.kind, { x: it.x0, y: it.y0 }, { x: it.x1, y: it.y1 }, it.color );
             if ( showLabels )
-               drawTag( g, anc.x, anc.y, "#" + it.n + "  " + shortText( it.m, it.kind ), it.color, anc.centered );
+               drawTag( g, anc, "#" + it.n + "  " + shortText( it.m, it.kind ), it.color, false );
          }
 
          if ( haveLine )
@@ -3945,7 +4075,7 @@ constructor( preview, imgW, imgH, params, rebuildFn, meta )
             var liveM = currentMeasurement();
             var liveKind = ( tool == 1 ) ? "circle" : "line";
             var liveAnc = drawShape( g, liveKind, p0, p1, LINE_COLOR );
-            drawTag( g, liveAnc.x, liveAnc.y, liveText( liveM, liveKind ), LINE_COLOR, liveAnc.centered );
+            drawTag( g, liveAnc, liveText( liveM, liveKind ), LINE_COLOR, true );
          }
 
          drawLegend( g );

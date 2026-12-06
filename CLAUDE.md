@@ -1,8 +1,21 @@
 # CLAUDE.md – LocalSizeMeasurer (LSM)
 
-## Aktueller Stand: Web-App 1.6.2 / Script 2.4.3 (Testbranch `claude/grenzen-hinweise-1.6.2`)
+## Aktueller Stand: Web-App 1.6.3 / Script 2.4.4 (Testbranch `claude/beschriftung-1.6.3`)
 
-Revision „Grenzen der Ergebnisse“ (Sitzung 06.12.2026), von Mathias freigegeben: Antworten (a) Katalogknopf in den Offline-Teil, Rundung **nicht** ins Script, Hinweiszeile bei den Ergebnissen ja, Auslieferung über Testbranch. Merge nach `main` erst nach Mathias' Test.
+Grundlage: HANDOVER_BESCHRIFTUNG.md aus dem claude.ai-Projekt (06.12.2026), Entscheidungen von Mathias. Merge nach `main` erst nach Mathias' Test.
+- Credits mit vollen Namen „Daniel Nimmervoll und Rainer Raupach“ (Reihenfolge so gewünscht) in `index.html` (Hinweise), Doku Abschnitt 9, README, Script-Kopfkommentar.
+- Messbeschriftung verdeckte den Endpunkt (fester Versatz Mitte + 8 px rechts/hoch). Neu, gleiche Regeln in Web und Script:
+  - Laufende Messung: Box fest oben links im Bildfenster (8 px). Schneidet sie Linie/Kreis inkl. Endpunkt-Marken (+ Rand) oder den Mauszeiger, nach oben rechts; notfalls unten rechts (nicht unten links: Legende).
+  - Fertige Linie: Box zentriert bei M + d·n, n = Normale nach oben (senkrechte Linie: rechts), d = (w/2)|n.x| + (h/2)|n.y| + Abstand. Passt sie nicht ins Bild, Gegenseite; erst dann an den Rand schieben.
+  - Fertiger Kreis: oberhalb, bei Randpunkt in der oberen Hälfte unterhalb (sonst die andere Seite, dann schieben).
+  - Export nutzt dieselbe Platzierung (Web über `R.k`, Script: Abstand = Endpunkt-Marke + Strichstärke + 2).
+- Web: `shp()` liefert die Geometrie `{t,ax,ay,bx,by,r}`, `tagBox(R,an,w,h,live)` die Box, `tag(R,an,txt,col,live)` zeichnet. Tests: `tests/labels.test.cjs`, Harness gibt `rects`, `shp`, `tag`, `tagBox`, `drawAll` zurück.
+- Script: globale Funktionen `labelBox`/`lblHits` u. a. vor `drawExportTag`; `drawShape` liefert `{circle,ax,ay,bx,by,r}`, `drawTag(g,an,txt,color,live)` (Mauszeiger = Kreuz ±10 px), `drawExportTag(g,font,an,txt,color,W,H,gap)`.
+- Update-Paket `20261206-LocalSizeMeasurer-2.4.4.zip` gebaut.
+
+## Vorheriger Stand: Web-App 1.6.2 / Script 2.4.3 (auf `main`, PR #10)
+
+Revision „Grenzen der Ergebnisse“ (Sitzung 06.12.2026), von Mathias freigegeben: Antworten (a) Katalogknopf in den Offline-Teil, Rundung **nicht** ins Script, Hinweiszeile bei den Ergebnissen ja, Auslieferung über Testbranch. Von Mathias getestet und nach `main` gemergt.
 - Web „Hinweise“ gegliedert: **Grenzen der Ergebnisse** (Entfernung 1:1 und 5–30 %, Spanne nur aus Entfernung · Objektrand/Streckung · Pixel und Seeing mit Beispiel 480 mm/3,76 µm/3.000 Lj ≈ 0,023 Lj ≈ 1.500 AE · Projektion und Tiefe · Mond/Planeten Randverkürzung, parallel zum Rand messen · Maßstab konstant/Plate-Solve) → **Rechenannahmen** (Tabelle: Formel, Optikmaßstab, Mondkalibrierung, Sonnensystem Ø 100 AE ≈ Kuipergürtel-Rand, Erde Ø 12.742 km, Einheiten) → Credits → Datenschutz (Inhalt unverändert, drei Absätze).
 - Fachlicher Grundsatz: Der relative Pixelfehler hängt von der Linienlänge ab, nicht von der Entfernung. Hauptfehlerquellen in dieser Reihenfolge nennen: Entfernung, Objektrand, Pixel/Seeing, Projektion.
 - Schritt 2: Unterüberschrift „Automatisch (Internetverbindung nötig)“ in beiden Feldern; manuelle Teile „Ohne Internet: Bildskala oder Kamera und Optik“ bzw. „Ohne Internet: Offline-Katalog oder eigene Werte“. Objektname (`#objName`, mit `#catInfo`) steht oben im Entfernungsfeld; „Katalogwert laden“ (`#catOffline`) im Offline-Teil. Beide bei Objektart Sonnensystem ausgeblendet (Wrapper ohne `.tb`, weil `.tb` sonst `.hide` überschreibt).
@@ -34,7 +47,7 @@ Web-App **v1.6.1** (Funktionen wie 1.6.0, nur Hinweistexte ergänzt) wird nach d
 ---
 
 Diese Datei übergibt den Projektstand aus dem claude.ai-Projekt „LSM“ an Claude Code.
-Stand: 06.12.2026 (Script v2.4.3, Web v1.6.2 auf Testbranch)
+Stand: 06.12.2026 (Script v2.4.4, Web v1.6.3 auf Testbranch; auf `main`: Script v2.4.3, Web v1.6.2)
 
 ## Über den Nutzer (Mathias)
 - Kann nicht programmieren. Bei Code-Änderungen immer **komplette, fertige Dateien** liefern, keine Schnipsel zum Einfügen.
@@ -115,7 +128,7 @@ Entscheidungen Mathias: „Weiß ich nicht“ in der Web-App ja · Einheit **Lj*
 - Test Mathias: Esc ohne laufende Messung schließt das Messfenster sofort (PixInsight/Qt, vom Script nicht abfangbar; war vermutlich schon in v2.3 so, die Rückfrage griff nur beim Knopf).
 - **v2.4.1:** `main()` führt den Messdialog in einer Schleife aus. Endete er nicht über „Messmodus beenden“ (`md.endedByButton`) und gibt es ungespeicherte Messungen (`md.unsavedCount()`), Rückfrage und erneutes `md.execute()` mit allen Messungen. Von Mathias getestet: Wiederöffnen mit allen Messungen funktioniert (Esc und Fenster-X), nach dem Speichern keine Rückfrage.
 
-**Bedienunterschiede, die bleiben:** Taste V/Verschieben-Werkzeug nur Web. Vergleichsfaktoren: Web 2 signifikante Stellen, Script wie bisher. Script nummeriert Messungen nach dem Löschen nicht um (passt zum Konsolenbericht), Web schon.
+**Bedienunterschiede, die bleiben:** Taste V/Verschieben-Werkzeug nur Web. Live-Beschriftung beim Ziehen: Web und Script gleiche Ecken-Regel; Mauszeiger im Web als Pfeil (14×22 px ab Spitze), im Script als Kreuz (±10 px). Vergleichsfaktoren: Web 2 signifikante Stellen, Script wie bisher. Script nummeriert Messungen nach dem Löschen nicht um (passt zum Konsolenbericht), Web schon.
 
 **Gefunden, bewusst zurückgestellt (nur auf ausdrücklichen Wunsch)**
 - Web W3: „Hinweise“ aus der Schrittleiste als Info-Knopf in den Kopf.
@@ -153,5 +166,5 @@ Entscheidungen Mathias: „Weiß ich nicht“ in der Web-App ja · Einheit **Lj*
 - v2.4.2 über das Update-Repository in PixInsight installieren und prüfen (Emblem im Parameter-Dialog).
 - Script und Web-App an Karsten und Dietmar zum Testen geben, Feedback einarbeiten.
 - Vorstellung im nächsten Astro-Workshop.
-- Web 1.6.2 und Script 2.4.3 (Testbranch) durch Mathias prüfen, dann nach `main` mergen.
+- Web 1.6.3 und Script 2.4.4 (Testbranch `claude/beschriftung-1.6.3`) durch Mathias prüfen (Script in PixInsight 1.9.6), dann nach `main` mergen.
 - Grundsatz: Die Web-App soll alle Faktoren berücksichtigen, die PixInsight ab Werk mitbringt, oder sie als Fehlerquelle ausschließen. Dabei komfortable Nutzerführung ohne überfrachtete Oberfläche.
