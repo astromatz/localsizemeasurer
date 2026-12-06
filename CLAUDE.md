@@ -2,7 +2,7 @@
 
 ## Aktueller Stand: Web-App 1.6.3 / Script 2.4.4 (auf `main`, PR #11)
 
-Grundlage: HANDOVER_BESCHRIFTUNG.md aus dem claude.ai-Projekt (06.12.2026), Entscheidungen von Mathias. Auf Mathias' ausdrücklichen Auftrag nach `main` gemergt (06.12.2026); Web per Browser getestet, Script 2.4.4 in PixInsight noch **ungetestet**. Gemergte Testbranches wurden gelöscht.
+Grundlage: HANDOVER_BESCHRIFTUNG.md aus dem claude.ai-Projekt (06.12.2026), Entscheidungen von Mathias. Auf Mathias' ausdrücklichen Auftrag nach `main` gemergt (06.12.2026); Web per Browser getestet, Script 2.4.4 in PixInsight noch **ungetestet**. Gemergte Testbranches (`claude/beschriftung-1.6.3`, `claude/grenzen-hinweise-1.6.2`, `web-1.6.1-hinweise`) sind vollständig in `main` enthalten und können gelöscht werden; Löschen aus der Cloud-Sitzung ist gesperrt, daher über die GitHub-Weboberfläche (Branches → Papierkorb).
 - Credits mit vollen Namen „Daniel Nimmervoll und Rainer Raupach“ (Reihenfolge so gewünscht) in `index.html` (Hinweise), Doku Abschnitt 9, README, Script-Kopfkommentar.
 - Messbeschriftung verdeckte den Endpunkt (fester Versatz Mitte + 8 px rechts/hoch). Neu, gleiche Regeln in Web und Script:
   - Laufende Messung: Box fest oben links im Bildfenster (8 px). Schneidet sie Linie/Kreis inkl. Endpunkt-Marken (+ Rand) oder den Mauszeiger, nach oben rechts; notfalls unten rechts (nicht unten links: Legende).
