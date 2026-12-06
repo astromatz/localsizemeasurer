@@ -6,8 +6,8 @@
 
 LocalSizeMeasurer berechnet die projizierte Ausdehnung von Objekten auf deinem Astrofoto. Ziehe Linien oder Kreise über Nebel, Galaxien, Sternhaufen, Mond oder Planeten: Du erhältst Größen in Lichtjahren bzw. Kilometern und anschauliche Vergleiche.
 
-- **[Web-App öffnen](https://astromatz.github.io/localsizemeasurer/)** — Version **1.6.1**, direkt im Browser, ohne PixInsight.
-- **PixInsight-Script 2.4.2** — Installation über das Update-Repository, siehe [unten](#pixinsight-script).
+- **[Web-App öffnen](https://astromatz.github.io/localsizemeasurer/)** — Version **1.6.2**, direkt im Browser, ohne PixInsight.
+- **PixInsight-Script 2.4.3** — Installation über das Update-Repository, siehe [unten](#pixinsight-script).
 
 ## Web-App
 
@@ -16,7 +16,7 @@ Die Web-App führt in drei Schritten zur Messung: **Bild laden → Messung vorbe
 ### Schnellstart
 
 1. **Bild laden.** Wähle ein bereits gestrecktes Astrofoto und die Bildart: Sternfeld/Deep-Sky, Mond oder Sonne/Planet ohne Sterne.
-2. **Messung vorbereiten.** Für Sternfelder bestimmt **„Bildkopie senden und lösen“** den Maßstab mit SkySolver. Daneben kannst du ein Objekt wie M31, NGC 7000 oder Melotte 15 bei SIMBAD suchen. Prüfe die angezeigte Literaturangabe und klicke auf **„Entfernung übernehmen“**. Alternativ stehen der Offline-Katalog und manuelle Angaben bereit.
+2. **Messung vorbereiten.** Für Sternfelder bestimmt **„Bildkopie senden und lösen“** den Maßstab mit SkySolver. Daneben kannst du ein Objekt wie M31, NGC 7000 oder Melotte 15 bei SIMBAD suchen. Prüfe die angezeigte Literaturangabe und klicke auf **„Entfernung übernehmen“**. Ohne Internet stehen der Offline-Katalog und manuelle Angaben unter **„Ohne Internet: …“** bereit; die automatischen Wege sind mit **„Internetverbindung nötig“** gekennzeichnet.
 3. **Messen.** Sobald Maßstab und erforderliche Entfernung vorliegen, meldet die App **„Bereit zum Messen“**. Mit **„Jetzt messen“** öffnest du das Bild. Ziehe eine Linie oder einen Kreis und speichere bei Bedarf das annotierte Bild als PNG oder JPEG.
 
 Nach erfolgreicher Kalibrierung sind Kamera und Brennweite nicht erforderlich. Bestimmte Werte erscheinen als kompakte Zusammenfassung mit **„Ändern“**. Die Statuszeile sagt, was noch fehlt; manuelle Eingaben und Kontrollen lassen sich bei Bedarf aufklappen. Beim Tippen klappen Formulare nicht automatisch zu.
@@ -97,21 +97,26 @@ Das Repository ist nicht signiert; PixInsight zeigt deshalb vor dem Download ein
 
 Schließt sich das Messfenster über Esc oder das Fenster-X, bietet das Script bei ungespeicherten Messungen das Wiederöffnen an. Die ausführliche [Script-Dokumentation](LocalSizeMeasurer_Doc.html) erklärt die Bedienung.
 
-**Unterschiede zur Web-App:** Das Script nutzt PixInsights Bild- und Headerfunktionen einschließlich XISF. Die Web-App liest Brennweite, Pixelgröße und vorhandene WCS-Lösungen nicht aus dem Dateiheader; sie bietet dafür eigenständiges Online-Solving. Das PixInsight-Script und seine Update-Pakete wurden mit der Web-Veröffentlichung 1.6.0 nicht geändert.
+**Unterschiede zur Web-App:** Das Script nutzt PixInsights Bild- und Headerfunktionen einschließlich XISF. Die Web-App liest Brennweite, Pixelgröße und vorhandene WCS-Lösungen nicht aus dem Dateiheader; sie bietet dafür eigenständiges Online-Solving. Script 2.4.3 ändert gegenüber 2.4.2 nur die Dokumentation (neuer Abschnitt „Grenzen und Genauigkeit der Ergebnisse“).
 
 ## Genauigkeit
 
+- Die Ergebnisse sind **Richtwerte für die Größenordnung**, keine wissenschaftlichen Messwerte. Die angezeigte Spanne enthält nur die Unsicherheit der Entfernung.
+- Wo ein Nebel „aufhört“, hängt von Belichtung und Streckung ab. Bei kurzen Messstrecken wirkt jedes Pixel stark (20 px Länge: 1 px = 5 %); Details kleiner als ein Sternscheibchen sind nicht messbar.
 - Gemessen wird die **Projektion** senkrecht zur Sichtlinie. Eine geneigte Struktur kann tatsächlich größer sein.
 - Eine Größenmessung hängt unmittelbar von der angenommenen Entfernung ab. Unterschiedliche Quellen können deutlich voneinander abweichen; eine genaue Winkelkalibrierung ersetzt keine zuverlässige Entfernung.
+- Mond und Planeten: Zum Rand der Scheibe hin erscheinen Strukturen durch die Kugelform verkürzt – dort parallel zum Rand messen.
 - Es gilt `2 · d · tan(θ/2)`. Beim bestätigten Mond-Solving werden projizierte Kilometerwerte direkt aus km/Pixel berechnet. Das sind keine Strecken oder Flächen auf der gekrümmten Mondoberfläche, besonders am Rand.
 - Die Mondkalibrierung verwendet den Referenzradius 1737,4 km des Dienstes. Ein Durchmesser über die volle Scheibe sollte entsprechend etwa **3474,8 km** ergeben. Eine numerische Messunsicherheit liefert der Dienst nicht.
+- Vergleichsgrößen: Sonnensystem = Scheibe mit Ø 100 AE (etwa bis zum Rand des Kuipergürtels), Erde Ø 12.742 km (Mittelwert). Vergleichsfaktoren zeigt die Web-App bewusst mit zwei signifikanten Stellen.
+- Ausführlich: „Hinweise“ in der Web-App bzw. Abschnitt 5 der Script-Dokumentation.
 
 ## Dateien und Tests
 
 | Datei / Ordner | Inhalt |
 |---|---|
-| `index.html` | Eigenständig nutzbare Web-App 1.6.1 |
-| `LSM_2_4.js` | PixInsight-Script 2.4.2 |
+| `index.html` | Eigenständig nutzbare Web-App 1.6.2 |
+| `LSM_2_4.js` | PixInsight-Script 2.4.3 |
 | `LocalSizeMeasurer_Doc.html` | Ausführliche Script-Dokumentation |
 | `LocalSizeMeasurer.svg` | Gemeinsames Icon |
 | `updates/` | PixInsight-Updatepakete und `updates.xri` |
@@ -125,7 +130,7 @@ Mit **Node.js ab Version 18** und ohne zusätzliche Pakete:
 node --test tests/*.test.cjs
 ```
 
-Die 100 Regressionen prüfen Solving, Entfernungsabfragen und dynamische Nutzerführung mit nachgebildeten DOM-, Canvas- und API-Schnittstellen. Sie laden keine Bilder hoch. GitHub Actions führt sie bei Änderungen an `main` und bei Pull Requests aus. Echte Bilddateien, Browserdarstellung und Online-Dienste werden zusätzlich praktisch geprüft; siehe [TESTING.md](TESTING.md).
+Die 102 Regressionen prüfen Solving, Entfernungsabfragen und dynamische Nutzerführung mit nachgebildeten DOM-, Canvas- und API-Schnittstellen. Sie laden keine Bilder hoch. GitHub Actions führt sie bei Änderungen an `main` und bei Pull Requests aus. Echte Bilddateien, Browserdarstellung und Online-Dienste werden zusätzlich praktisch geprüft; siehe [TESTING.md](TESTING.md).
 
 ## Feedback
 

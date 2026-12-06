@@ -107,6 +107,10 @@ td details summary{cursor:pointer;color:var(--a);font-size:12px}td details div{m
 .prep-panel>h3{margin:0 0 10px;font-size:15px}.prep-panel .sec>.sh{margin-top:0}
 .prep-panel select{min-width:0;max-width:100%}.prep-panel .pf{display:flex;flex-wrap:wrap}
 .manual{margin-top:16px;border-top:1px solid var(--bs);padding-top:10px}
+#scaleControls>.sh:first-child{margin-top:2px}#objSearch{margin-top:14px}#cat{margin-bottom:0}
+#s4 .ft{max-width:940px}.ft p{margin:0 0 8px}.ft .sh{margin:20px 0 6px}.ft ul{margin:0 0 8px;padding-left:18px}.ft li{margin:0 0 5px}
+.lg{width:auto;margin:2px 0 4px}.lg td{padding:4px 14px 4px 0;font-size:12.5px;color:var(--m)}.lg td:first-child{color:var(--t);font-weight:600;white-space:nowrap}
+.rn{margin-top:8px}
 .manual>summary{cursor:pointer;color:var(--a);font-weight:600;font-size:13px}
 .manual[open]>summary{margin-bottom:10px}.manual .sec{margin-top:14px}
 .prep-status{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;padding:10px 14px;margin-bottom:14px;border:1px solid var(--b);border-left:4px solid var(--a);border-radius:3px;background:var(--p)}
@@ -128,12 +132,13 @@ td details summary{cursor:pointer;color:var(--a);font-size:12px}td details div{m
 </div><div class="side"><h3 class="sh">Prüfungen</h3><div id="c1"></div></div></div></div>
 
 <div class="card hide" id="s2"><h2>2 · Messung vorbereiten</h2>
-<p class="hint" style="margin-bottom:14px">Bestimme zuerst Maßstab und Entfernung online. Bereits übernommene Werte erscheinen als Zusammenfassung. Manuelle Eingaben und Kontrollen lassen sich bei Bedarf öffnen.</p>
+<p class="hint" style="margin-bottom:14px">Maßstab und Entfernung lassen sich automatisch (online) oder ohne Internet bestimmen. Übernommene Werte erscheinen als Zusammenfassung; „Ändern“ öffnet sie wieder.</p>
 <div class="prepare-grid">
 <section class="prep-panel" id="scalePanel"><h3>Maßstab</h3>
 <div id="scaleSummary" class="box g hide"><div><b id="scaleSummaryValue"></b><p id="scaleSummaryHint" class="hint"></p><button id="scaleEdit" type="button" class="lk">Ändern</button></div></div>
 <p id="noSolverHint" class="hint hide">Für Sonne und Planeten ohne Sterne bitte eine bekannte Bildskala oder Kamera und Optik verwenden.</p>
 <div id="scaleControls">
+<h3 class="sh">Automatisch <span class="opt">(Internetverbindung nötig)</span></h3>
 <p class="hint">SkySolver bestimmt den Maßstab direkt aus deinem Bild. Kamera- und Brennweitenangaben sind dafür nicht erforderlich.</p>
 
 <p id="svHelp" class="hint"></p>
@@ -143,7 +148,7 @@ td details summary{cursor:pointer;color:var(--a);font-size:12px}td details div{m
 <div id="svResult" class="hide"><div class="live"><div>Automatische Kalibrierung<b id="svValue"></b></div></div><p id="svMeta" class="hint"></p>
 <label class="chk" style="margin-top:8px"><input type="checkbox" id="svUse"><span id="svUseLabel">Diese Kalibrierung für die Messung verwenden</span></label></div>
 </div>
-<details id="manualScale" class="manual"><summary id="manualScaleTitle">Maßstab manuell bestimmen</summary>
+<details id="manualScale" class="manual"><summary id="manualScaleTitle">Ohne Internet: Bildskala oder Kamera und Optik</summary>
 <div class="pf" style="margin-top:12px"><select id="ldP" title="Gespeichertes Optik-Profil laden"><option value="">Profil laden …</option></select><button id="svP" type="button">Profil speichern</button></div>
 <details id="knownScale" class="manual"><summary>Bekannte Bildskala eingeben (″/Pixel)</summary>
 <section class="sec"><h3 class="sh">Bekannte Bildskala manuell eingeben <span class="opt">(optional)</span></h3>
@@ -179,15 +184,17 @@ td details summary{cursor:pointer;color:var(--a);font-size:12px}td details div{m
 <section class="prep-panel" id="distancePanel"><h3>Entfernung</h3>
 <div id="distanceSummary" class="box g hide"><div><b id="distanceSummaryValue"></b><p id="distanceSummarySource" class="hint"></p><p id="distanceSummaryUncertainty" class="hint"></p><button id="distanceEdit" type="button" class="lk">Ändern</button></div></div>
 <div id="distanceControls">
-<section class="sec" id="objSearch"><h3 class="sh">Entfernung online suchen</h3>
-<label for="cat">Objektname oder Katalognummer</label><input id="cat" list="catL" placeholder="z. B. M31, NGC 7000, Melotte 15" autocomplete="off" maxlength="120"><datalist id="catL"></datalist>
-<div class="tb" style="margin-top:8px"><button type="button" id="obSearch" class="pr">Online suchen</button><button type="button" id="obCancel" disabled>Abbrechen</button><button type="button" id="obLocal">Katalogwert laden (offline)</button></div>
+<div id="objName"><label for="cat" style="margin-top:0">Objektname oder Katalognummer</label><input id="cat" list="catL" placeholder="z. B. M31, NGC 7000, Melotte 15" autocomplete="off" maxlength="120"><datalist id="catL"></datalist>
+<div id="catInfo" role="status" aria-live="polite"></div></div>
+<section class="sec" id="objSearch"><h3 class="sh">Automatisch <span class="opt">(Internetverbindung nötig)</span></h3>
+<div class="tb" style="margin-top:6px"><button type="button" id="obSearch" class="pr">Online suchen</button><button type="button" id="obCancel" disabled>Abbrechen</button></div>
 <p class="hint">Erst „Online suchen“ übermittelt den Objektnamen an SIMBAD. Harvard, IDIA und Straßburg werden bei Bedarf nacheinander versucht. Dein Bild wird dabei nicht übertragen.</p>
 <p id="obStatus" class="echo" role="status" aria-live="polite"></p>
 <details id="obLogBox" class="hide"><summary>Verbindungsdetails</summary><div id="obLog" class="hint"></div></details>
 <div id="obResult" class="hide"><label for="obChoice">Gefundene Entfernungsangaben</label><select id="obChoice"></select><div id="obDetail" class="box i"></div><button type="button" id="obUse">Entfernung übernehmen</button></div>
-<div id="catInfo" role="status" aria-live="polite"></div></section>
-<details id="manualDistance" class="manual"><summary id="manualDistanceTitle">Entfernung und Objektart selbst eingeben</summary>
+</section>
+<details id="manualDistance" class="manual"><summary id="manualDistanceTitle">Ohne Internet: Offline-Katalog oder eigene Werte</summary>
+<div id="catOffline"><div class="tb" style="margin-top:12px"><button type="button" id="obLocal">Katalogwert laden</button><span class="hint" style="margin:0">Sucht den Objektnamen oben im eingebauten Katalog (Richtwerte).</span></div></div>
 <div class="row"><div><label>Objektart</label><select id="ot" class="in"><option value="n">Nebel</option><option value="o">Offener Sternhaufen</option><option value="k">Kugelsternhaufen</option><option value="g">Galaxie</option><option value="x">Stern / anderes Deep-Sky-Objekt</option><option value="s">Mond / Planet / Sonne</option></select><p class="why">Setzt einen Erwartungsbereich und entscheidet, ob in Lichtjahren oder in Kilometern gerechnet wird.</p></div></div>
 
 <div id="dsw"><div class="row">
@@ -236,14 +243,38 @@ td details summary{cursor:pointer;color:var(--a);font-size:12px}td details div{m
 <div class="nav"><button id="bk">← Zurück</button><button id="nx" class="pr">Weiter →</button></div>
 
 <div class="card hide" id="s4"><h2>Hinweise</h2>
-<div class="ft"><b>LocalSizeMeasurer Web v1.6.1</b> – Browser-Version des PixInsight-Scripts LocalSizeMeasurer. Die Ergebnisse sind projizierte Größen, also die Ausdehnung senkrecht zur Sichtlinie, berechnet nach 2 · d · tan(θ/2). Bei aktiver Mondkalibrierung werden projizierte Kilometerwerte direkt aus km/Pixel berechnet; dies sind keine Oberflächenstrecken. Entfernungen und Katalogwerte sind Richtwerte mit Unsicherheit.<br><br>
-<b>Credits:</b> Idee und ursprünglicher Excel-Rechner von Rainer und Daniel – <a href="https://www.youtube.com/watch?v=s6AZzTCcYxc" target="_blank" rel="noopener">„Rechner! Ausdehnung pro Pixel in Kilometer bzw. Lichtjahre bei Mond Krater oder Planeten bestimmen“</a> (YouTube). Danke und Gruß an die beiden! Online-Maßstab: <a href="https://skysolver.app/" target="_blank" rel="noopener">SkySolver</a>. Online-Entfernungen: SIMBAD-Datenbank, betrieben vom CDS, Straßburg.<br><br>
-<b>Datenschutz:</b> Ohne Online-Solving und Online-Objektsuche verarbeitet die App Bilder und Eingaben ausschließlich in deinem Browser. Erst mit „Bildkopie senden und lösen“ überträgt sie eine gegebenenfalls verkleinerte PNG-Kopie ohne Messungen und ohne die Metadaten der Originaldatei an skysolver.app. Dabei erhalten SkySolver und dessen Dienstleister Cloudflare (Auslieferung) und Hetzner (Server) technisch auch deine IP-Adresse. Laut SkySolver werden Bilder, Sternlisten und Ergebnisse weder gespeichert noch protokolliert; siehe <a href="https://skysolver.app/de/privacy" target="_blank" rel="noopener">Datenschutzhinweis</a> und <a href="https://skysolver.app/de/terms" target="_blank" rel="noopener">Nutzungsbedingungen</a> von SkySolver. Ohne diesen Klick wird keine Verbindung zu SkySolver aufgebaut. „Online suchen“ sendet nur den eingegebenen Objektnamen an die offiziellen SIMBAD-Server bei Harvard (USA), IDIA (Südafrika) und gegebenenfalls CDS (Frankreich). Bei einem Ausfall oder fehlenden Entfernungsdaten folgen automatisch die weiteren Server. Dabei erhalten diese technisch auch deine IP-Adresse. Das Bild wird bei der Objektsuche nicht übertragen. Ohne Suchklick entsteht keine SIMBAD-Verbindung; der Offline-Katalog benötigt keine Verbindung. Suchergebnisse werden nicht dauerhaft gespeichert. Die App setzt keine Cookies. Gespeicherte Bilder mit Messungen erzeugt der Browser direkt auf deinem Rechner. Gespeicherte Optik-Profile liegen nur im lokalen Speicher deines Browsers und lassen sich dort jederzeit löschen. Auch die Wahl zwischen hellem und dunklem Design liegt nur im lokalen Speicher deines Browsers. Beim Aufruf der Seite verarbeitet der Hosting-Anbieter (GitHub Pages) technisch bedingt Zugriffsdaten wie die IP-Adresse; dafür gilt die Datenschutzerklärung von GitHub. LocalSizeMeasurer ist ein privates, nicht kommerzielles Hobbyprojekt ohne Werbung und ohne Tracking. Fragen und Hinweise gern über <a href="https://github.com/astromatz/localsizemeasurer/issues" target="_blank" rel="noopener">GitHub</a>.</div>
+<div class="ft">
+<p><b>LocalSizeMeasurer Web v1.6.2</b> – Browser-Version des PixInsight-Scripts LocalSizeMeasurer.</p>
+<h3 class="sh">Grenzen der Ergebnisse</h3>
+<p>Die App liefert <b>Richtwerte für die Größenordnung</b>, keine wissenschaftlichen Messwerte. Wie belastbar ein Ergebnis ist, hängt vor allem davon ab:</p>
+<ul>
+<li><b>Entfernung:</b> Sie geht 1:1 ins Ergebnis ein – 10 % mehr Entfernung ergeben 10 % mehr Größe. Literaturwerte für Deep-Sky-Objekte unterscheiden sich je nach Methode oft um 5–30 %. Die angezeigte Spanne enthält nur diese Unsicherheit.</li>
+<li><b>Objektrand:</b> Wo ein Nebel oder eine Galaxie „aufhört“, hängt von Belichtung, Himmel und Streckung ab. Das kann das Ergebnis stärker verändern als jede Rechenungenauigkeit.</li>
+<li><b>Pixel und Seeing:</b> Ein Pixel steht für eine große Strecke, bei 480 mm Brennweite und 3,76 µm Pixeln in 3.000 Lj für rund 0,023 Lj (≈ 1.500 AE). Entscheidend ist der Anteil an der Linie: Bei 500 px Länge macht ein Pixel 0,2 % aus, bei 20 px schon 5 %. Details kleiner als ein Sternscheibchen lassen sich nicht sinnvoll messen.</li>
+<li><b>Projektion und Tiefe:</b> Gemessen wird die Ausdehnung senkrecht zur Sichtlinie, also eine Mindestgröße. Schräg liegende Strukturen sind länger. Ausgedehnte Nebel reichen weit in die Tiefe; ihre Entfernung gilt meist für den anregenden Sternhaufen.</li>
+<li><b>Mond und Planeten:</b> Zum Rand der Scheibe hin erscheinen Strukturen durch die Kugelform verkürzt – Krater dort parallel zum Rand messen. Die Entfernung schwankt mit dem Aufnahmetag; für genaue Werte die Tagesentfernung eintragen (z. B. aus JPL Horizons).</li>
+<li><b>Maßstab:</b> Er gilt als im ganzen Bild gleich; bei großen Bildfeldern oder Verzeichnung weicht er am Rand leicht ab. Falsche Optikangaben oder unbemerktes Binning verfälschen alle Werte – ein Plate-Solve ist die sicherste Grundlage.</li>
+</ul>
+<h3 class="sh">Rechenannahmen</h3>
+<table class="lg">
+<tr><td>Größe</td><td>2 · d · tan(θ/2) – d = Entfernung, θ = gemessener Winkel (projizierte Größe)</td></tr>
+<tr><td>Maßstab aus der Optik</td><td>206,265 · Pixelgröße [µm] ÷ Brennweite [mm] = ″/Pixel</td></tr>
+<tr><td>Mondkalibrierung</td><td>Kilometer direkt aus km/Pixel von SkySolver; keine Strecken auf der Oberfläche</td></tr>
+<tr><td>Vergleich Sonnensystem</td><td>Scheibe mit Ø 100 AE (etwa bis zum Rand des Kuipergürtels)</td></tr>
+<tr><td>Vergleich Erde</td><td>Ø 12.742 km (Mittelwert) · Erdscheibe π · 6.371² km² ≈ 1,275 · 10⁸ km²</td></tr>
+<tr><td>Einheiten</td><td>1 Lj = 9,4607 · 10¹² km · 1 AE = 149.597.870,7 km · 1 pc = 3,2616 Lj</td></tr>
+</table>
+<h3 class="sh">Credits</h3>
+<p>Idee und ursprünglicher Excel-Rechner von Rainer und Daniel – <a href="https://www.youtube.com/watch?v=s6AZzTCcYxc" target="_blank" rel="noopener">„Rechner! Ausdehnung pro Pixel in Kilometer bzw. Lichtjahre bei Mond Krater oder Planeten bestimmen“</a> (YouTube). Danke und Gruß an die beiden! Online-Maßstab: <a href="https://skysolver.app/" target="_blank" rel="noopener">SkySolver</a>. Online-Entfernungen: SIMBAD-Datenbank, betrieben vom CDS, Straßburg.</p>
+<h3 class="sh">Datenschutz</h3>
+<p>Ohne Online-Solving und Online-Objektsuche verarbeitet die App Bilder und Eingaben ausschließlich in deinem Browser. Erst mit „Bildkopie senden und lösen“ überträgt sie eine gegebenenfalls verkleinerte PNG-Kopie ohne Messungen und ohne die Metadaten der Originaldatei an skysolver.app. Dabei erhalten SkySolver und dessen Dienstleister Cloudflare (Auslieferung) und Hetzner (Server) technisch auch deine IP-Adresse. Laut SkySolver werden Bilder, Sternlisten und Ergebnisse weder gespeichert noch protokolliert; siehe <a href="https://skysolver.app/de/privacy" target="_blank" rel="noopener">Datenschutzhinweis</a> und <a href="https://skysolver.app/de/terms" target="_blank" rel="noopener">Nutzungsbedingungen</a> von SkySolver. Ohne diesen Klick wird keine Verbindung zu SkySolver aufgebaut.</p>
+<p>„Online suchen“ sendet nur den eingegebenen Objektnamen an die offiziellen SIMBAD-Server bei Harvard (USA), IDIA (Südafrika) und gegebenenfalls CDS (Frankreich). Bei einem Ausfall oder fehlenden Entfernungsdaten folgen automatisch die weiteren Server. Dabei erhalten diese technisch auch deine IP-Adresse. Das Bild wird bei der Objektsuche nicht übertragen. Ohne Suchklick entsteht keine SIMBAD-Verbindung; der Offline-Katalog benötigt keine Verbindung. Suchergebnisse werden nicht dauerhaft gespeichert.</p>
+<p>Die App setzt keine Cookies. Gespeicherte Bilder mit Messungen erzeugt der Browser direkt auf deinem Rechner. Gespeicherte Optik-Profile liegen nur im lokalen Speicher deines Browsers und lassen sich dort jederzeit löschen. Auch die Wahl zwischen hellem und dunklem Design liegt nur im lokalen Speicher deines Browsers. Beim Aufruf der Seite verarbeitet der Hosting-Anbieter (GitHub Pages) technisch bedingt Zugriffsdaten wie die IP-Adresse; dafür gilt die Datenschutzerklärung von GitHub. LocalSizeMeasurer ist ein privates, nicht kommerzielles Hobbyprojekt ohne Werbung und ohne Tracking. Fragen und Hinweise gern über <a href="https://github.com/astromatz/localsizemeasurer/issues" target="_blank" rel="noopener">GitHub</a>.</p>
 </div>
 </div>
 <script>
 // ===== Daten =====
-var VERSION="1.6.1";
+var VERSION="1.6.2";
 // Kameras: [Hersteller, Modell, Pixel horizontal, Pixelgröße µm (0 = aus Sensorbreite berechnen), Sensorbreite mm (0 = nicht nötig), Typ c/m, Hinweis]
 // Geprüft 11/2026 gegen Hersteller-, Handbuch- und Händlerangaben. Astrokameras: Pixelgröße laut Hersteller.
 // Foto-Kameras: Pixelgröße = Sensorbreite ÷ Pixelzahl (Hersteller nennen sie meist nicht).
@@ -662,7 +693,9 @@ function fKm(k){return !isFinite(k)?"–":k>=1e9?fx(k/1e9,3)+" Mrd. km":k>=1e6?f
 function fAu2(a){return !isFinite(a)?"–":a>=1e9?fExp(a,2)+" AE²":a>=1e6?fx(a/1e6,2)+" Mio. AE²":a>=100?fx(a,0)+" AE²":a>=.001?fx(a,4)+" AE²":fx(a,6)+" AE²"}
 function fLy2(l){return !isFinite(l)?"–":l>=1e9?fx(l/1e9,2)+" Mrd. Lj²":l>=1e6?fx(l/1e6,2)+" Mio. Lj²":l>=1e4?fx(l/1e3,1)+" Tsd. Lj²":l>=1?fx(l,2)+" Lj²":l>=.01?fx(l,4)+" Lj²":fAu2(l*AUPLY*AUPLY)}
 function fKm2(k){return !isFinite(k)?"–":k>=1e15?fExp(k,2)+" km²":k>=1e12?fx(k/1e12,2)+" Bio. km²":k>=1e9?fx(k/1e9,2)+" Mrd. km²":k>=1e6?fx(k/1e6,2)+" Mio. km²":k>=1000?fx(k,0)+" km²":fx(k,2)+" km²"}
-function fMul(n){return !isFinite(n)?"–":n>=1e9?fx(n/1e9,2)+" Mrd.":n>=1e6?fx(n/1e6,2)+" Mio.":n>=1e4?fx(n/1e3,1)+" Tsd.":n>=100?fx(n,0):n>=1?fx(n,2):n>=.001?fx(n,4):fExp(n,2)}
+function fMul(n){ // Vergleichsfaktoren auf 2 signifikante Stellen (grober Vergleich)
+ if(!isFinite(n))return "–";if(n<=0)return "0";if(n<.001)return fExp(n,1);var r=+n.toPrecision(2);
+ return r>=1e9?fx(r/1e9,r<1e10?1:0)+" Mrd.":r>=1e6?fx(r/1e6,r<1e7?1:0)+" Mio.":r>=1e4?fx(r/1e3,0)+" Tsd.":r>=10?fx(r,0):fx(r,Math.max(0,1-Math.floor(Math.log10(r))))}
 function fAng(a){var u=$("au").value;if(!isFinite(a))return "–";
  if(u==="s")return fx(a,2)+" ″";if(u==="m")return fx(a/60,3)+" ′";if(u==="d")return fx(a/3600,4)+" °";
  return a<120?fx(a,2)+" ″":a<10800?fx(a/60,2)+" ′":fx(a/3600,3)+" °"}
@@ -940,7 +973,7 @@ function scaleReady(o){return o.moonUse||Number.isFinite(o.sc)&&o.sc>0&&(o.psUse
 function measurementReady(o){return ok1()&&scaleReady(o)&&(o.moonUse||Number.isFinite(o.dkm)&&o.dkm>0)&&!SV.working&&!OB.working}
 function prepRender(){
  var o=calc(),scale=scaleReady(o),dist=o.moonUse||Number.isFinite(o.dkm)&&o.dkm>0,ready=measurementReady(o),ap=objectApplied(),warnings=checks().filter(function(c){return c.l==="y"||c.l==="r"});
- $("prepBar").classList.toggle("hide",!S.img||S.step===3);$("prepBar").classList.toggle("ready",ready);
+ $("prepBar").classList.toggle("hide",!S.img||S.step===0||S.step===3);$("prepBar").classList.toggle("ready",ready);
  $("prepTitle").textContent=ready?(o.moonUse?"✓ Bereit zum Messen in Kilometern":"✓ Bereit zum Messen"):
   S.loading?"Bild wird geladen …":SV.working||OB.working?"Online-Bestimmung läuft …":"Messung vorbereiten";
  $("prepProgress").textContent=ready?(warnings.length?"Angaben vollständig. Bitte "+warnings.length+" Hinweis"+(warnings.length===1?"":"e")+" zur Messgrundlage beachten.":"Keine weiteren Eingaben erforderlich."):
@@ -952,7 +985,7 @@ function prepRender(){
  $("scaleControls").classList.toggle("hide",$("svKind").value==="other"||scale&&!UI.scaleEdit);
  $("noSolverHint").classList.toggle("hide",$("svKind").value!=="other"||scale);
  $("scaleEdit").textContent=UI.scaleEdit?"Änderung schließen":"Ändern";
- $("manualScaleTitle").textContent=scale?"Optikangaben zur Kontrolle ergänzen oder Maßstab ändern":"Maßstab manuell bestimmen";
+ $("manualScaleTitle").textContent=scale?"Optikangaben zur Kontrolle ergänzen oder Maßstab ändern":"Ohne Internet: Bildskala oder Kamera und Optik";
  $("imageQuestions").classList.toggle("hide",o.psUse||o.moonUse);
  $("distanceSummary").classList.toggle("hide",!dist);
  $("distanceSummaryValue").textContent=dist?o.moonUse?"✓ Keine Entfernung für die Kilometerwerte nötig":
@@ -961,7 +994,7 @@ function prepRender(){
  $("distanceSummaryUncertainty").textContent=dist?o.moonUse?"Entfernung nur für die ungefähre Winkelanzeige; Messunsicherheit nicht beziffert.":o.distUnknown?"Unsicherheit unbekannt – keine numerische Ergebnisspanne.":o.span:"";
  $("distanceEdit").textContent=o.moonUse?"Entfernung für Winkelanzeige ergänzen":UI.distEdit?"Änderung schließen":"Ändern";
  $("distanceControls").classList.toggle("hide",dist&&!UI.distEdit);
- $("manualDistanceTitle").textContent=SOL()?o.moonUse?"Optionale Entfernung für die Winkelanzeige":"Himmelskörper und Entfernung wählen":"Entfernung und Objektart selbst eingeben";
+ $("manualDistanceTitle").textContent=SOL()?o.moonUse?"Optionale Entfernung für die Winkelanzeige":"Himmelskörper und Entfernung wählen":"Ohne Internet: Offline-Katalog oder eigene Werte";
  $("distanceDone").disabled=!dist;$("scaleDone").disabled=!scale;
  $("nx").textContent=S.step===0?"Messung vorbereiten →":"Jetzt messen →";
  $("nx").disabled=S.step===0?!ok1():!ready;
@@ -979,7 +1012,7 @@ tiles.push([o.moonUse?"Winkelmaßstab (aus Entfernung)":"Verwendeter Maßstab",(
 if(S.img&&o.fov>0)tiles.push(["Bildfeld (Breite)",fAng(o.fov*3600)]);
 $("lv2").innerHTML=tiles.map(function(x){return "<div>"+x[0]+"<b>"+x[1]+"</b></div>"}).join("");
 $("moonInfo").classList.toggle("hide",!o.moonUse);
-var isS=$("ot").value==="s";$("objSearch").classList.toggle("hide",isS);$("sbw").style.display=isS?"":"none";$("dsw").style.display=isS?"none":"";
+var isS=$("ot").value==="s";$("objSearch").classList.toggle("hide",isS);$("objName").classList.toggle("hide",isS);$("catOffline").classList.toggle("hide",isS);$("sbw").style.display=isS?"":"none";$("dsw").style.display=isS?"none":"";
  var _b=BODY[+$("sb").value]||BODY[0],_free=(_b[1]===1000);
  $("stg").disabled=_free;if(_free)$("stg").value="f";
  $("erw2").style.display=($("stg").value==="f")?"":"none";
@@ -1031,7 +1064,7 @@ function drawAll(){if(!S.img)return;var o=calc(),ok=measurementReady(o),R={g:g,v
 S.shapes.forEach(function(s,i){var an=shp(R,s,s.col);if($("shL").checked)tag(R,an.x,an.y,"#"+(i+1)+(ok?"  "+shortTxt(s,o):""),s.col,an.c)});
 if(S.cur){var an=shp(R,S.cur,"#59d668");if(ok)tag(R,an.x,an.y,shortTxt(S.cur,o),"#59d668",an.c)}
 if(ok&&$("shG").checked)legend(R,o,12);$("zl").textContent="Zoom "+fx(S.v.s*100,0)+" %"}
-function liveVals(s){var o=calc(),px=len(s),z=size(o,px),c=s.t==="c";var h="<div>"+(c?"Durchmesser":"Länge")+"<b>"+fx(px,1)+" px</b></div><div>Winkel<b>"+fAng(z.as)+"</b></div><div>Größe<b>"+fSize(z.k)+"</b></div><div>Vergleich<b>≈ "+fCmp(z.k,0)+"</b></div>";
+function liveVals(s){var o=calc(),px=len(s),z=size(o,px),c=s.t==="c";var h="<div>"+(c?"Durchmesser":"Länge")+"<b>"+fx(px,1)+" px</b></div><div>Winkel<b>"+fAng(z.as)+"</b></div><div>Größe<b>"+fSize(z.k)+"</b></div><div>Vergleich<b>≈ "+fCmp(z.k,0)+"</b><span class=\"src\">"+(SOL()?"Bezug: Erde Ø 12.742 km":"Bezug: Ø 100 AE")+"</span></div>";
 if(c)h+="<div style=\"grid-column:1/-1\">Fläche<b>"+fArea(z.k)+" (≈ "+fCmp(z.k,1)+")</b></div>";$("lv4").innerHTML=h;
 if(px<5)$("lv4").innerHTML+='<div class="box y" style="grid-column:1/-1">'+IC.y+'<div><b class="pfx">Warnung:</b> Unter 5 px – von Bildrauschen dominiert.</div></div>'}
 var drag=null;
@@ -1058,15 +1091,16 @@ document.addEventListener("keydown",function(e){if(S.step!==2||e.ctrlKey||e.meta
  else if(k==="ArrowLeft"){S.v.x+=40;drawAll()}else if(k==="ArrowRight"){S.v.x-=40;drawAll()}else if(k==="ArrowUp"){S.v.y+=40;drawAll()}else if(k==="ArrowDown"){S.v.y-=40;drawAll()}
  else h=false;if(h)e.preventDefault()});
 function results(c){var o=calc(),ok=measurementReady(o);$("res").innerHTML=S.shapes.length&&ok?"<table><tr><th></th><th>Art</th><th>Pixel</th><th>Winkel</th><th>Größe (Spanne)</th><th>Fläche (Kreis)</th><th>Details</th></tr>"+S.shapes.map(function(s,i){var px=len(s),z=size(o,px),ci=s.t==="c";
-return '<tr><td><span class="sw" style="background:'+s.col+'"></span>#'+(i+1)+"</td><td>"+(ci?"Kreis Ø":"Linie")+"</td><td>"+fx(px,1)+"</td><td>"+fAng(z.as)+"</td><td><b>"+fSize(z.k)+"</b><br>("+((o.moonUse||o.distUnknown)?"keine bezifferte Unsicherheit":fSize(z.lo)+" – "+fSize(z.hi))+")</td><td>"+(ci?fArea(z.k):"–")+"</td><td><details data-i=\""+i+"\""+(s.op?" open":"")+"><summary>anzeigen</summary><div>"+details(z.k,ci)+"</div></details></td></tr>"}).join("")+"</table>":'<p class="hint">'+(ok?"Noch keine Messung.":"Ohne gültigen Maßstab und Entfernung gibt es keine Ergebnisse – siehe „Messung vorbereiten“.")+'</p>';
+return '<tr><td><span class="sw" style="background:'+s.col+'"></span>#'+(i+1)+"</td><td>"+(ci?"Kreis Ø":"Linie")+"</td><td>"+fx(px,1)+"</td><td>"+fAng(z.as)+"</td><td><b>"+fSize(z.k)+"</b><br>("+((o.moonUse||o.distUnknown)?"keine bezifferte Unsicherheit":fSize(z.lo)+" – "+fSize(z.hi))+")</td><td>"+(ci?fArea(z.k):"–")+"</td><td><details data-i=\""+i+"\""+(s.op?" open":"")+"><summary>anzeigen</summary><div>"+details(z.k,ci)+"</div></details></td></tr>"}).join("")+"</table>"+
+ '<p class="hint rn">Richtwerte, keine wissenschaftliche Messung. '+(o.moonUse||o.distUnknown?"Eine Spanne wird hier nicht angegeben.":"Die Spanne berücksichtigt nur die Unsicherheit der Entfernung – nicht Objektrand, Pixel oder Projektion.")+' <button type="button" class="lk" data-g="3">Grenzen der Ergebnisse</button></p>':'<p class="hint">'+(ok?"Noch keine Messung.":"Ohne gültigen Maßstab und Entfernung gibt es keine Ergebnisse – siehe „Messung vorbereiten“.")+'</p>';
 $("ml").innerHTML=S.shapes.length?S.shapes.map(function(s,i){var z=size(o,len(s));return '<li><span class="sw" style="background:'+s.col+'"></span><span class="n">#'+(i+1)+'</span><span class="k">'+(s.t==="c"?"Kreis Ø":"Linie")+'</span><b>'+(ok?fSize(z.k):fx(len(s),1)+" px")+'</b><button type="button" class="x" data-del="'+i+'" title="Messung #'+(i+1)+' löschen" aria-label="Messung #'+(i+1)+' löschen">×</button></li>'}).join(""):'<li class="dim">Noch keine Messung.</li>';
 var lpp=size(o,1).k;$("gl").innerHTML=o.moonUse?'<span>Projizierter Maßstab <b>'+fmt(o.kmPx,6)+' km/Pixel</b> · SkySolver, sicher bestätigt</span><span><button type="button" class="lk" data-g="1">Vorbereitung ändern</button></span>':o.sc>0?'<span>Maßstab <b>'+fx(o.sc,4)+' ″/px</b></span><span><b>'+(o.dkm>0?(SOL()?fmt(lpp,4)+' km/px':fmt(lpp/KMLY,4)+' Lj/px'):'–')+'</b></span><span>Entfernung <b>'+(o.dkm>0?(SOL()?fKm(o.dkm):fLy(o.dly)):'fehlt')+'</b></span><span>Quelle: '+o.scSrc+(o.unv?' · <span class="uv">Maßstab ungeprüft</span>':'')+'</span><span><button type="button" class="lk" data-g="1">Vorbereitung ändern</button></span>':'<span>Kein gültiger Maßstab – <button type="button" class="lk" data-g="1">Optik ergänzen</button></span>';
 var bs=basis(o);
-$("sum").innerHTML='<div class="box i">'+IC.i+'<div>Dein Ergebnis beruht auf: Maßstab <b>'+fx(o.sc,4)+' ″/px</b> ('+bs.sc+'), Entfernung <b>'+(SOL()?fKm(o.dkm):fLy(o.dly))+'</b> ('+o.span+', '+LSMObjects.escape(distanceSource())+'), Bild <b>'+bs.ch+'</b>.'+(o.unv?' <b class="pfx" style="color:var(--y)">Maßstab ungeprüft.</b>':'')+' Größen nach 2 · d · tan(θ/2).</div></div>'+c.map(row).join("");
+$("sum").innerHTML='<div class="box i">'+IC.i+'<div>Dein Ergebnis beruht auf: Maßstab <b>'+fx(o.sc,4)+' ″/px</b> ('+bs.sc+'), Entfernung <b>'+(SOL()?fKm(o.dkm):fLy(o.dly))+'</b> ('+o.span+', '+LSMObjects.escape(distanceSource())+'), Bildzustand <b>'+bs.ch+'</b>.'+(o.unv?' <b class="pfx" style="color:var(--y)">Maßstab ungeprüft.</b>':'')+' Größen nach 2 · d · tan(θ/2).'+(SOL()&&o.body&&o.body[1]!==1000?' Zum Rand der Scheibe hin erscheinen Strukturen durch die Kugelform verkürzt – dort parallel zum Rand messen.':'')+'</div></div>'+c.map(row).join("");
 if(o.moonUse)$("sum").innerHTML='<div class="box i">'+IC.i+'<div><b>Projizierte Mondgrößen</b> aus '+fmt(o.kmPx,6)+' km/px (SkySolver, sicher bestätigt). Keine Strecken oder Flächen auf der gekrümmten Mondoberfläche; besonders am Rand verkürzt die Projektion Strukturen. Keine bezifferte Messunsicherheit. '+(o.dkm>0?'Entfernung '+fKm(o.dkm)+' nur für die ungefähre Winkelanzeige.':'Ohne Entfernung ist keine Winkelanzeige verfügbar.')+'</div></div>'+c.map(row).join("")}
 // ===== Bild mit Messungen speichern =====
 function basis(o){return{
- ch:o.psUse||o.moonUse?"Aktuell geladenes Bild; Maßstab direkt kalibriert":S.orig==="yes"?"unverändert":S.orig==="crop"?"zugeschnitten (Maßstab unverändert)":S.orig==="no"?"verändert (Faktor "+fmt(o.ratio)+", "+o.rsrc+($("cropToo").checked?", zusätzlich zugeschnitten":"")+")":S.orig==="unk"?"Zustand unbekannt (Pixelgröße 1:1 angenommen)":"nicht angegeben",
+ ch:o.psUse||o.moonUse?"ohne Einfluss – Maßstab direkt an diesem Bild bestimmt":S.orig==="yes"?"unverändert":S.orig==="crop"?"zugeschnitten (Maßstab unverändert)":S.orig==="no"?"verändert (Faktor "+fmt(o.ratio)+", "+o.rsrc+($("cropToo").checked?", zusätzlich zugeschnitten":"")+")":S.orig==="unk"?"Zustand unbekannt (Pixelgröße 1:1 angenommen)":"nicht angegeben",
  sc:(o.moonUse?"SkySolver · Mond, "+fmt(o.kmPx,6)+" km/px (projiziert; keine Oberflächenstrecke)":o.psUse?o.scSrc:fmt(o.efl)+" mm eff. Brennweite, "+fmt(o.epx)+" µm eff. Pixel")+(o.unv?", MASSSTAB UNGEPRÜFT":""),
  dist:o.moonUse&&!(o.dkm>0)?"Für projizierte Kilometergrößen nicht erforderlich; keine Winkelanzeige":(SOL()?fKm(o.dkm):fLy(o.dly))+" ("+(o.moonUse?"nur zur Winkelanzeige":o.span)+", "+distanceSource()+")"}}
 function scaleBar(R,o,avoidW){var g=R.g,k=R.k,u=SOL()?["km",1]:(size(o,R.W*.18).k/KMLY>=.01?["Lj",KMLY]:["AE",KMAU]);
@@ -1082,7 +1116,7 @@ function exportCanvas(op){var o=calc(),W=S.img.w,H=S.img.h,k=Math.max(1,Math.max
  if(!x)throw Err("Das Bild ist zu groß für den Browser.");c.width=W;c.height=H;
  var lines=[],fs=12*k,lh=18*k,bh=0;
  if(op.ban){var bs=basis(o),d=new Date();x.font=fs+"px system-ui,sans-serif";
-  lines=wrapTxt(x,["LocalSizeMeasurer Web v"+VERSION,S.img.name,d.toLocaleDateString("de-DE"),(o.moonUse?"Maßstab "+fmt(o.kmPx,6)+" km/Pixel (projiziert)":"Maßstab "+fx(o.sc,4)+" ″/px ("+bs.sc+")"),"Entfernung "+bs.dist,"Bild "+bs.ch,(o.fov>0?"Bildfeld "+fAng(o.fov*3600)+" breit":"Winkelanzeige ohne Entfernung nicht verfügbar"),o.moonUse?"Projizierte Mondgrößen aus km/px; keine Oberflächenstrecken; Unsicherheit nicht beziffert":"Projizierte Größen nach 2 · d · tan(θ/2)"],W-24*k);
+  lines=wrapTxt(x,["LocalSizeMeasurer Web v"+VERSION,S.img.name,d.toLocaleDateString("de-DE"),(o.moonUse?"Maßstab "+fmt(o.kmPx,6)+" km/Pixel (projiziert)":"Maßstab "+fx(o.sc,4)+" ″/px ("+bs.sc+")"),"Entfernung "+bs.dist,"Bildzustand "+bs.ch,(o.fov>0?"Bildfeld "+fAng(o.fov*3600)+" breit":"Winkelanzeige ohne Entfernung nicht verfügbar"),o.moonUse?"Projizierte Mondgrößen aus km/px; keine Oberflächenstrecken; Unsicherheit nicht beziffert":"Projizierte Größen nach 2 · d · tan(θ/2)"],W-24*k);
   bh=Math.round(lines.length*lh+16*k)}
  c.height=H+bh;if(c.height!==H+bh||c.width!==W)throw Err("Das Bild ist zu groß für den Browser.");
  x.fillStyle="#08090b";x.fillRect(0,0,W,H+bh);x.drawImage(S.img.el,0,0,W,H);
@@ -1147,6 +1181,7 @@ $("obSearch").onclick=objectSearch;$("obCancel").onclick=function(){objectCancel
 $("st").onclick=function(e){var b=e.target.closest("[data-g]");if(b)go(+b.dataset.g)};
 $("gl").onclick=function(e){var b=e.target.closest("[data-g]");if(b)go(+b.dataset.g)};
 $("ml").onclick=function(e){var b=e.target.closest("[data-del]");if(b)delM(+b.dataset.del)};
+$("res").addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-g]");if(b){go(+b.dataset.g);if(window.scrollTo)window.scrollTo(0,0)}});
 $("res").addEventListener("toggle",function(e){var d=e.target;if(d.tagName==="DETAILS"&&S.shapes[+d.dataset.i])S.shapes[+d.dataset.i].op=d.open},true);
 $("nx").onclick=function(){go(S.step+1)};$("bk").onclick=function(){go(S.step===3?UI.returnFromInfo:S.step-1)};
 $("infoButton").onclick=function(){go(3)};

@@ -122,3 +122,18 @@ test('Ändern öffnet beim manuellen Maßstab die tatsächlich verwendeten Einga
 test('Ändern öffnet bei manueller Entfernung direkt deren Formular',()=>{
  const a=app();a.set('d','3000');a.elements.distanceDone.click();a.elements.distanceEdit.click();assert.equal(a.elements.manualDistance.open,true);assert.equal(a.elements.d.value,'3000');
 });
+test('Statusleiste erst ab Schritt 2, Objektname und Offline-Katalog nur bei Deep-Sky',()=>{
+ const a=app();a.go(0);assert.equal(a.elements.prepBar.classList.contains('hide'),true);
+ a.go(1);assert.equal(a.elements.prepBar.classList.contains('hide'),false);
+ assert.equal(a.elements.objName.classList.contains('hide'),false);assert.equal(a.elements.catOffline.classList.contains('hide'),false);
+ a.set('ot','s').fire('change');a.upd();
+ assert.equal(a.elements.objName.classList.contains('hide'),true);assert.equal(a.elements.catOffline.classList.contains('hide'),true);
+ assert.match(a.elements.manualDistanceTitle.textContent,/Himmelskörper/);
+});
+test('Vergleichswerte mit zwei signifikanten Stellen, Ergebnis mit Hinweis auf die Grenzen',async()=>{
+ const a=await ready();a.go(2);a.S.shapes.push({t:'l',a:{x:0,y:0},b:{x:500,y:0},col:'#fff'});a.upd();
+ const res=a.elements.res.innerHTML;assert.match(res,/Spanne berücksichtigt nur die Unsicherheit der Entfernung/);assert.match(res,/data-g="3"/);
+ assert.match(a.elements.sum.innerHTML,/Bildzustand/);assert.doesNotMatch(a.elements.sum.innerHTML,/Aktuell geladenes Bild/);
+ const cmp=res.match(/≈ ([0-9.,]+(?: Tsd\.| Mio\.| Mrd\.)?) × Sonnensystem/);assert.ok(cmp,'Vergleich fehlt');
+ assert.ok(cmp[1].replace(/[^0-9]/g,'').replace(/^0+/,'').replace(/0+$/,'').length<=2,'mehr als 2 signifikante Stellen: '+cmp[1]);
+});
