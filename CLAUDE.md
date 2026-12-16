@@ -1,5 +1,11 @@
 # CLAUDE.md – LocalSizeMeasurer (LSM)
 
+## Nachtrag 16.12.2026: Datenschutztext und Schutztest
+
+- Prüfung auf fremde Server: Beim Öffnen spricht die Web-App keinen an. Die Enter-Taste im Objektfeld startet die SIMBAD-Suche ebenso wie „Online suchen“; die Hinweise (Schritt 2, Datenschutz, README, TESTING.md) nennen das jetzt.
+- `tests/privacy.test.cjs` schlägt an, wenn beim Öffnen wieder ein fremder Server angesprochen wird oder ein neuer Server im Code steht. Neuer Online-Dienst: Liste `ALLOWED` dort und die Hinweistexte gemeinsam nachziehen.
+- Nur Texte und Test, keine Funktionsänderung; die Versionsnummer bleibt 1.6.3.
+
 ## Aktueller Stand: Web-App 1.6.3 / Script 2.4.4 (auf `main`, PR #11)
 
 Grundlage: HANDOVER_BESCHRIFTUNG.md aus dem claude.ai-Projekt (06.12.2026), Entscheidungen von Mathias. Auf Mathias' ausdrücklichen Auftrag nach `main` gemergt (06.12.2026); Web per Browser getestet, Script 2.4.4 in PixInsight noch **ungetestet**. Gemergte Testbranches (`claude/beschriftung-1.6.3`, `claude/grenzen-hinweise-1.6.2`, `web-1.6.1-hinweise`) sind vollständig in `main` enthalten und können gelöscht werden; Löschen aus der Cloud-Sitzung ist gesperrt, daher über die GitHub-Weboberfläche (Branches → Papierkorb).
