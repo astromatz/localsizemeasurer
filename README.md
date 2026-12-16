@@ -52,10 +52,10 @@ Verfügbare Fehlerangaben werden übernommen; bei asymmetrischen Fehlern verwend
 
 ### Datenschutz und Offline-Nutzung
 
-Messen und Export laufen in deinem Browser. Ohne die jeweiligen Online-Knöpfe werden keine Bilder an SkySolver und keine Objektnamen an SIMBAD gesendet.
+Messen und Export laufen in deinem Browser. Beim Öffnen spricht die App keinen fremden Server an. Ohne die jeweiligen Online-Knöpfe (bei der Objektsuche auch die Enter-Taste) werden keine Bilder an SkySolver und keine Objektnamen an SIMBAD gesendet.
 
 - **„Bildkopie senden und lösen“** übermittelt die erzeugte Bildkopie an SkySolver. Laut [Datenschutzhinweis](https://skysolver.app/de/privacy) werden Bilder, Sternlisten und Ergebnisse weder gespeichert noch protokolliert. Es gelten die [Nutzungsbedingungen](https://skysolver.app/de/terms) von SkySolver.
-- **„Online suchen“** übermittelt nur den Objektnamen an die offiziellen SIMBAD-Server, kein Bild und keine Messdaten.
+- **„Online suchen“** oder die Enter-Taste im Objektfeld übermittelt nur den Objektnamen an die offiziellen SIMBAD-Server, kein Bild und keine Messdaten.
 - Die jeweiligen Dienste erhalten technisch auch deine IP-Adresse, bei SkySolver auch dessen Dienstleister Cloudflare und Hetzner. Einzelheiten stehen in der App unter **„Hinweise“**.
 - LocalSizeMeasurer ist ein privates, nicht kommerzielles Hobbyprojekt ohne Werbung und ohne Tracking.
 
